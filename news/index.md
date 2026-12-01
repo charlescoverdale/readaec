@@ -1,6 +1,6 @@
 # Changelog
 
-## readaec (development version)
+## readaec 0.2.1
 
 - Downloads now time out instead of hanging. httr2 sets no transfer
   timeout, so an AEC server that accepted the connection and then

@@ -28,8 +28,8 @@ copy. The cache location can be changed with
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
 clear_cache()
-#> Warning: cannot remove file '/tmp/Rtmp5ZJ1jw/bslib-7db53ff92ec092c0dbca0588320fd109', reason 'Directory not empty'
-#> Warning: cannot remove file '/tmp/Rtmp5ZJ1jw/downlit', reason 'Directory not empty'
+#> Warning: cannot remove file '/tmp/RtmpCs4XvB/bslib-212b6d9daf40e18d5f9f1b3279be9899', reason 'Directory not empty'
+#> Warning: cannot remove file '/tmp/RtmpCs4XvB/downlit', reason 'Directory not empty'
 #> Cleared 3 cached files.
 options(op)
 # }
