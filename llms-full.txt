@@ -2,7 +2,7 @@
 
 > Provides clean, tidy access to Australian Electoral Commission (AEC) federal election data.
 
-- Version: 0.2.0
+- Version: 0.2.1
 - Install: `install.packages("readaec")`
 - CRAN: https://CRAN.R-project.org/package=readaec
 - GitHub: https://github.com/charlescoverdale/readaec
