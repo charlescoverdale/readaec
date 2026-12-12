@@ -134,92 +134,22 @@ independents and minor parties.</p>
 <span class="r-in"><span><span class="co"># National swing 2019 to 2022</span></span></span>
 <span class="r-in"><span><span class="fu">get_swing</span><span class="op">(</span><span class="fl">2019</span>, <span class="fl">2022</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-27966.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseMembersElectedDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseMembersElectedDownload-27966.csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 153 × 17</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    division  division_id state alp_pct_from alp_pct_to alp_swing lnp_pct_from</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Pearce            244 WA            42.5       59.0      16.6         57.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> Tangney           248 WA            38.5       52.4      13.8         61.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> Swan              247 WA            47.3       58.8      11.5         52.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> Hasluck           305 WA            44.6       56        11.4         55.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> Moore             242 WA            38.4       49.3      11.0         61.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> Melbourne         228 VIC           67.1       77.9      10.8         32.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> Durack            312 WA            35.2       45.7      10.5         64.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Forrest           239 WA            35.4       45.7      10.3         64.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Burt              317 WA            55.0       65.2      10.2         45.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Brand             235 WA            56.7       66.7      10.0         43.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 143 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: lnp_pct_to &lt;dbl&gt;, lnp_swing &lt;dbl&gt;, winner_from &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   winner_to &lt;chr&gt;, tpp_leader_from &lt;chr&gt;, tpp_leader_to &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   seat_changed &lt;lgl&gt;, redistribution_flag &lt;lgl&gt;, year_from &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   year_to &lt;dbl&gt;</span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Teal seats in Victoria</span></span></span>
 <span class="r-in"><span><span class="fu">get_swing</span><span class="op">(</span><span class="fl">2019</span>, <span class="fl">2022</span>, state <span class="op">=</span> <span class="st">"VIC"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseTppByDivisionDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseTppByDivisionDownload-27966.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseMembersElectedDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseMembersElectedDownload-27966.csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 40 × 17</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    division  division_id state alp_pct_from alp_pct_to alp_swing lnp_pct_from</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Melbourne         228 VIC           67.1       77.9     10.8          32.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> Hotham            217 VIC           55.9       64.2      8.34         44.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> Bruce             201 VIC           64.2       56.6     -<span style="color: #BB0000;">7.56</span>         35.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> Indi              218 VIC           37.3       44.7      7.47         62.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> Aston             197 VIC           39.9       47.2      7.32         60.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> Chisholm          205 VIC           49.4       56.4      6.98         50.6</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> Menzies           229 VIC           42.5       49.3      6.85         57.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Calwell           203 VIC           68.8       62.4     -<span style="color: #BB0000;">6.41</span>         31.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Scullin           232 VIC           71.7       65.6     -<span style="color: #BB0000;">6.08</span>         28.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Macnamara         322 VIC           56.2       62.2      6            43.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 30 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: lnp_pct_to &lt;dbl&gt;, lnp_swing &lt;dbl&gt;, winner_from &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   winner_to &lt;chr&gt;, tpp_leader_from &lt;chr&gt;, tpp_leader_to &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   seat_changed &lt;lgl&gt;, redistribution_flag &lt;lgl&gt;, year_from &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   year_to &lt;dbl&gt;</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-24310.csv</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A single seat</span></span></span>
 <span class="r-in"><span><span class="fu">get_swing</span><span class="op">(</span><span class="fl">2019</span>, <span class="fl">2022</span>, division <span class="op">=</span> <span class="st">"Kooyong"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseTppByDivisionDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseTppByDivisionDownload-27966.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseMembersElectedDownload-24310.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Loading from cache: HouseMembersElectedDownload-27966.csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1 × 17</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   division division_id state alp_pct_from alp_pct_to alp_swing lnp_pct_from</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Kooyong          221 VIC           43.3       45.8       2.5         56.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: lnp_pct_to &lt;dbl&gt;, lnp_swing &lt;dbl&gt;, winner_from &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   winner_to &lt;chr&gt;, tpp_leader_from &lt;chr&gt;, tpp_leader_to &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   seat_changed &lt;lgl&gt;, redistribution_flag &lt;lgl&gt;, year_from &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   year_to &lt;dbl&gt;</span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-24310.csv</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Long-run comparison</span></span></span>
 <span class="r-in"><span><span class="fu">get_swing</span><span class="op">(</span><span class="fl">2013</span>, <span class="fl">2025</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-17496.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByDivisionDownload-31496.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseMembersElectedDownload-17496.csv</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseMembersElectedDownload-31496.csv</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 162 × 17</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    division  division_id state alp_pct_from alp_pct_to alp_swing lnp_pct_from</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> Macarthur         131 NSW           38.6       65.6      27.0         61.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> Tangney           248 WA            35.3       57.0      21.7         64.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> Cowan             237 WA            42.5       63.6      21.1         57.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> Hasluck           305 WA            45.1       66.0      20.8         54.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> Swan              247 WA            43.5       64.0      20.5         56.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> Warringah         151 NSW           34.6       54.5      19.9         65.4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> Canberra          101 ACT           57.0       76.4      19.4         43.0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> Wentworth         152 NSW           32.3       50.6      18.3         67.7</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> Mitchell          134 NSW           27.9       46.2      18.3         72.1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> Hindmarsh         185 SA            48.1       66.4      18.2         51.9</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 152 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 10 more variables: lnp_pct_to &lt;dbl&gt;, lnp_swing &lt;dbl&gt;, winner_from &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   winner_to &lt;chr&gt;, tpp_leader_from &lt;chr&gt;, tpp_leader_to &lt;chr&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   seat_changed &lt;lgl&gt;, redistribution_flag &lt;lgl&gt;, year_from &lt;dbl&gt;,</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   year_to &lt;dbl&gt;</span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download HouseTppByDivisionDownload-17496.csv (HTTP 403).</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

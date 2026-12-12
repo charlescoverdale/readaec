@@ -38,27 +38,13 @@ count, and percentages), and `calculationvalue`.
 op <- options(readaec.cache_dir = tempdir())
 dop <- get_dop(2025)
 #> Downloading from AEC: HouseDopByDivisionDownload-31496.csv
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseDopByDivisionDownload-31496.csv (HTTP 403).
 
 # Final count in a single seat
 mel <- subset(dop, division == "Melbourne")
+#> Error: object 'dop' not found
 subset(mel, countnumber == max(countnumber))
-#> # A tibble: 28 × 15
-#>    state division_id division  countnumber ballotposition candidateid surname
-#>    <chr>       <dbl> <chr>           <dbl>          <dbl>       <dbl> <chr>  
-#>  1 VIC           228 Melbourne           5              1       41607 CASEY  
-#>  2 VIC           228 Melbourne           5              1       41607 CASEY  
-#>  3 VIC           228 Melbourne           5              1       41607 CASEY  
-#>  4 VIC           228 Melbourne           5              1       41607 CASEY  
-#>  5 VIC           228 Melbourne           5              2       40817 WITTY  
-#>  6 VIC           228 Melbourne           5              2       40817 WITTY  
-#>  7 VIC           228 Melbourne           5              2       40817 WITTY  
-#>  8 VIC           228 Melbourne           5              2       40817 WITTY  
-#>  9 VIC           228 Melbourne           5              3       42101 SMITH  
-#> 10 VIC           228 Melbourne           5              3       42101 SMITH  
-#> # ℹ 18 more rows
-#> # ℹ 8 more variables: given_name <chr>, party <chr>, party_name <chr>,
-#> #   elected <chr>, historicelected <chr>, calculationtype <chr>,
-#> #   calculationvalue <dbl>, year <dbl>
+#> Error: object 'mel' not found
 options(op)
 # }
 ```
