@@ -2,6 +2,8 @@
 
 ## readaec 0.2.1
 
+CRAN release: 2026-12-02
+
 - Downloads now time out instead of hanging. httr2 sets no transfer
   timeout, so an AEC server that accepted the connection and then
   stalled would hang the R session indefinitely (and on CRAN, the whole

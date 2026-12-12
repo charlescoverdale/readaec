@@ -98,7 +98,9 @@ ggplot(tpp_richmond, aes(x = year)) +
         panel.grid.minor = element_blank())
 ```
 
-![](richmond-example_files/figure-html/tpp-plot-1.png)
+![plot of chunk tpp-plot](figures/richmond-tpp-plot-1.png)
+
+plot of chunk tpp-plot
 
 ------------------------------------------------------------------------
 
@@ -199,7 +201,9 @@ ggplot(fp_major, aes(x = year, y = pct, colour = party_label)) +
         panel.grid.minor = element_blank())
 ```
 
-![](richmond-example_files/figure-html/fp-plot-1.png)
+![plot of chunk fp-plot](figures/richmond-fp-plot-1.png)
+
+plot of chunk fp-plot
 
 ------------------------------------------------------------------------
 
@@ -273,7 +277,9 @@ swing_comparison |>
         panel.grid.minor = element_blank())
 ```
 
-![](richmond-example_files/figure-html/swing-plot-1.png)
+![plot of chunk swing-plot](figures/richmond-swing-plot-1.png)
+
+plot of chunk swing-plot
 
 ------------------------------------------------------------------------
 
