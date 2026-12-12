@@ -9,3 +9,4 @@
 ^llms-full\.txt$
 ^vignettes/.*\.Rmd\.orig$
 ^vignettes/precompute\.R$
+^\.[^/]+$
