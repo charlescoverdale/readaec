@@ -3,7 +3,8 @@ Title: Access Australian Electoral Commission Data
 Version: 0.2.1
 Authors@R:
     person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com",
-           role = c("aut", "cre"))
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0009-0005-0405-6153"))
 Description: Provides clean, tidy access to Australian Electoral Commission
     (AEC) federal election data. Includes results for the House of
     Representatives and Senate from 2007 onwards, at both division and polling
