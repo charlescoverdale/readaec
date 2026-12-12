@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Case study: Richmond electorate (2001–2025) • readaec</title>
+<title>Case study: Richmond electorate (2007–2025) • readaec</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Case study: Richmond electorate (2001–2025)">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Case study: Richmond electorate (2007–2025)">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,7 +32,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/richmond-example.html">Case study: Richmond electorate (2001–2025)</a></li>
+<li><a class="dropdown-item" href="../articles/richmond-example.html">Case study: Richmond electorate (2007–2025)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -55,7 +55,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Case study: Richmond electorate (2001–2025)</h1>
+      <h1>Case study: Richmond electorate (2007–2025)</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/readaec/blob/main/vignettes/richmond-example.Rmd" class="external-link"><code>vignettes/richmond-example.Rmd</code></a></small>
@@ -102,9 +102,10 @@ using readaec.</p>
 <div class="section level2">
 <h2 id="two-party-preferred-trend">2. Two-party preferred trend<a class="anchor" aria-label="anchor" href="#two-party-preferred-trend"></a>
 </h2>
-<p>Pull the TPP result for Richmond in every election since 2001. The
+<p>Pull the TPP result for Richmond in every election since 2007. The
 <code><a href="../reference/get_tpp.html">get_tpp()</a></code> function returns one row per division; we filter
-to Richmond and stack the years.</p>
+to Richmond and stack the years. AEC results downloads start in 2007, so
+the 2001 and 2004 elections are not included.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># AEC CSV downloads are available from 2007 onwards</span></span>
 <span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">year</span><span class="op">[</span><span class="fu"><a href="../reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">has_downloads</span><span class="op">]</span></span>
@@ -140,7 +141,7 @@ to Richmond and stack the years.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">70</span><span class="op">)</span>,</span>
 <span>                     labels <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title    <span class="op">=</span> <span class="st">"Richmond (NSW): two-party preferred vote, 2001–2025"</span>,</span>
+<span>    title    <span class="op">=</span> <span class="st">"Richmond (NSW): two-party preferred vote, 2007–2025"</span>,</span>
 <span>    subtitle <span class="op">=</span> <span class="st">"ALP vs LNP/National Coalition"</span>,</span>
 <span>    x        <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>    y        <span class="op">=</span> <span class="st">"TPP vote share"</span>,</span>

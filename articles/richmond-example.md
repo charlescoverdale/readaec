@@ -1,4 +1,4 @@
-# Case study: Richmond electorate (2001–2025)
+# Case study: Richmond electorate (2007–2025)
 
 Richmond is a federal electorate in northern New South Wales, covering
 the Northern Rivers region including Ballina, Lismore, Byron Bay, and
@@ -42,10 +42,11 @@ list_elections()
 
 ## 2. Two-party preferred trend
 
-Pull the TPP result for Richmond in every election since 2001. The
+Pull the TPP result for Richmond in every election since 2007. The
 [`get_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_tpp.md)
 function returns one row per division; we filter to Richmond and stack
-the years.
+the years. AEC results downloads start in 2007, so the 2001 and 2004
+elections are not included.
 
 ``` r
 
@@ -86,7 +87,7 @@ ggplot(tpp_richmond, aes(x = year)) +
   scale_y_continuous(limits = c(30, 70),
                      labels = function(x) paste0(x, "%")) +
   labs(
-    title    = "Richmond (NSW): two-party preferred vote, 2001–2025",
+    title    = "Richmond (NSW): two-party preferred vote, 2007–2025",
     subtitle = "ALP vs LNP/National Coalition",
     x        = NULL,
     y        = "TPP vote share",
