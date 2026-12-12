@@ -32,8 +32,23 @@ A tidy data frame of TCP votes by candidate by polling place.
 op <- options(readaec.cache_dir = tempdir())
 get_tcp_by_booth(2022)
 #> Downloading from AEC: HouseTcpByCandidateByPollingPlaceDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTcpByCandidateByPollingPlaceDownload-27966.csv
-#> (HTTP 403).
+#> # A tibble: 16,958 × 16
+#>    stateab divisionid divisionnm pollingplaceid pollingplace candidateid surname
+#>    <chr>        <dbl> <chr>               <dbl> <chr>              <dbl> <chr>  
+#>  1 ACT            318 Bean                93925 Belconnen B…       36231 SMITH  
+#>  2 ACT            318 Bean                93925 Belconnen B…       37198 HIATT  
+#>  3 ACT            318 Bean                11877 Bonython           36231 SMITH  
+#>  4 ACT            318 Bean                11877 Bonython           37198 HIATT  
+#>  5 ACT            318 Bean                11452 Calwell            36231 SMITH  
+#>  6 ACT            318 Bean                11452 Calwell            37198 HIATT  
+#>  7 ACT            318 Bean                 8761 Chapman            36231 SMITH  
+#>  8 ACT            318 Bean                 8761 Chapman            37198 HIATT  
+#>  9 ACT            318 Bean                 8763 Chisholm           36231 SMITH  
+#> 10 ACT            318 Bean                 8763 Chisholm           37198 HIATT  
+#> # ℹ 16,948 more rows
+#> # ℹ 9 more variables: givennm <chr>, ballotposition <dbl>, elected <chr>,
+#> #   historicelected <chr>, partyab <chr>, partynm <chr>, ordinaryvotes <dbl>,
+#> #   swing <dbl>, year <dbl>
 options(op)
 # }
 ```

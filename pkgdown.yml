@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   richmond-example: richmond-example.html
-last_built: 2026-12-12T16:09Z
+last_built: 2026-12-12T16:38Z
 urls:
   reference: https://charlescoverdale.github.io/readaec/reference
   article: https://charlescoverdale.github.io/readaec/articles

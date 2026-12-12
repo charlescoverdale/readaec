@@ -70,8 +70,23 @@ exists. Useful on election night when counts are still updating.</p></dd>
 <span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>readaec.cache_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_enrolment</span><span class="op">(</span><span class="fl">2022</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: GeneralEnrolmentByDivisionDownload-27966.csv</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download GeneralEnrolmentByDivisionDownload-27966.csv (HTTP</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> 403).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 151 × 12</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    divisionid divisionnm stateab closeofrollsenrolment notebookrolladditions</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>        179 Adelaide   SA                     <span style="text-decoration: underline;">130</span>151                    10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>        197 Aston      VIC                    <span style="text-decoration: underline;">109</span>826                     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>        198 Ballarat   VIC                    <span style="text-decoration: underline;">110</span>704                     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>        103 Banks      NSW                    <span style="text-decoration: underline;">107</span>786                     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>        180 Barker     SA                     <span style="text-decoration: underline;">123</span>518                     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>        104 Barton     NSW                    <span style="text-decoration: underline;">110</span>484                     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>        192 Bass       TAS                     <span style="text-decoration: underline;">79</span>433                     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>        318 Bean       ACT                    <span style="text-decoration: underline;">109</span>557                     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>        200 Bendigo    VIC                    <span style="text-decoration: underline;">112</span>498                     2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>        105 Bennelong  NSW                    <span style="text-decoration: underline;">115</span>030                     3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 141 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7 more variables: notebookrolldeletions &lt;dbl&gt;, reinstatementspostal &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   reinstatementsprepoll &lt;dbl&gt;, reinstatementsabsent &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   reinstatementsprovisional &lt;dbl&gt;, enrolment &lt;dbl&gt;, year &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

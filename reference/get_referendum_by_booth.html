@@ -80,8 +80,23 @@ exists.</p></dd>
 <span class="r-in"><span><span class="fu">get_referendum_by_booth</span><span class="op">(</span><span class="fl">2023</span>, state <span class="op">=</span> <span class="st">"TAS"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC:</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ReferendumPollingPlaceResultsByStateDownload-29581-TAS.csv</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url, paste0(filename, ".csv"), refresh):</span> Failed to download</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> ReferendumPollingPlaceResultsByStateDownload-29581-TAS.csv (HTTP 403).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 326 × 16</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    questionno state division_id division pollingplaceid pollingplacenm yesvotes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span>          1 TAS           193 Braddon            <span style="text-decoration: underline;">8</span>359 Acton               315</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span>          1 TAS           195 Franklin           <span style="text-decoration: underline;">8</span>493 Adventure Bay        82</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span>          1 TAS           195 Franklin           <span style="text-decoration: underline;">8</span>494 Alonnah             123</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span>          1 TAS           319 Clark              <span style="text-decoration: underline;">8</span>495 Austins Ferry       566</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span>          1 TAS           196 Lyons              <span style="text-decoration: underline;">8</span>550 Avoca                30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span>          1 TAS           196 Lyons              <span style="text-decoration: underline;">8</span>551 Bagdad              205</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span>          1 TAS           319 Clark              <span style="text-decoration: underline;">8</span>442 Battery Point       604</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span>          1 TAS           192 Bass               <span style="text-decoration: underline;">8</span>553 Beaconsfield        259</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span>          1 TAS           192 Bass               <span style="text-decoration: underline;">8</span>608 Beauty Point        209</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span>          1 TAS           195 Franklin           <span style="text-decoration: underline;">8</span>497 Bellerive           728</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 316 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 9 more variables: yespercentage &lt;dbl&gt;, novotes &lt;dbl&gt;, nopercentage &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   formalvotes &lt;dbl&gt;, formalpercentage &lt;dbl&gt;, informalvotes &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   informalpercentage &lt;dbl&gt;, totalvotes &lt;dbl&gt;, year &lt;dbl&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

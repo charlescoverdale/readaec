@@ -81,7 +81,25 @@ exists.</p></dd>
 <span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>readaec.cache_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_by_election_tpp</span><span class="op">(</span><span class="st">"Dunkley"</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading from AEC: HouseTppByPollingPlaceDownload-29778.csv</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh):</span> Failed to download HouseTppByPollingPlaceDownload-29778.csv (HTTP 403).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 40 × 12</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    stateab divisionid divisionnm pollingplaceid pollingplace             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> VIC            210 Dunkley              <span style="text-decoration: underline;">3</span>956 Carrum Downs             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> VIC            210 Dunkley             <span style="text-decoration: underline;">31</span>974 Carrum Downs Central     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> VIC            210 Dunkley             <span style="text-decoration: underline;">97</span>535 Carrum Downs DUNKLEY PPVC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> VIC            210 Dunkley             <span style="text-decoration: underline;">64</span>692 Carrum Downs North       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> VIC            210 Dunkley             <span style="text-decoration: underline;">31</span>051 Carrum Downs South       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> VIC            210 Dunkley             <span style="text-decoration: underline;">97</span>548 Carrum Downs West        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> VIC            210 Dunkley             <span style="text-decoration: underline;">65</span>547 EAV Dunkley PPVC         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> VIC            210 Dunkley              <span style="text-decoration: underline;">3</span>600 Frankston                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> VIC            210 Dunkley              <span style="text-decoration: underline;">3</span>594 Frankston Central        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> VIC            210 Dunkley             <span style="text-decoration: underline;">36</span>414 Frankston DUNKLEY PPVC   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 30 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 7 more variables: `australian labor party votes` &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `australian labor party percentage` &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `liberal/national coalition votes` &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `liberal/national coalition percentage` &lt;dbl&gt;, totalvotes &lt;dbl&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   swing &lt;dbl&gt;, date &lt;date&gt;</span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>

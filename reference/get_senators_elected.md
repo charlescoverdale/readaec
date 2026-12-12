@@ -34,7 +34,20 @@ A tidy data frame with one row per senator elected, including `state`,
 op <- options(readaec.cache_dir = tempdir())
 get_senators_elected(2025)
 #> Downloading from AEC: SenateSenatorsElectedDownload-31496.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download SenateSenatorsElectedDownload-31496.csv (HTTP 403).
+#> # A tibble: 40 × 7
+#>    state given_name         surname   party_name       party elected_order  year
+#>    <chr> <chr>              <chr>     <chr>            <chr>         <dbl> <dbl>
+#>  1 ACT   David              POCOCK    David Pocock     DAVI              1  2025
+#>  2 ACT   Katy               GALLAGHER Australian Labo… ALP               2  2025
+#>  3 NSW   Tony               SHELDON   Labor            ALP               1  2025
+#>  4 NSW   Andrew             BRAGG     Liberal          LP                2  2025
+#>  5 NSW   Tim                AYRES     Labor            ALP               3  2025
+#>  6 NSW   Jessica            COLLINS   Liberal          LP                4  2025
+#>  7 NSW   Mehreen            FARUQI    The Greens       GRN               5  2025
+#>  8 NSW   Warwick            STACEY    Pauline Hanson'… ON                6  2025
+#>  9 NT    Malarndirri        McCARTHY  Australian Labo… ALP               1  2025
+#> 10 NT    Jacinta Nampijinpa PRICE     NT CLP           CLP               2  2025
+#> # ℹ 30 more rows
 options(op)
 # }
 ```

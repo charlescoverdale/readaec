@@ -32,8 +32,23 @@ A tidy data frame of enrolment figures by division.
 op <- options(readaec.cache_dir = tempdir())
 get_enrolment(2022)
 #> Downloading from AEC: GeneralEnrolmentByDivisionDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download GeneralEnrolmentByDivisionDownload-27966.csv (HTTP
-#> 403).
+#> # A tibble: 151 × 12
+#>    divisionid divisionnm stateab closeofrollsenrolment notebookrolladditions
+#>         <dbl> <chr>      <chr>                   <dbl>                 <dbl>
+#>  1        179 Adelaide   SA                     130151                    10
+#>  2        197 Aston      VIC                    109826                     3
+#>  3        198 Ballarat   VIC                    110704                     3
+#>  4        103 Banks      NSW                    107786                     1
+#>  5        180 Barker     SA                     123518                     0
+#>  6        104 Barton     NSW                    110484                     1
+#>  7        192 Bass       TAS                     79433                     1
+#>  8        318 Bean       ACT                    109557                     0
+#>  9        200 Bendigo    VIC                    112498                     2
+#> 10        105 Bennelong  NSW                    115030                     3
+#> # ℹ 141 more rows
+#> # ℹ 7 more variables: notebookrolldeletions <dbl>, reinstatementspostal <dbl>,
+#> #   reinstatementsprepoll <dbl>, reinstatementsabsent <dbl>,
+#> #   reinstatementsprovisional <dbl>, enrolment <dbl>, year <dbl>
 options(op)
 # }
 ```
