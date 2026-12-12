@@ -7,3 +7,5 @@
 ^_pkgdown\.yml$
 ^\.\.\.?Rcheck$
 ^llms-full\.txt$
+^vignettes/.*\.Rmd\.orig$
+^vignettes/precompute\.R$

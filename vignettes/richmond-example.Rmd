@@ -7,16 +7,12 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
-knitr::opts_chunk$set(
-  collapse  = TRUE,
-  comment   = "#>",
-  fig.width = 8,
-  fig.height = 5,
-  message   = FALSE,
-  warning   = FALSE
-)
-```
+<!-- This file is the source. Edit it, then run
+     Rscript vignettes/precompute.R from the package root to rebuild
+     richmond-example.Rmd. The AEC blocks GitHub-hosted runners, so the
+     vignette is knitted locally and its output committed. -->
+
+
 
 Richmond is a federal electorate in northern New South Wales, covering the
 Northern Rivers region including Ballina, Lismore, Byron Bay, and Tweed Heads.
@@ -25,7 +21,8 @@ Labor, and (more recently) teal/independent candidates.
 
 This vignette walks through a complete single-electorate analysis using readaec.
 
-```{r libs}
+
+``` r
 library(readaec)
 library(dplyr)
 library(ggplot2)
@@ -38,8 +35,19 @@ library(purrr)
 
 Start by confirming which elections we have data for.
 
-```{r elections}
+
+``` r
 list_elections()
+#>   year event_id       date               type has_downloads
+#> 1 2001    10822 2001-11-10            general         FALSE
+#> 2 2004    12246 2004-10-09            general         FALSE
+#> 3 2007    13745 2007-11-24            general          TRUE
+#> 4 2010    15508 2010-08-21            general          TRUE
+#> 5 2013    17496 2013-09-07            general          TRUE
+#> 6 2016    20499 2016-07-02 double_dissolution          TRUE
+#> 7 2019    24310 2019-05-18            general          TRUE
+#> 8 2022    27966 2022-05-21            general          TRUE
+#> 9 2025    31496 2025-05-03            general          TRUE
 ```
 
 ---
@@ -49,7 +57,8 @@ list_elections()
 Pull the TPP result for Richmond in every election since 2001. The `get_tpp()`
 function returns one row per division; we filter to Richmond and stack the years.
 
-```{r tpp-trend}
+
+``` r
 # AEC CSV downloads are available from 2007 onwards
 years <- list_elections()$year[list_elections()$has_downloads]
 
@@ -60,9 +69,20 @@ tpp_richmond <- map_dfr(years, function(yr) {
 })
 
 tpp_richmond
+#> # A tibble: 7 × 7
+#>   division division_id state alp_pct lnp_pct total_votes  year
+#>   <chr>          <dbl> <chr>   <dbl>   <dbl>       <dbl> <dbl>
+#> 1 Richmond         145 NSW      58.9    41.1       81486  2007
+#> 2 Richmond         145 NSW      57.0    43.0       80835  2010
+#> 3 Richmond         145 NSW      53.0    47.0       85278  2013
+#> 4 Richmond         145 NSW      54.0    46.0       98398  2016
+#> 5 Richmond         145 NSW      54.1    45.9      100320  2019
+#> 6 Richmond         145 NSW      58.2    41.8       99784  2022
+#> 7 Richmond         145 NSW      60      40        104952  2025
 ```
 
-```{r tpp-plot}
+
+``` r
 ggplot(tpp_richmond, aes(x = year)) +
   geom_line(aes(y = alp_pct, colour = "ALP"), linewidth = 1.2) +
   geom_point(aes(y = alp_pct, colour = "ALP"), size = 3) +
@@ -88,6 +108,8 @@ ggplot(tpp_richmond, aes(x = year)) +
         panel.grid.minor = element_blank())
 ```
 
+![plot of chunk tpp-plot](figures/richmond-tpp-plot-1.png)
+
 ---
 
 ## 3. Who won each election?
@@ -95,7 +117,8 @@ ggplot(tpp_richmond, aes(x = year)) +
 `get_members_elected()` returns the elected member for every division. We filter
 to Richmond to build a candidate-by-year summary.
 
-```{r members}
+
+``` r
 members_richmond <- map_dfr(years, function(yr) {
   tryCatch(
     get_members_elected(yr) |>
@@ -108,6 +131,16 @@ members_richmond <- map_dfr(years, function(yr) {
 members_richmond |>
   select(year, given_name = givennm, surname, party = partyab) |>
   arrange(year)
+#> # A tibble: 7 × 4
+#>    year given_name surname party
+#>   <dbl> <chr>      <chr>   <chr>
+#> 1  2007 Justine    ELLIOT  ALP  
+#> 2  2010 Justine    ELLIOT  ALP  
+#> 3  2013 Justine    ELLIOT  ALP  
+#> 4  2016 Justine    ELLIOT  ALP  
+#> 5  2019 Justine    ELLIOT  ALP  
+#> 6  2022 Justine    ELLIOT  ALP  
+#> 7  2025 Justine    ELLIOT  ALP
 ```
 
 ---
@@ -118,7 +151,8 @@ First preferences show how votes were distributed across all candidates before
 preferences were distributed. This reveals the full competitive landscape beyond
 just the two-party contest.
 
-```{r fp-data}
+
+``` r
 fp_richmond <- map_dfr(years, function(yr) {
   get_fp(yr) |>
     filter(tolower(division) == "richmond") |>
@@ -126,7 +160,8 @@ fp_richmond <- map_dfr(years, function(yr) {
 })
 ```
 
-```{r fp-totals}
+
+``` r
 # Total formal votes per year (for calculating shares)
 fp_totals <- fp_richmond |>
   group_by(year) |>
@@ -148,7 +183,8 @@ fp_major <- fp_richmond |>
   )
 ```
 
-```{r fp-plot}
+
+``` r
 ggplot(fp_major, aes(x = year, y = pct, colour = party_label)) +
   geom_line(linewidth = 1.1) +
   geom_point(size = 2.5) +
@@ -172,6 +208,8 @@ ggplot(fp_major, aes(x = year, y = pct, colour = party_label)) +
         panel.grid.minor = element_blank())
 ```
 
+![plot of chunk fp-plot](figures/richmond-fp-plot-1.png)
+
 ---
 
 ## 5. How did Richmond swing relative to NSW?
@@ -179,7 +217,8 @@ ggplot(fp_major, aes(x = year, y = pct, colour = party_label)) +
 Compare Richmond's election-to-election swing against all other NSW divisions
 to see whether it moved with or against the state trend.
 
-```{r swing-pairs}
+
+``` r
 # Build consecutive election pairs from years with downloads
 election_pairs <- Map(c, head(years, -1), tail(years, -1))
 
@@ -190,7 +229,8 @@ nsw_swings <- map_dfr(election_pairs, function(pair) {
 })
 ```
 
-```{r swing-richmond}
+
+``` r
 richmond_swing <- nsw_swings |>
   filter(tolower(division) == "richmond") |>
   select(period, division, alp_swing, year_from, year_to)
@@ -206,9 +246,19 @@ swing_comparison <- richmond_swing |>
 swing_comparison |>
   select(period, richmond_swing = alp_swing, nsw_avg = avg_alp_swing,
          relative_swing)
+#> # A tibble: 6 × 4
+#>   period    richmond_swing nsw_avg relative_swing
+#>   <chr>              <dbl>   <dbl>          <dbl>
+#> 1 2007–2010          -1.88   -4.56          2.68 
+#> 2 2010–2013          -4.01   -3.27         -0.739
+#> 3 2013–2016           0.98    4.11         -3.13 
+#> 4 2016–2019           0.12   -1.31          1.43 
+#> 5 2019–2022           4.15    3.14          1.01 
+#> 6 2022–2025           1.77    3.97         -2.20
 ```
 
-```{r swing-plot}
+
+``` r
 swing_comparison |>
   select(period, richmond_swing = alp_swing, nsw_avg = avg_alp_swing) |>
   tidyr::pivot_longer(c(richmond_swing, nsw_avg),
@@ -232,13 +282,16 @@ swing_comparison |>
         panel.grid.minor = element_blank())
 ```
 
+![plot of chunk swing-plot](figures/richmond-swing-plot-1.png)
+
 ---
 
 ## 6. Enrolment and turnout over time
 
 Is the electorate growing? Is turnout holding up?
 
-```{r turnout}
+
+``` r
 turnout_richmond <- map_dfr(years, function(yr) {
   get_turnout(yr) |>
     filter(tolower(divisionnm) == "richmond") |>
@@ -246,9 +299,21 @@ turnout_richmond <- map_dfr(years, function(yr) {
 })
 
 turnout_richmond
+#> # A tibble: 7 × 8
+#>   divisionnm  year divisionid stateab enrolment turnout turnoutpercentage
+#>   <chr>      <dbl>      <dbl> <chr>       <dbl>   <dbl>             <dbl>
+#> 1 Richmond    2007        145 NSW         90103   85133              94.5
+#> 2 Richmond    2010        145 NSW         92391   85587              92.6
+#> 3 Richmond    2013        145 NSW         97421   89681              92.1
+#> 4 Richmond    2016        145 NSW        112715  102146              90.6
+#> 5 Richmond    2019        145 NSW        119332  108381              90.8
+#> 6 Richmond    2022        145 NSW        118638  107208              90.4
+#> 7 Richmond    2025        145 NSW        126814  113552              89.5
+#> # ℹ 1 more variable: turnoutswing <dbl>
 ```
 
-```{r enrolment}
+
+``` r
 enrolment_richmond <- map_dfr(years, function(yr) {
   get_enrolment(yr) |>
     filter(tolower(divisionnm) == "richmond") |>
@@ -256,6 +321,20 @@ enrolment_richmond <- map_dfr(years, function(yr) {
 })
 
 enrolment_richmond
+#> # A tibble: 7 × 12
+#>   divisionnm  year divisionid stateab closeofrollsenrolment
+#>   <chr>      <dbl>      <dbl> <chr>                   <dbl>
+#> 1 Richmond    2007        145 NSW                     90018
+#> 2 Richmond    2010        145 NSW                     92384
+#> 3 Richmond    2013        145 NSW                     97338
+#> 4 Richmond    2016        145 NSW                    112820
+#> 5 Richmond    2019        145 NSW                    119446
+#> 6 Richmond    2022        145 NSW                    118652
+#> 7 Richmond    2025        145 NSW                    126908
+#> # ℹ 7 more variables: notebookrolladditions <dbl>, notebookrolldeletions <dbl>,
+#> #   reinstatementspostal <dbl>, reinstatementsprepoll <dbl>,
+#> #   reinstatementsabsent <dbl>, reinstatementsprovisional <dbl>,
+#> #   enrolment <dbl>
 ```
 
 ---
