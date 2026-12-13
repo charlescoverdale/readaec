@@ -542,7 +542,19 @@ get_swing(from, to, division = NULL, state = NULL, refresh = FALSE)
 
 **Returns**
 
-A data frame with one row per division containing: divisionDivision name (from the later election) division_idAEC division ID stateState abbreviation alp_pct_from, alp_pct_toALP TPP percentage in each election lnp_pct_from, lnp_pct_toLNP TPP percentage in each election alp_swingChange in ALP TPP (positive = swing to ALP) lnp_swingChange in LNP TPP (positive = swing to LNP) winner_from, winner_toParty that won the seat in each election tpp_leader_from, tpp_leader_toWhich of ALP/LNP led the TPP count seat_changedTRUE if the seat changed hands redistribution_flagTRUE if the division only appears in one election
+A data frame with one row per division containing:
+
+- `division`: Division name (from the later election)
+- `division_id`: AEC division ID
+- `state`: State abbreviation
+- `alp_pct_from, alp_pct_to`: ALP TPP percentage in each election
+- `lnp_pct_from, lnp_pct_to`: LNP TPP percentage in each election
+- `alp_swing`: Change in ALP TPP (positive = swing to ALP)
+- `lnp_swing`: Change in LNP TPP (positive = swing to LNP)
+- `winner_from, winner_to`: Party that won the seat in each election
+- `tpp_leader_from, tpp_leader_to`: Which of ALP/LNP led the TPP count
+- `seat_changed`: TRUE if the seat changed hands
+- `redistribution_flag`: TRUE if the division only appears in one election
 
 **Example**
 
