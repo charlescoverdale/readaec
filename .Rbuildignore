@@ -10,3 +10,4 @@
 ^vignettes/.*\.Rmd\.orig$
 ^vignettes/precompute\.R$
 ^\.[^/]+$
+^llms\.txt$

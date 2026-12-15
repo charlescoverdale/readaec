@@ -1,0 +1,41 @@
+# readaec
+
+> Provides clean, tidy access to Australian Electoral Commission (AEC) federal election data. Install with `install.packages("readaec")`.
+
+Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/readaec/main/llms-full.txt
+
+Version: 0.2.1. License: MIT.
+
+## Functions
+
+- [`clear_cache()`](https://charlescoverdale.github.io/readaec/reference/clear_cache.html): Clear the local AEC data cache
+- [`get_by_election_candidates()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_candidates.html): Get by-election candidates
+- [`get_by_election_fp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_fp.html): Get by-election first preference votes by polling place
+- [`get_by_election_tcp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_tcp.html): Get by-election two-candidate preferred votes by polling place
+- [`get_by_election_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_tpp.html): Get by-election two-party preferred votes by polling place
+- [`get_candidates()`](https://charlescoverdale.github.io/readaec/reference/get_candidates.html): Get all candidates for an election
+- [`get_dop()`](https://charlescoverdale.github.io/readaec/reference/get_dop.html): Get the full distribution of preferences by division
+- [`get_enrolment()`](https://charlescoverdale.github.io/readaec/reference/get_enrolment.html): Get enrolment by division
+- [`get_fp()`](https://charlescoverdale.github.io/readaec/reference/get_fp.html): Get first preference votes by division
+- [`get_fp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_fp_by_booth.html): Get first preference votes by polling place
+- [`get_members_elected()`](https://charlescoverdale.github.io/readaec/reference/get_members_elected.html): Get members elected to the House of Representatives
+- [`get_polling_places()`](https://charlescoverdale.github.io/readaec/reference/get_polling_places.html): Get polling place locations
+- [`get_referendum_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.html): Get referendum results by polling place
+- [`get_referendum_turnout()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_turnout.html): Get referendum turnout
+- [`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.html): Get Senate first preference votes by state
+- [`get_senators_elected()`](https://charlescoverdale.github.io/readaec/reference/get_senators_elected.html): Get senators elected
+- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.html): Compare TPP results between two elections
+- [`get_tcp()`](https://charlescoverdale.github.io/readaec/reference/get_tcp.html): Get two-candidate preferred votes by division
+- [`get_tcp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tcp_by_booth.html): Get two-candidate preferred votes by polling place
+- [`get_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_tpp.html): Get two-party preferred votes by division
+- [`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.html): Get two-party preferred votes by polling place
+- [`get_turnout()`](https://charlescoverdale.github.io/readaec/reference/get_turnout.html): Get turnout by division
+- [`list_by_elections()`](https://charlescoverdale.github.io/readaec/reference/list_by_elections.html): List all federal by-elections
+- [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.html): List all available federal elections
+- [`list_referendums()`](https://charlescoverdale.github.io/readaec/reference/list_referendums.html): List available referendums
+
+## Documentation
+
+- [Full reference](https://charlescoverdale.github.io/readaec/reference/)
+- [GitHub](https://github.com/charlescoverdale/readaec)
+- [CRAN](https://CRAN.R-project.org/package=readaec)
