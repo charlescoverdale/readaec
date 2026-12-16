@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Case study: Richmond electorate (2007–2025) • readaec</title>
+<title>Richmond: a safe seat in a three-horse race • readaec</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Case study: Richmond electorate (2007–2025)">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Richmond: a safe seat in a three-horse race">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -32,7 +32,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/richmond-example.html">Case study: Richmond electorate (2007–2025)</a></li>
+<li><a class="dropdown-item" href="../articles/richmond-example.html">Richmond: a safe seat in a three-horse race</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -55,7 +55,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Case study: Richmond electorate (2007–2025)</h1>
+      <h1>Richmond: a safe seat in a three-horse race</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/readaec/blob/main/vignettes/richmond-example.Rmd" class="external-link"><code>vignettes/richmond-example.Rmd</code></a></small>
@@ -68,341 +68,456 @@
      Rscript vignettes/precompute.R from the package root to rebuild
      richmond-example.Rmd. The AEC blocks GitHub-hosted runners, so the
      vignette is knitted locally and its output committed. -->
-<p>Richmond is a federal electorate in northern New South Wales,
-covering the Northern Rivers region including Ballina, Lismore, Byron
-Bay, and Tweed Heads. Historically a Labor–National marginal, it has
-been contested by the Nationals, Labor, and (more recently)
-teal/independent candidates.</p>
-<p>This vignette walks through a complete single-electorate analysis
-using readaec.</p>
+<p>Richmond, on the far north coast of New South Wales, looks like one
+of Labor’s safer seats. Justine Elliot has held it since 2004 and won in
+2025 with 60% of the two-candidate vote, a margin of 10 points.</p>
+<p>That number hides the real contest. Labor, the Greens and the
+Nationals each win between a quarter and a third of first preferences,
+and the seat is decided at the second-last count, when one of the three
+is knocked out. In 2025 Labor survived that count by 3.2 points. Had the
+Greens finished ahead of Labor at that stage, Labor’s preferences would
+very probably have elected them.</p>
+<p>This article tells that story with readaec, and every number in it
+comes from the code shown. The same steps work for any of the 150 seats:
+the final section wraps them into a function.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/readaec/">readaec</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://purrr.tidyverse.org/" class="external-link">purrr</a></span><span class="op">)</span></span></code></pre></div>
-<hr>
-<div class="section level2">
-<h2 id="available-elections">1. Available elections<a class="anchor" aria-label="anchor" href="#available-elections"></a>
-</h2>
-<p>Start by confirming which elections we have data for.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   year event_id       date               type has_downloads</span></span>
-<span><span class="co">#&gt; 1 2001    10822 2001-11-10            general         FALSE</span></span>
-<span><span class="co">#&gt; 2 2004    12246 2004-10-09            general         FALSE</span></span>
-<span><span class="co">#&gt; 3 2007    13745 2007-11-24            general          TRUE</span></span>
-<span><span class="co">#&gt; 4 2010    15508 2010-08-21            general          TRUE</span></span>
-<span><span class="co">#&gt; 5 2013    17496 2013-09-07            general          TRUE</span></span>
-<span><span class="co">#&gt; 6 2016    20499 2016-07-02 double_dissolution          TRUE</span></span>
-<span><span class="co">#&gt; 7 2019    24310 2019-05-18            general          TRUE</span></span>
-<span><span class="co">#&gt; 8 2022    27966 2022-05-21            general          TRUE</span></span>
-<span><span class="co">#&gt; 9 2025    31496 2025-05-03            general          TRUE</span></span></code></pre></div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="two-party-preferred-trend">2. Two-party preferred trend<a class="anchor" aria-label="anchor" href="#two-party-preferred-trend"></a>
-</h2>
-<p>Pull the TPP result for Richmond in every election since 2007. The
-<code><a href="../reference/get_tpp.html">get_tpp()</a></code> function returns one row per division; we filter
-to Richmond and stack the years. AEC results downloads start in 2007, so
-the 2001 and 2004 elections are not included.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># AEC CSV downloads are available from 2007 onwards</span></span>
-<span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">year</span><span class="op">[</span><span class="fu"><a href="../reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">has_downloads</span><span class="op">]</span></span>
-<span></span>
-<span><span class="va">tpp_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_tpp.html">get_tpp</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">division</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">division</span>, <span class="va">division_id</span>, <span class="va">state</span>, <span class="va">alp_pct</span>, <span class="va">lnp_pct</span>, <span class="va">total_votes</span>, <span class="va">year</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">tpp_richmond</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 7</span></span>
-<span><span class="co">#&gt;   division division_id state alp_pct lnp_pct total_votes  year</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt; &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Richmond         145 NSW      58.9    41.1       81486  2007</span></span>
-<span><span class="co">#&gt; 2 Richmond         145 NSW      57.0    43.0       80835  2010</span></span>
-<span><span class="co">#&gt; 3 Richmond         145 NSW      53.0    47.0       85278  2013</span></span>
-<span><span class="co">#&gt; 4 Richmond         145 NSW      54.0    46.0       98398  2016</span></span>
-<span><span class="co">#&gt; 5 Richmond         145 NSW      54.1    45.9      100320  2019</span></span>
-<span><span class="co">#&gt; 6 Richmond         145 NSW      58.2    41.8       99784  2022</span></span>
-<span><span class="co">#&gt; 7 Richmond         145 NSW      60      40        104952  2025</span></span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">tpp_richmond</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">alp_pct</span>, colour <span class="op">=</span> <span class="st">"ALP"</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">alp_pct</span>, colour <span class="op">=</span> <span class="st">"ALP"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">lnp_pct</span>, colour <span class="op">=</span> <span class="st">"LNP/Nat"</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">lnp_pct</span>, colour <span class="op">=</span> <span class="st">"LNP/Nat"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">50</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, colour <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">years</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.3</span>, y <span class="op">=</span> <span class="fl">51</span>,</span>
-<span>           label <span class="op">=</span> <span class="st">"50% — majority"</span>, size <span class="op">=</span> <span class="fl">3</span>, colour <span class="op">=</span> <span class="st">"grey50"</span>, hjust <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALP"</span> <span class="op">=</span> <span class="st">"#E4281B"</span>, <span class="st">"LNP/Nat"</span> <span class="op">=</span> <span class="st">"#1C4F9C"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">years</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">70</span><span class="op">)</span>,</span>
-<span>                     labels <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title    <span class="op">=</span> <span class="st">"Richmond (NSW): two-party preferred vote, 2007–2025"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"ALP vs LNP/National Coalition"</span>,</span>
-<span>    x        <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    y        <span class="op">=</span> <span class="st">"TPP vote share"</span>,</span>
-<span>    colour   <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    caption  <span class="op">=</span> <span class="st">"Source: Australian Electoral Commission via readaec"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
-<span>        panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figures/richmond-tpp-plot-1.png" alt="plot of chunk tpp-plot"><div class="figcaption">plot of chunk tpp-plot</div>
-</div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="who-won-each-election">3. Who won each election?<a class="anchor" aria-label="anchor" href="#who-won-each-election"></a>
-</h2>
-<p><code><a href="../reference/get_members_elected.html">get_members_elected()</a></code> returns the elected member for
-every division. We filter to Richmond to build a candidate-by-year
-summary.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">members_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="../reference/get_members_elected.html">get_members_elected</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">divisionnm</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">divisionnm</span>, <span class="va">surname</span>, <span class="va">givennm</span>, <span class="va">partyab</span>, <span class="va">stateab</span>, <span class="va">year</span><span class="op">)</span>,</span>
-<span>    error <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="cn">NULL</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">members_richmond</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, given_name <span class="op">=</span> <span class="va">givennm</span>, <span class="va">surname</span>, party <span class="op">=</span> <span class="va">partyab</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 4</span></span>
-<span><span class="co">#&gt;    year given_name surname party</span></span>
-<span><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;   &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1  2007 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 2  2010 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 3  2013 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 4  2016 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 5  2019 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 6  2022 Justine    ELLIOT  ALP  </span></span>
-<span><span class="co">#&gt; 7  2025 Justine    ELLIOT  ALP</span></span></code></pre></div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="first-preference-vote-breakdown">4. First preference vote breakdown<a class="anchor" aria-label="anchor" href="#first-preference-vote-breakdown"></a>
-</h2>
-<p>First preferences show how votes were distributed across all
-candidates before preferences were distributed. This reveals the full
-competitive landscape beyond just the two-party contest.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fp_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">division</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">division</span>, <span class="va">surname</span>, <span class="va">given_name</span>, <span class="va">party</span>, <span class="va">party_name</span>, <span class="va">total_votes</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Total formal votes per year (for calculating shares)</span></span>
-<span><span class="va">fp_totals</span> <span class="op">&lt;-</span> <span class="va">fp_richmond</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>total_formal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">total_votes</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Major party shares</span></span>
-<span><span class="va">fp_major</span> <span class="op">&lt;-</span> <span class="va">fp_richmond</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">party</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALP"</span>, <span class="st">"NAT"</span>, <span class="st">"NP"</span>, <span class="st">"LIB"</span>, <span class="st">"GRN"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">fp_totals</span>, by <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
-<span>    pct <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">total_votes</span> <span class="op">/</span> <span class="va">total_formal</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>    party_label <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>      <span class="va">party</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NAT"</span>, <span class="st">"NP"</span><span class="op">)</span> <span class="op">~</span> <span class="st">"Nationals"</span>,</span>
-<span>      <span class="va">party</span> <span class="op">==</span> <span class="st">"ALP"</span>             <span class="op">~</span> <span class="st">"ALP"</span>,</span>
-<span>      <span class="va">party</span> <span class="op">==</span> <span class="st">"LIB"</span>             <span class="op">~</span> <span class="st">"Liberal"</span>,</span>
-<span>      <span class="va">party</span> <span class="op">==</span> <span class="st">"GRN"</span>             <span class="op">~</span> <span class="st">"Greens"</span>,</span>
-<span>      <span class="cn">TRUE</span>                       <span class="op">~</span> <span class="va">party</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">fp_major</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">pct</span>, colour <span class="op">=</span> <span class="va">party_label</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"ALP"</span>       <span class="op">=</span> <span class="st">"#E4281B"</span>,</span>
-<span>    <span class="st">"Nationals"</span> <span class="op">=</span> <span class="st">"#006644"</span>,</span>
-<span>    <span class="st">"Liberal"</span>   <span class="op">=</span> <span class="st">"#1C4F9C"</span>,</span>
-<span>    <span class="st">"Greens"</span>    <span class="op">=</span> <span class="st">"#10C25B"</span></span>
-<span>  <span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="va">years</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title   <span class="op">=</span> <span class="st">"Richmond (NSW): first preference vote shares"</span>,</span>
-<span>    x       <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    y       <span class="op">=</span> <span class="st">"First preference share"</span>,</span>
-<span>    colour  <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    caption <span class="op">=</span> <span class="st">"Source: AEC via readaec"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
-<span>        panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figures/richmond-fp-plot-1.png" alt="plot of chunk fp-plot"><div class="figcaption">plot of chunk fp-plot</div>
-</div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="how-did-richmond-swing-relative-to-nsw">5. How did Richmond swing relative to NSW?<a class="anchor" aria-label="anchor" href="#how-did-richmond-swing-relative-to-nsw"></a>
-</h2>
-<p>Compare Richmond’s election-to-election swing against all other NSW
-divisions to see whether it moved with or against the state trend.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Build consecutive election pairs from years with downloads</span></span>
-<span><span class="va">election_pairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/funprog.html" class="external-link">Map</a></span><span class="op">(</span><span class="va">c</span>, <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">years</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">years</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">nsw_swings</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">election_pairs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">pair</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_swing.html">get_swing</a></span><span class="op">(</span><span class="va">pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>, state <span class="op">=</span> <span class="st">"NSW"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="va">redistribution_flag</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">pair</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="st">"–"</span>, <span class="va">pair</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">richmond_swing</span> <span class="op">&lt;-</span> <span class="va">nsw_swings</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">division</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">period</span>, <span class="va">division</span>, <span class="va">alp_swing</span>, <span class="va">year_from</span>, <span class="va">year_to</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">nsw_avg_swing</span> <span class="op">&lt;-</span> <span class="va">nsw_swings</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">period</span>, <span class="va">year_from</span>, <span class="va">year_to</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>avg_alp_swing <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">alp_swing</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">swing_comparison</span> <span class="op">&lt;-</span> <span class="va">richmond_swing</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">nsw_avg_swing</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"period"</span>, <span class="st">"year_from"</span>, <span class="st">"year_to"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>relative_swing <span class="op">=</span> <span class="va">alp_swing</span> <span class="op">-</span> <span class="va">avg_alp_swing</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">swing_comparison</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">period</span>, richmond_swing <span class="op">=</span> <span class="va">alp_swing</span>, nsw_avg <span class="op">=</span> <span class="va">avg_alp_swing</span>,</span>
-<span>         <span class="va">relative_swing</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
-<span><span class="co">#&gt;   period    richmond_swing nsw_avg relative_swing</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;              &lt;dbl&gt;   &lt;dbl&gt;          &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2007–2010          -1.88   -4.56          2.68 </span></span>
-<span><span class="co">#&gt; 2 2010–2013          -4.01   -3.27         -0.739</span></span>
-<span><span class="co">#&gt; 3 2013–2016           0.98    4.11         -3.13 </span></span>
-<span><span class="co">#&gt; 4 2016–2019           0.12   -1.31          1.43 </span></span>
-<span><span class="co">#&gt; 5 2019–2022           4.15    3.14          1.01 </span></span>
-<span><span class="co">#&gt; 6 2022–2025           1.77    3.97         -2.20</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">swing_comparison</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">period</span>, richmond_swing <span class="op">=</span> <span class="va">alp_swing</span>, nsw_avg <span class="op">=</span> <span class="va">avg_alp_swing</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">richmond_swing</span>, <span class="va">nsw_avg</span><span class="op">)</span>,</span>
-<span>                      names_to <span class="op">=</span> <span class="st">"series"</span>, values_to <span class="op">=</span> <span class="st">"swing"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>series <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="va">series</span> <span class="op">==</span> <span class="st">"richmond_swing"</span>, <span class="st">"Richmond"</span>, <span class="st">"NSW average"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">period</span>, y <span class="op">=</span> <span class="va">swing</span>, fill <span class="op">=</span> <span class="va">series</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>position <span class="op">=</span> <span class="st">"dodge"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey40"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Richmond"</span> <span class="op">=</span> <span class="st">"#E4281B"</span>, <span class="st">"NSW average"</span> <span class="op">=</span> <span class="st">"grey70"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">x</span> <span class="op">&gt;</span> <span class="fl">0</span>, <span class="st">"+"</span>, <span class="st">""</span><span class="op">)</span>, <span class="va">x</span>, <span class="st">"pp"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
-<span>    title   <span class="op">=</span> <span class="st">"Richmond ALP swing vs NSW average"</span>,</span>
-<span>    x       <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    y       <span class="op">=</span> <span class="st">"ALP swing (percentage points)"</span>,</span>
-<span>    fill    <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>    caption <span class="op">=</span> <span class="st">"Source: AEC via readaec"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">13</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>,</span>
-<span>        axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">30</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>        panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="float">
-<img src="figures/richmond-swing-plot-1.png" alt="plot of chunk swing-plot"><div class="figcaption">plot of chunk swing-plot</div>
-</div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="enrolment-and-turnout-over-time">6. Enrolment and turnout over time<a class="anchor" aria-label="anchor" href="#enrolment-and-turnout-over-time"></a>
-</h2>
-<p>Is the electorate growing? Is turnout holding up?</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">turnout_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_turnout.html">get_turnout</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">divisionnm</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">divisionnm</span>, <span class="va">year</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">turnout_richmond</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 8</span></span>
-<span><span class="co">#&gt;   divisionnm  year divisionid stateab enrolment turnout turnoutpercentage</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;       &lt;dbl&gt;   &lt;dbl&gt;             &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Richmond    2007        145 NSW         90103   85133              94.5</span></span>
-<span><span class="co">#&gt; 2 Richmond    2010        145 NSW         92391   85587              92.6</span></span>
-<span><span class="co">#&gt; 3 Richmond    2013        145 NSW         97421   89681              92.1</span></span>
-<span><span class="co">#&gt; 4 Richmond    2016        145 NSW        112715  102146              90.6</span></span>
-<span><span class="co">#&gt; 5 Richmond    2019        145 NSW        119332  108381              90.8</span></span>
-<span><span class="co">#&gt; 6 Richmond    2022        145 NSW        118638  107208              90.4</span></span>
-<span><span class="co">#&gt; 7 Richmond    2025        145 NSW        126814  113552              89.5</span></span>
-<span><span class="co">#&gt; # ℹ 1 more variable: turnoutswing &lt;dbl&gt;</span></span></code></pre></div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">enrolment_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, <span class="kw">function</span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_enrolment.html">get_enrolment</a></span><span class="op">(</span><span class="va">yr</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">divisionnm</span><span class="op">)</span> <span class="op">==</span> <span class="st">"richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">divisionnm</span>, <span class="va">year</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html" class="external-link">everything</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">enrolment_richmond</span></span>
-<span><span class="co">#&gt; # A tibble: 7 × 12</span></span>
-<span><span class="co">#&gt;   divisionnm  year divisionid stateab closeofrollsenrolment</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;      &lt;dbl&gt; &lt;chr&gt;                   &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 Richmond    2007        145 NSW                     90018</span></span>
-<span><span class="co">#&gt; 2 Richmond    2010        145 NSW                     92384</span></span>
-<span><span class="co">#&gt; 3 Richmond    2013        145 NSW                     97338</span></span>
-<span><span class="co">#&gt; 4 Richmond    2016        145 NSW                    112820</span></span>
-<span><span class="co">#&gt; 5 Richmond    2019        145 NSW                    119446</span></span>
-<span><span class="co">#&gt; 6 Richmond    2022        145 NSW                    118652</span></span>
-<span><span class="co">#&gt; 7 Richmond    2025        145 NSW                    126908</span></span>
-<span><span class="co">#&gt; # ℹ 7 more variables: notebookrolladditions &lt;dbl&gt;, notebookrolldeletions &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   reinstatementspostal &lt;dbl&gt;, reinstatementsprepoll &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   reinstatementsabsent &lt;dbl&gt;, reinstatementsprovisional &lt;dbl&gt;,</span></span>
-<span><span class="co">#&gt; #   enrolment &lt;dbl&gt;</span></span></code></pre></div>
-<hr>
-</div>
-<div class="section level2">
-<h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
-</h2>
-<p>This case study shows how a few lines of readaec code can reconstruct
-the full electoral history of any Australian federal division:</p>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://purrr.tidyverse.org/" class="external-link">purrr</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span></code></pre></div>
 <table class="table">
-<thead><tr class="header">
-<th>Function</th>
-<th>What it gives you</th>
-</tr></thead>
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
 <tbody>
 <tr class="odd">
-<td><code>get_tpp(year)</code></td>
-<td>ALP vs LNP two-party preferred by division</td>
+<td><strong>Member</strong></td>
+<td>Justine Elliot (Labor), since 2004</td>
 </tr>
 <tr class="even">
-<td><code>get_fp(year)</code></td>
-<td>First preferences by candidate</td>
+<td><strong>Margin after 2025</strong></td>
+<td>Labor 10.0% versus the Nationals</td>
 </tr>
 <tr class="odd">
-<td><code>get_members_elected(year)</code></td>
-<td>Who won each seat</td>
+<td><strong>Gap that matters</strong></td>
+<td>Labor 3.2 points ahead of the Greens at the last three</td>
 </tr>
 <tr class="even">
-<td><code>get_swing(from, to)</code></td>
-<td>Election-to-election TPP change</td>
+<td><strong>Councils</strong></td>
+<td>Tweed, Byron, Ballina</td>
 </tr>
 <tr class="odd">
-<td><code>get_enrolment(year)</code></td>
-<td>Enrolled voters by division</td>
-</tr>
-<tr class="even">
-<td><code>get_turnout(year)</code></td>
-<td>Turnout metrics by division</td>
-</tr>
-<tr class="odd">
-<td><code>get_fp_by_booth(year, state)</code></td>
-<td>First preferences at booth level</td>
+<td><strong>Enrolled voters, 2025</strong></td>
+<td>126,814</td>
 </tr>
 </tbody>
 </table>
-<p>For spatial analysis, combine <code><a href="../reference/get_fp_by_booth.html">get_fp_by_booth()</a></code> with
-<code><a href="../reference/get_polling_places.html">get_polling_places()</a></code> to map results at the polling-place
-level.</p>
+<div class="section level2">
+<h2 id="the-seat">The seat<a class="anchor" aria-label="anchor" href="#the-seat"></a>
+</h2>
+<p>Richmond is one of the original federation seats. The Country Party
+(now the Nationals) won it in 1922 and held it for most of the next
+seven decades, for much of that time through one family: Larry Anthony
+(1937 to 1957), his son Doug Anthony (1957 to 1984, later Deputy Prime
+Minister), and Doug’s son Larry (1996 to 2004). Labor’s Neville Newell
+broke the run in 1990 by defeating the sitting Nationals leader, Charles
+Blunt. Elliot took the seat from the younger Larry Anthony in 2004 and
+has held it since.</p>
+<p>The electorate today runs from Tweed Heads on the Queensland border,
+down through Murwillumbah, Byron Bay and Mullumbimby, to Ballina. It
+mixes Gold Coast commuter suburbs, retirement towns, farming hinterland
+and some of the strongest Greens territory in the country.</p>
+</div>
+<div class="section level2">
+<h2 id="a-seat-decided-at-the-second-last-count">A seat decided at the second-last count<a class="anchor" aria-label="anchor" href="#a-seat-decided-at-the-second-last-count"></a>
+</h2>
+<p>Australian lower house seats are counted by full preferential voting.
+If no candidate has a majority of first preferences, the candidate with
+the fewest votes is excluded and their ballots are passed on to the next
+preference marked. This repeats until two candidates remain.</p>
+<p><code><a href="../reference/get_dop.html">get_dop()</a></code> returns that whole process: one row per
+candidate per count, with each candidate’s running total.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dop_2025</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_dop.html">get_dop</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">calculationtype</span> <span class="op">==</span> <span class="st">"Preference Percent"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dop_2025</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">countnumber</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">countnumber</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">countnumber</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>         <span class="va">calculationvalue</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span>count <span class="op">=</span> <span class="va">countnumber</span>, <span class="va">surname</span>, <span class="va">party</span>, pct <span class="op">=</span> <span class="va">calculationvalue</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">count</span>, values_from <span class="op">=</span> <span class="va">pct</span>, names_prefix <span class="op">=</span> <span class="st">"count_"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 10 × 5</span></span>
+<span><span class="co">#&gt;    surname  party count_0 count_7 count_8</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;    &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 NOLAN    GRN     26.5     30.5      NA</span></span>
+<span><span class="co">#&gt;  2 ELLIOT   ALP     30.4     33.8      60</span></span>
+<span><span class="co">#&gt;  3 LOUGHREY IND      1.67    NA        NA</span></span>
+<span><span class="co">#&gt;  4 MYE      ON       5.44    NA        NA</span></span>
+<span><span class="co">#&gt;  5 McMAHON  HMP      3.81    NA        NA</span></span>
+<span><span class="co">#&gt;  6 PETERKIN CYA      1.96    NA        NA</span></span>
+<span><span class="co">#&gt;  7 HONE     NP      24.6     35.7      40</span></span>
+<span><span class="co">#&gt;  8 WILLIS   LTP      1.54    NA        NA</span></span>
+<span><span class="co">#&gt;  9 McKENZIE IND      0.93    NA        NA</span></span>
+<span><span class="co">#&gt; 10 CURTIN   GRPF     3.21    NA        NA</span></span></code></pre></div>
+<p>Ten candidates stood. Seven were excluded one by one, and at count
+seven three were left: the Nationals’ Kimberly Hone on 35.7%, Elliot on
+33.8% and the Greens’ Mandy Nolan on 30.5%. Nolan was excluded, her
+preferences flowed overwhelmingly to Labor, and Elliot won 60 to 40.</p>
+<p><img src="figures/richmond-hero-1.png" alt="Line chart of each candidate's share of the vote at every count in Richmond in 2025. Labor, the Greens and the Nationals start between 24.6% and 30.4%, climb together as seven minor candidates are excluded, and reach 33.8%, 30.5% and 35.7% at the seventh count. The Greens are then excluded and Labor wins 60% to 40%." width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="two-margins">Two margins<a class="anchor" aria-label="anchor" href="#two-margins"></a>
+</h2>
+<p>The AEC publishes a seat’s margin as the winner’s
+two-candidate-preferred vote minus 50. In a three-horse race a better
+measure is the gap at the last three: how far the third-placed candidate
+there was from overtaking the candidate who went on to win. Antony Green
+uses this measure for Richmond in his ABC election guide.</p>
+<p>Both come straight out of <code><a href="../reference/get_dop.html">get_dop()</a></code>. The final count
+gives the published margin; the count before it gives the gap at the
+last three.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2007</span>, <span class="fl">2010</span>, <span class="fl">2013</span>, <span class="fl">2016</span>, <span class="fl">2019</span>, <span class="fl">2022</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dop_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/get_dop.html">get_dop</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">calculationtype</span> <span class="op">==</span> <span class="st">"Preference Percent"</span>,</span>
+<span>           <span class="va">calculationvalue</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">final_three</span> <span class="op">&lt;-</span> <span class="va">dop_richmond</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">countnumber</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">countnumber</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">margins</span> <span class="op">&lt;-</span> <span class="va">dop_richmond</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">countnumber</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">countnumber</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>published <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">calculationvalue</span><span class="op">)</span> <span class="op">-</span> <span class="fl">50</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>    <span class="va">final_three</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>      <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>alp <span class="op">=</span> <span class="va">calculationvalue</span><span class="op">[</span><span class="va">party</span> <span class="op">==</span> <span class="st">"ALP"</span><span class="op">]</span>,</span>
+<span>                third <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">calculationvalue</span><span class="op">)</span>,</span>
+<span>                third_party <span class="op">=</span> <span class="va">party</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.min</a></span><span class="op">(</span><span class="va">calculationvalue</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    by <span class="op">=</span> <span class="st">"year"</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>gap_last_three <span class="op">=</span> <span class="va">alp</span> <span class="op">-</span> <span class="va">third</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">margins</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 6</span></span>
+<span><span class="co">#&gt;    year published   alp third third_party gap_last_three</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt;                &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2007      8.87  45.0  16.1 GRN                  28.8 </span></span>
+<span><span class="co">#&gt; 2  2010      6.99  53.9  20.8 LP                   33.2 </span></span>
+<span><span class="co">#&gt; 3  2013      2.98  36.3  19.8 GRN                  16.5 </span></span>
+<span><span class="co">#&gt; 4  2016      3.96  33.8  24.0 GRN                   9.83</span></span>
+<span><span class="co">#&gt; 5  2019      4.08  34.7  23.6 GRN                  11.2 </span></span>
+<span><span class="co">#&gt; 6  2022      8.23  33.4  30.9 GRN                   2.53</span></span>
+<span><span class="co">#&gt; 7  2025     10     33.8  30.5 GRN                   3.24</span></span></code></pre></div>
+<p><img src="figures/richmond-margins-plot-1.png" alt="Line chart of two measures of Labor's lead in Richmond from 2007 to 2025. The published two-candidate margin ranges from 3.0 to 10.0 points. The gap between Labor and the third-placed candidate at the last three falls from 33.2 points in 2010 to 2.5 points in 2022 and 3.2 points in 2025, while the published margin rises to 10.0." width="100%"></p>
+<p>How close was 2025? A shift of half the gap, 1.6 points, from Labor
+to the Greens would have put Nolan and Elliot level on about 32.1% each,
+with the Nationals on 35.7%. Labor would then have been excluded
+instead, and Nolan would have needed only 56% of Labor’s preferences to
+beat the Nationals. That last figure is an assumption about how Labor
+voters would have numbered their ballots: the AEC never counted it.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">f25</span> <span class="op">&lt;-</span> <span class="va">final_three</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op">==</span> <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="va">alp</span> <span class="op">&lt;-</span> <span class="va">f25</span><span class="op">$</span><span class="va">calculationvalue</span><span class="op">[</span><span class="va">f25</span><span class="op">$</span><span class="va">party</span> <span class="op">==</span> <span class="st">"ALP"</span><span class="op">]</span></span>
+<span><span class="va">grn</span> <span class="op">&lt;-</span> <span class="va">f25</span><span class="op">$</span><span class="va">calculationvalue</span><span class="op">[</span><span class="va">f25</span><span class="op">$</span><span class="va">party</span> <span class="op">==</span> <span class="st">"GRN"</span><span class="op">]</span></span>
+<span><span class="va">level</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">alp</span> <span class="op">+</span> <span class="va">grn</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>shift_needed <span class="op">=</span> <span class="op">(</span><span class="va">alp</span> <span class="op">-</span> <span class="va">grn</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>,</span>
+<span>  greens_and_labor_level_at <span class="op">=</span> <span class="va">level</span>,</span>
+<span>  share_of_labor_prefs_greens_need <span class="op">=</span> <span class="op">(</span><span class="fl">50</span> <span class="op">-</span> <span class="va">level</span><span class="op">)</span> <span class="op">/</span> <span class="va">level</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                     shift_needed        greens_and_labor_level_at </span></span>
+<span><span class="co">#&gt;                        1.6200000                       32.1400000 </span></span>
+<span><span class="co">#&gt; share_of_labor_prefs_greens_need </span></span>
+<span><span class="co">#&gt;                        0.5556938</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="twenty-years-of-fragmentation">Twenty years of fragmentation<a class="anchor" aria-label="anchor" href="#twenty-years-of-fragmentation"></a>
+</h2>
+<p>Richmond did not always look like this. In 2007 Labor won 44% of
+first preferences and the Greens 15%. <code><a href="../reference/get_fp.html">get_fp()</a></code> gives every
+candidate’s first preference vote, so the whole history takes a few
+lines.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fp_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fp_share</span> <span class="op">&lt;-</span> <span class="va">fp_richmond</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu">party_group</span><span class="op">(</span><span class="va">party</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>votes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">total_votes</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop_last"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>share <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">votes</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fp_share</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">votes</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">group</span>, values_from <span class="op">=</span> <span class="va">share</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="op">-</span><span class="va">year</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 6</span></span>
+<span><span class="co">#&gt;    year   ALP   GRN   NAT   OTH   LIB</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2007  43.8  14.9  37     4.3  NA  </span></span>
+<span><span class="co">#&gt; 2  2010  39.2  16.2  21.2   4.4  19.1</span></span>
+<span><span class="co">#&gt; 3  2013  33.5  17.7  37.6  11.2  NA  </span></span>
+<span><span class="co">#&gt; 4  2016  31    20.4  37.6  10.9  NA  </span></span>
+<span><span class="co">#&gt; 5  2019  31.7  20.3  36.9  11.1  NA  </span></span>
+<span><span class="co">#&gt; 6  2022  28.8  25.3  23.3  22.6  NA  </span></span>
+<span><span class="co">#&gt; 7  2025  30.4  26.5  24.6  18.6  NA</span></span></code></pre></div>
+<p><img src="figures/richmond-fp-plot-1.png" alt="Line chart of first preference vote shares in Richmond from 2007 to 2025. Labor falls from 43.8% to 30.4%. The Greens rise from 14.9% to 26.5%. The Nationals peak at 37.6% in 2013 and 2016 and fall to 24.6% in 2025." width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="two-electorates-in-one">Two electorates in one<a class="anchor" aria-label="anchor" href="#two-electorates-in-one"></a>
+</h2>
+<p>Seat totals average over very different places.
+<code><a href="../reference/get_fp_by_booth.html">get_fp_by_booth()</a></code> returns first preferences at every
+polling place, and <code><a href="../reference/get_polling_places.html">get_polling_places()</a></code> gives each one’s
+coordinates, so the two together make a map.</p>
+<p>Early voting centres, mobile hospital teams and the divisional office
+are left off the map: they take votes from across the electorate, so
+their location says little about who voted there.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">booth_fp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_fp_by_booth.html">get_fp_by_booth</a></span><span class="op">(</span><span class="fl">2025</span>, state <span class="op">=</span> <span class="st">"NSW"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_share</span> <span class="op">&lt;-</span> <span class="va">booth_fp</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu">party_group</span><span class="op">(</span><span class="va">partyab</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">pollingplace</span>, <span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>votes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop_last"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>total <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">)</span>, share <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">votes</span> <span class="op">/</span> <span class="va">total</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_polling_places.html">get_polling_places</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">latitude</span>, <span class="va">longitude</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_map</span> <span class="op">&lt;-</span> <span class="va">booth_share</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"PPVC|Special Hospital|Divisional Office"</span>, <span class="va">pollingplace</span><span class="op">)</span>,</span>
+<span>         <span class="va">group</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALP"</span>, <span class="st">"GRN"</span>, <span class="st">"NAT"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">places</span>, by <span class="op">=</span> <span class="st">"pollingplaceid"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_map</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">share</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">pollingplace</span>, <span class="va">share</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 9 × 3</span></span>
+<span><span class="co">#&gt; # Groups:   group [3]</span></span>
+<span><span class="co">#&gt;   group pollingplace       share</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt; &lt;chr&gt;              &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 ALP   Skennars Head       37.3</span></span>
+<span><span class="co">#&gt; 2 ALP   Banora Point        36.7</span></span>
+<span><span class="co">#&gt; 3 ALP   Stokers Siding      36.3</span></span>
+<span><span class="co">#&gt; 4 GRN   Wilsons Creek       57.4</span></span>
+<span><span class="co">#&gt; 5 GRN   Coorabell           55.3</span></span>
+<span><span class="co">#&gt; 6 GRN   Durrumbul           53.5</span></span>
+<span><span class="co">#&gt; 7 NAT   Chillingham         34.0</span></span>
+<span><span class="co">#&gt; 8 NAT   Ballina West        31.1</span></span>
+<span><span class="co">#&gt; 9 NAT   Banora Point North  31.1</span></span></code></pre></div>
+<p><img src="figures/richmond-map-1.png" alt="Three maps of Richmond's election-day polling places in 2025, one each for Labor, the Greens and the Nationals, shaded by that party's first preference share. The Greens pass 50% at seven booths, all in Byron Shire, including Mullumbimby, Bangalow and Wilsons Creek. No booth gives Labor more than 37.3% or the Nationals more than 34.0%." width="100%"></p>
+<p>The contrast is stark. The Greens win more than half the vote at
+seven booths, all in Byron Shire: Mullumbimby, Bangalow, Suffolk Park,
+Brunswick Heads and three hinterland villages. No booth anywhere gives
+Labor more than 37.3%, or the Nationals more than 34.0%: Labor holds the
+seat without dominating any part of it.</p>
+<p>The same booths can be grouped by council with a spatial join, which
+turns the map into a table of the three places Richmond is made of.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/" class="external-link">sf</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_council</span> <span class="op">&lt;-</span> <span class="va">booth_map</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html" class="external-link">st_as_sf</a></span><span class="op">(</span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"longitude"</span>, <span class="st">"latitude"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_join.html" class="external-link">st_join</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_transform.html" class="external-link">st_transform</a></span><span class="op">(</span><span class="fu">ozmaps</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/ozmaps/man/abs-data.html" class="external-link">abs_lga</a></span>, <span class="fl">4326</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html" class="external-link">st_drop_geometry</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_council</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span>council <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">" \\(.*"</span>, <span class="st">""</span>, <span class="va">NAME</span><span class="op">)</span>, <span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>votes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">)</span>, total <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">total</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>share <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fl">100</span> <span class="op">*</span> <span class="va">votes</span> <span class="op">/</span> <span class="va">total</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">council</span>, <span class="va">group</span>, <span class="va">share</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">group</span>, values_from <span class="op">=</span> <span class="va">share</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">GRN</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
+<span><span class="co">#&gt;   council   ALP   GRN   NAT</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Byron    22.3  49.6  10.2</span></span>
+<span><span class="co">#&gt; 2 Ballina  31.5  28.5  21.7</span></span>
+<span><span class="co">#&gt; 3 Tweed    29.5  25    22.3</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="half-of-richmond-votes-before-polling-day">Half of Richmond votes before polling day<a class="anchor" aria-label="anchor" href="#half-of-richmond-votes-before-polling-day"></a>
+</h2>
+<p>Where people vote has changed as much as how. <code><a href="../reference/get_fp.html">get_fp()</a></code>
+splits each candidate’s vote by type: ordinary (cast in the electorate,
+whether at a booth or an early voting centre), absent, provisional,
+declaration pre-poll and postal. Early voting centres appear in the
+booth file with “PPVC” in their name, so the two files together separate
+polling day from early voting.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">booth_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/get_fp_by_booth.html">get_fp_by_booth</a></span><span class="op">(</span><span class="va">y</span>, state <span class="op">=</span> <span class="st">"NSW"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">booth_split</span> <span class="op">&lt;-</span> <span class="va">booth_all</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>early  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"PPVC|PREPOLL"</span>, <span class="va">pollingplace</span><span class="op">)</span>,</span>
+<span>         mobile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"Special Hospital"</span>, <span class="va">pollingplace</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>early_ordinary  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">[</span><span class="va">early</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>            mobile_ordinary <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">[</span><span class="va">mobile</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vote_types</span> <span class="op">&lt;-</span> <span class="va">fp_richmond</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">ordinaryvotes</span>, <span class="va">absentvotes</span>, <span class="va">provisionalvotes</span>,</span>
+<span>                     <span class="va">prepollvotes</span>, <span class="va">postalvotes</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">booth_split</span>, by <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span></span>
+<span>    <span class="va">year</span>,</span>
+<span>    `Polling day`     <span class="op">=</span> <span class="va">ordinaryvotes</span> <span class="op">-</span> <span class="va">early_ordinary</span> <span class="op">-</span> <span class="va">mobile_ordinary</span>,</span>
+<span>    `Early in person` <span class="op">=</span> <span class="va">early_ordinary</span> <span class="op">+</span> <span class="va">prepollvotes</span>,</span>
+<span>    Postal            <span class="op">=</span> <span class="va">postalvotes</span>,</span>
+<span>    Other             <span class="op">=</span> <span class="va">absentvotes</span> <span class="op">+</span> <span class="va">provisionalvotes</span> <span class="op">+</span> <span class="va">mobile_ordinary</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">year</span>, names_to <span class="op">=</span> <span class="st">"type"</span>, values_to <span class="op">=</span> <span class="st">"votes"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>share <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">votes</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vote_types</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">votes</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">type</span>, values_from <span class="op">=</span> <span class="va">share</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html" class="external-link">across</a></span><span class="op">(</span><span class="op">-</span><span class="va">year</span>, \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">x</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 7 × 5</span></span>
+<span><span class="co">#&gt;    year `Polling day` `Early in person` Postal Other</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  2007          76.8              12.7    6.4   4.1</span></span>
+<span><span class="co">#&gt; 2  2010          73.3              16.7    6.2   3.8</span></span>
+<span><span class="co">#&gt; 3  2013          62.8              27.1    6.7   3.5</span></span>
+<span><span class="co">#&gt; 4  2016          58.6              32.7    5.7   3  </span></span>
+<span><span class="co">#&gt; 5  2019          46.4              46.6    4.1   2.9</span></span>
+<span><span class="co">#&gt; 6  2022          38.9              48.7   10.8   1.6</span></span>
+<span><span class="co">#&gt; 7  2025          39.5              49.7    8.5   2.4</span></span></code></pre></div>
+<p><img src="figures/richmond-vote-types-plot-1.png" alt="Stacked area chart of how Richmond's formal House votes were cast from 2007 to 2025. Polling-day votes fall from 76.8% to 39.5%. Early in-person votes rise from 12.7% to 49.7%. Postal votes peak at 10.8% in 2022." width="100%"></p>
+<p>This matters for anyone working with booth data. Early voting centres
+are large: in 2025 the Ballina centre alone took 11,499 formal votes,
+and the five biggest took more than 41,000 between them, over a third of
+the seat. Drop them and a booth-level analysis misses a large share of
+the electorate; keep them in and they swamp the map. That is why they
+are left off the map above but counted in every seat-level number.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">booth_share</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">group</span> <span class="op">==</span> <span class="st">"ALP"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">total</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">pollingplace</span>, total_formal_votes <span class="op">=</span> <span class="va">total</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 5 × 2</span></span>
+<span><span class="co">#&gt;   pollingplace              total_formal_votes</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;                                  &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 Ballina RICHMOND PPVC                  11499</span></span>
+<span><span class="co">#&gt; 2 Tweed Heads RICHMOND PPVC               9265</span></span>
+<span><span class="co">#&gt; 3 Casuarina PPVC                          7548</span></span>
+<span><span class="co">#&gt; 4 Murwillumbah PPVC                       6613</span></span>
+<span><span class="co">#&gt; 5 Tweed Heads South PPVC                  6550</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="profile-any-seat">Profile any seat<a class="anchor" aria-label="anchor" href="#profile-any-seat"></a>
+</h2>
+<p>Each step above filtered a national file down to one seat, so the
+analysis generalises. <code>seat_profile()</code> returns first
+preferences, the last three and the final count for any division and
+year.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">seat_profile</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">seat</span>, <span class="va">year</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">dop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_dop.html">get_dop</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="va">seat</span>, <span class="va">calculationtype</span> <span class="op">==</span> <span class="st">"Preference Percent"</span>,</span>
+<span>           <span class="va">calculationvalue</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
+<span>  <span class="va">last</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">dop</span><span class="op">$</span><span class="va">countnumber</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="va">dop</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">countnumber</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">last</span> <span class="op">-</span> <span class="fl">1</span>, <span class="va">last</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>stage <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
+<span>      <span class="va">countnumber</span> <span class="op">==</span> <span class="fl">0</span>        <span class="op">~</span> <span class="st">"first_prefs"</span>,</span>
+<span>      <span class="va">countnumber</span> <span class="op">==</span> <span class="va">last</span> <span class="op">-</span> <span class="fl">1</span> <span class="op">~</span> <span class="st">"last_three"</span>,</span>
+<span>      <span class="cn">TRUE</span>                    <span class="op">~</span> <span class="st">"final"</span></span>
+<span>    <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">surname</span>, <span class="va">party</span>, <span class="va">stage</span>, <span class="va">calculationvalue</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">stage</span>, values_from <span class="op">=</span> <span class="va">calculationvalue</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">last_three</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">last_three</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu">seat_profile</span><span class="op">(</span><span class="st">"Richmond"</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
+<span><span class="co">#&gt;   surname party first_prefs last_three final</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 HONE    NP           24.6       35.7    40</span></span>
+<span><span class="co">#&gt; 2 ELLIOT  ALP          30.4       33.8    60</span></span>
+<span><span class="co">#&gt; 3 NOLAN   GRN          26.5       30.5    NA</span></span></code></pre></div>
+<p>Two more seats worth running it on. In Bradfield the final count
+split 50.0 to 50.0; in Wills, Liberal preferences decided a Labor versus
+Greens contest.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">seat_profile</span><span class="op">(</span><span class="st">"Bradfield"</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
+<span><span class="co">#&gt;   surname   party first_prefs last_three final</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;       &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 KAPTERIAN LP           38.0       41.7  50.0</span></span>
+<span><span class="co">#&gt; 2 BOELE     IND          27.0       32.6  50.0</span></span>
+<span><span class="co">#&gt; 3 McCALLUM  ALP          20.3       25.8  NA</span></span>
+<span><span class="fu">seat_profile</span><span class="op">(</span><span class="st">"Wills"</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
+<span><span class="co">#&gt;   surname party first_prefs last_three final</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1 RATNAM  GVIC         35.4       44.6  48.6</span></span>
+<span><span class="co">#&gt; 2 KHALIL  ALP          35.6       38.9  51.4</span></span>
+<span><span class="co">#&gt; 3 KIDNEY  LP           12.9       16.6  NA</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="functions-used">Functions used<a class="anchor" aria-label="anchor" href="#functions-used"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Function</th>
+<th>Returns</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>get_dop(year)</code></td>
+<td>Every count of the distribution of preferences, every seat</td>
+</tr>
+<tr class="even">
+<td><code>get_fp(year)</code></td>
+<td>First preferences by candidate, split by vote type</td>
+</tr>
+<tr class="odd">
+<td><code>get_fp_by_booth(year, state)</code></td>
+<td>First preferences at every polling place</td>
+</tr>
+<tr class="even">
+<td><code>get_polling_places(year)</code></td>
+<td>Polling place names, addresses and coordinates</td>
+</tr>
+<tr class="odd">
+<td><code>get_tcp(year)</code></td>
+<td>Final two-candidate result by seat</td>
+</tr>
+<tr class="even">
+<td><code>get_tpp(year)</code></td>
+<td>Labor versus Coalition two-party result by seat</td>
+</tr>
+</tbody>
+</table>
+<p>Chart styling is hidden from this page to keep the analysis readable.
+The full source, including every chart, is <a href="https://github.com/charlescoverdale/readaec/blob/main/vignettes/richmond-example.Rmd.orig" class="external-link">on
+GitHub</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

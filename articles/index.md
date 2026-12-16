@@ -2,5 +2,5 @@
 
 ### All vignettes
 
-- [Case study: Richmond electorate
-  (2007–2025)](https://charlescoverdale.github.io/readaec/articles/richmond-example.md):
+- [Richmond: a safe seat in a three-horse
+  race](https://charlescoverdale.github.io/readaec/articles/richmond-example.md):
