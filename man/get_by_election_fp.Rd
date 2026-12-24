@@ -25,7 +25,9 @@ By-election results are published at polling place level. Use
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_by_election_fp("Farrer")
+try({
+  get_by_election_fp("Farrer")
+})
 options(op)
 }
 }

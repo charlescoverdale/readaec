@@ -24,8 +24,10 @@ Get referendum turnout
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_referendum_turnout(2023)
-get_referendum_turnout(2023, by = "state")
+try({
+  get_referendum_turnout(2023)
+  get_referendum_turnout(2023, by = "state")
+})
 options(op)
 }
 }

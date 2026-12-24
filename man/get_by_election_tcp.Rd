@@ -24,7 +24,9 @@ Get by-election two-candidate preferred votes by polling place
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_by_election_tcp("Farrer")
+try({
+  get_by_election_tcp("Farrer")
+})
 options(op)
 }
 }

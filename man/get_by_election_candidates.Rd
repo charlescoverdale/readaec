@@ -24,7 +24,9 @@ Get by-election candidates
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_by_election_candidates("Farrer")
+try({
+  get_by_election_candidates("Farrer")
+})
 options(op)
 }
 }
