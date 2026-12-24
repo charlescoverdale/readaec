@@ -55,3 +55,30 @@ test_that("readaec.cache_ttl controls the lifetime", {
   options(readaec.cache_ttl = -1)
   expect_error(aec_cache_fresh(f), "non-negative")
 })
+
+# On 2026-12-24 the AEC redirected every results file to its home page, which
+# arrives as HTML with status 200.
+aec_home_page <- c(as.raw(c(0xef, 0xbb, 0xbf)),
+                   charToRaw("<!DOCTYPE html>\n<html>\n<title>AEC</title>\n"))
+
+test_that("a web page in place of a CSV is an error and is not cached", {
+  cdir <- local_aec_cache()
+  httr2::local_mocked_responses(function(req) {
+    httr2::response(status_code = 200L, body = aec_home_page)
+  })
+  expect_error(
+    suppressMessages(aec_download("https://example.invalid/x.csv", "x.csv")),
+    "returned a web page instead of x.csv"
+  )
+  expect_length(list.files(cdir), 0L)
+})
+
+test_that("a web page cached by an earlier version is fetched again", {
+  cdir <- local_aec_cache()
+  writeBin(aec_home_page, file.path(cdir, "x.csv"))
+  httr2::local_mocked_responses(function(req) {
+    httr2::response(status_code = 200L, body = charToRaw("meta\na\nnew\n"))
+  })
+  df <- suppressMessages(aec_download("https://example.invalid/x.csv", "x.csv"))
+  expect_identical(df$a, "new")
+})
