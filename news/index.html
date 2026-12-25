@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">readaec</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,11 @@
       <small>Source: <a href="https://github.com/charlescoverdale/readaec/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="readaec-development-version">readaec (development version)<a class="anchor" aria-label="anchor" href="#readaec-development-version"></a></h2>
+<ul><li><p>Downloads now stop with a clear message when the AEC sends a web page in place of a results file. When its results site is offline the AEC redirects every file to its home page, and readaec saved that page as the CSV: calls failed with “Can’t rename columns that don’t exist” or returned a meaningless table, and kept doing so from the cache for up to 30 days after the site came back. Web pages are no longer cached, and any already in the cache are downloaded again.</p></li>
+<li><p>Examples that download data no longer raise an error when the AEC is unreachable.</p></li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.1" id="readaec-021">readaec 0.2.1<a class="anchor" aria-label="anchor" href="#readaec-021"></a></h2><p class="text-muted">CRAN release: 2026-12-02</p>
 <ul><li><p>Downloads now time out instead of hanging. httr2 sets no transfer timeout, so an AEC server that accepted the connection and then stalled would hang the R session indefinitely (and on CRAN, the whole check). Requests now abort after 20 seconds without a connection, or 60 seconds of a stalled transfer, and the failure is reported with the file name and URL. Slow but progressing downloads still finish.</p></li>

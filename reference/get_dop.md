@@ -36,15 +36,16 @@ count, and percentages), and `calculationvalue`.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-dop <- get_dop(2025)
-#> Downloading from AEC: HouseDopByDivisionDownload-31496.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseDopByDivisionDownload-31496.csv (HTTP 403).
+try({
+  dop <- get_dop(2025)
 
-# Final count in a single seat
-mel <- subset(dop, division == "Melbourne")
-#> Error: object 'dop' not found
-subset(mel, countnumber == max(countnumber))
-#> Error: object 'mel' not found
+  # Final count in a single seat
+  mel <- subset(dop, division == "Melbourne")
+  subset(mel, countnumber == max(countnumber))
+})
+#> Downloading from AEC: HouseDopByDivisionDownload-31496.csv
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseDopByDivisionDownload-31496.csv (HTTP 403).
 options(op)
 # }
 ```

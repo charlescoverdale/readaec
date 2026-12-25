@@ -34,9 +34,12 @@ A tidy data frame of first preference votes by polling place.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_fp_by_booth(2022, state = "VIC")
+try({
+  get_fp_by_booth(2022, state = "VIC")
+})
 #> Downloading from AEC: HouseStateFirstPrefsByPollingPlaceDownload-27966-VIC.csv
-#> Error in aec_download(url, paste0(filename, ".csv"), refresh): Failed to download
+#> Error in aec_download(url, paste0(filename, ".csv"), refresh) : 
+#>   Failed to download
 #> HouseStateFirstPrefsByPollingPlaceDownload-27966-VIC.csv (HTTP 403).
 options(op)
 # }

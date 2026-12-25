@@ -30,9 +30,12 @@ A tidy data frame of turnout figures by division.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_turnout(2022)
+try({
+  get_turnout(2022)
+})
 #> Downloading from AEC: HouseTurnoutByDivisionDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTurnoutByDivisionDownload-27966.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseTurnoutByDivisionDownload-27966.csv (HTTP 403).
 options(op)
 # }
 ```

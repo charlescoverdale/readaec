@@ -32,9 +32,12 @@ A tidy data frame of candidates.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_by_election_candidates("Farrer")
+try({
+  get_by_election_candidates("Farrer")
+})
 #> Downloading from AEC: HouseCandidatesDownload-31633.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseCandidatesDownload-31633.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseCandidatesDownload-31633.csv (HTTP 403).
 options(op)
 # }
 ```

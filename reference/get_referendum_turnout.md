@@ -33,13 +33,13 @@ A tidy data frame of enrolment and turnout.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_referendum_turnout(2023)
+try({
+  get_referendum_turnout(2023)
+  get_referendum_turnout(2023, by = "state")
+})
 #> Downloading from AEC: ReferendumTurnoutByDivisionDownload-29581.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download ReferendumTurnoutByDivisionDownload-29581.csv (HTTP
-#> 403).
-get_referendum_turnout(2023, by = "state")
-#> Downloading from AEC: ReferendumTurnoutByStateDownload-29581.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download ReferendumTurnoutByStateDownload-29581.csv (HTTP
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download ReferendumTurnoutByDivisionDownload-29581.csv (HTTP
 #> 403).
 options(op)
 # }

@@ -33,12 +33,13 @@ A tidy data frame of candidates.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_candidates(2022)
+try({
+  get_candidates(2022)
+  get_candidates(2022, chamber = "senate")
+})
 #> Downloading from AEC: HouseCandidatesDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseCandidatesDownload-27966.csv (HTTP 403).
-get_candidates(2022, chamber = "senate")
-#> Downloading from AEC: SenateCandidatesDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download SenateCandidatesDownload-27966.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseCandidatesDownload-27966.csv (HTTP 403).
 options(op)
 # }
 ```

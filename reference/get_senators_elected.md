@@ -32,9 +32,12 @@ A tidy data frame with one row per senator elected, including `state`,
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_senators_elected(2025)
+try({
+  get_senators_elected(2025)
+})
 #> Downloading from AEC: SenateSenatorsElectedDownload-31496.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download SenateSenatorsElectedDownload-31496.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download SenateSenatorsElectedDownload-31496.csv (HTTP 403).
 options(op)
 # }
 ```

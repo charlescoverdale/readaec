@@ -30,9 +30,12 @@ A tidy data frame of TPP votes by polling place.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_tpp_by_booth(2022)
+try({
+  get_tpp_by_booth(2022)
+})
 #> Downloading from AEC: HouseTppByPollingPlaceDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTppByPollingPlaceDownload-27966.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseTppByPollingPlaceDownload-27966.csv (HTTP 403).
 options(op)
 # }
 ```

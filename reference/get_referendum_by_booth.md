@@ -34,10 +34,13 @@ A tidy data frame of Yes/No votes by polling place.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_referendum_by_booth(2023, state = "TAS")
+try({
+  get_referendum_by_booth(2023, state = "TAS")
+})
 #> Downloading from AEC:
 #> ReferendumPollingPlaceResultsByStateDownload-29581-TAS.csv
-#> Error in aec_download(url, paste0(filename, ".csv"), refresh): Failed to download
+#> Error in aec_download(url, paste0(filename, ".csv"), refresh) : 
+#>   Failed to download
 #> ReferendumPollingPlaceResultsByStateDownload-29581-TAS.csv (HTTP 403).
 options(op)
 # }

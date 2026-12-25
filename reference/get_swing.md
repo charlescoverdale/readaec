@@ -96,25 +96,22 @@ won by independents and minor parties.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-# National swing 2019 to 2022
-get_swing(2019, 2022)
-#> Downloading from AEC: HouseTppByDivisionDownload-24310.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).
+try({
+  # National swing 2019 to 2022
+  get_swing(2019, 2022)
 
-# Teal seats in Victoria
-get_swing(2019, 2022, state = "VIC")
-#> Downloading from AEC: HouseTppByDivisionDownload-24310.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).
+  # Teal seats in Victoria
+  get_swing(2019, 2022, state = "VIC")
 
-# A single seat
-get_swing(2019, 2022, division = "Kooyong")
-#> Downloading from AEC: HouseTppByDivisionDownload-24310.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).
+  # A single seat
+  get_swing(2019, 2022, division = "Kooyong")
 
-# Long-run comparison
-get_swing(2013, 2025)
-#> Downloading from AEC: HouseTppByDivisionDownload-17496.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download HouseTppByDivisionDownload-17496.csv (HTTP 403).
+  # Long-run comparison
+  get_swing(2013, 2025)
+})
+#> Downloading from AEC: HouseTppByDivisionDownload-24310.csv
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download HouseTppByDivisionDownload-24310.csv (HTTP 403).
 options(op)
 # }
 ```

@@ -1,5 +1,18 @@
 # Changelog
 
+## readaec (development version)
+
+- Downloads now stop with a clear message when the AEC sends a web page
+  in place of a results file. When its results site is offline the AEC
+  redirects every file to its home page, and readaec saved that page as
+  the CSV: calls failed with “Can’t rename columns that don’t exist” or
+  returned a meaningless table, and kept doing so from the cache for up
+  to 30 days after the site came back. Web pages are no longer cached,
+  and any already in the cache are downloaded again.
+
+- Examples that download data no longer raise an error when the AEC is
+  unreachable.
+
 ## readaec 0.2.1
 
 CRAN release: 2026-12-02

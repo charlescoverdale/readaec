@@ -34,12 +34,13 @@ A tidy data frame of polling places with lat/lon coordinates.
 ``` r
 # \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_polling_places(2022)
+try({
+  get_polling_places(2022)
+  get_polling_places(2022, division = "Kooyong")
+})
 #> Downloading from AEC: GeneralPollingPlacesDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download GeneralPollingPlacesDownload-27966.csv (HTTP 403).
-get_polling_places(2022, division = "Kooyong")
-#> Downloading from AEC: GeneralPollingPlacesDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,     "-", event_id, ".csv"), refresh = refresh): Failed to download GeneralPollingPlacesDownload-27966.csv (HTTP 403).
+#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
+#>   Failed to download GeneralPollingPlacesDownload-27966.csv (HTTP 403).
 options(op)
 # }
 ```
