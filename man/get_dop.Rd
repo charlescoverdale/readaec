@@ -28,11 +28,13 @@ cannot show.
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-dop <- get_dop(2025)
+try({
+  dop <- get_dop(2025)
 
-# Final count in a single seat
-mel <- subset(dop, division == "Melbourne")
-subset(mel, countnumber == max(countnumber))
+  # Final count in a single seat
+  mel <- subset(dop, division == "Melbourne")
+  subset(mel, countnumber == max(countnumber))
+})
 options(op)
 }
 }

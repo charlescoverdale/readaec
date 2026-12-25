@@ -38,17 +38,19 @@
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' # National swing 2019 to 2022
-#' get_swing(2019, 2022)
+#' try({
+#'   # National swing 2019 to 2022
+#'   get_swing(2019, 2022)
 #'
-#' # Teal seats in Victoria
-#' get_swing(2019, 2022, state = "VIC")
+#'   # Teal seats in Victoria
+#'   get_swing(2019, 2022, state = "VIC")
 #'
-#' # A single seat
-#' get_swing(2019, 2022, division = "Kooyong")
+#'   # A single seat
+#'   get_swing(2019, 2022, division = "Kooyong")
 #'
-#' # Long-run comparison
-#' get_swing(2013, 2025)
+#'   # Long-run comparison
+#'   get_swing(2013, 2025)
+#' })
 #' options(op)
 #' }
 get_swing <- function(from, to, division = NULL, state = NULL, refresh = FALSE) {

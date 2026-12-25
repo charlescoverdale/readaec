@@ -8,7 +8,9 @@
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_senate(2022)
+#' try({
+#'   get_senate(2022)
+#' })
 #' options(op)
 #' }
 get_senate <- function(year, refresh = FALSE) {
@@ -32,7 +34,9 @@ get_senate <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_senators_elected(2025)
+#' try({
+#'   get_senators_elected(2025)
+#' })
 #' options(op)
 #' }
 get_senators_elected <- function(year, refresh = FALSE) {

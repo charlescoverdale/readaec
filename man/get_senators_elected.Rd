@@ -24,7 +24,9 @@ elected within each state or territory.
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_senators_elected(2025)
+try({
+  get_senators_elected(2025)
+})
 options(op)
 }
 }

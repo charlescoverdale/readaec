@@ -10,7 +10,9 @@
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_fp(2022)
+#' try({
+#'   get_fp(2022)
+#' })
 #' options(op)
 #' }
 get_fp <- function(year, refresh = FALSE) {
@@ -39,7 +41,9 @@ get_fp <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_tpp(2022)
+#' try({
+#'   get_tpp(2022)
+#' })
 #' options(op)
 #' }
 get_tpp <- function(year, refresh = FALSE) {
@@ -70,7 +74,9 @@ get_tpp <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_tcp(2022)
+#' try({
+#'   get_tcp(2022)
+#' })
 #' options(op)
 #' }
 get_tcp <- function(year, refresh = FALSE) {
@@ -108,11 +114,13 @@ get_tcp <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' dop <- get_dop(2025)
+#' try({
+#'   dop <- get_dop(2025)
 #'
-#' # Final count in a single seat
-#' mel <- subset(dop, division == "Melbourne")
-#' subset(mel, countnumber == max(countnumber))
+#'   # Final count in a single seat
+#'   mel <- subset(dop, division == "Melbourne")
+#'   subset(mel, countnumber == max(countnumber))
+#' })
 #' options(op)
 #' }
 get_dop <- function(year, refresh = FALSE) {
@@ -140,7 +148,9 @@ get_dop <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_fp_by_booth(2022, state = "VIC")
+#' try({
+#'   get_fp_by_booth(2022, state = "VIC")
+#' })
 #' options(op)
 #' }
 get_fp_by_booth <- function(year, state = NULL, refresh = FALSE) {
@@ -182,7 +192,9 @@ get_fp_by_booth <- function(year, state = NULL, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_tcp_by_booth(2022)
+#' try({
+#'   get_tcp_by_booth(2022)
+#' })
 #' options(op)
 #' }
 get_tcp_by_booth <- function(year, refresh = FALSE) {
@@ -201,7 +213,9 @@ get_tcp_by_booth <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_tpp_by_booth(2022)
+#' try({
+#'   get_tpp_by_booth(2022)
+#' })
 #' options(op)
 #' }
 get_tpp_by_booth <- function(year, refresh = FALSE) {
@@ -220,7 +234,9 @@ get_tpp_by_booth <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_members_elected(2022)
+#' try({
+#'   get_members_elected(2022)
+#' })
 #' options(op)
 #' }
 get_members_elected <- function(year, refresh = FALSE) {

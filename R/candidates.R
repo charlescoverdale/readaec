@@ -11,8 +11,10 @@
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_candidates(2022)
-#' get_candidates(2022, chamber = "senate")
+#' try({
+#'   get_candidates(2022)
+#'   get_candidates(2022, chamber = "senate")
+#' })
 #' options(op)
 #' }
 get_candidates <- function(year, chamber = "house", refresh = FALSE) {
@@ -41,8 +43,10 @@ get_candidates <- function(year, chamber = "house", refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_polling_places(2022)
-#' get_polling_places(2022, division = "Kooyong")
+#' try({
+#'   get_polling_places(2022)
+#'   get_polling_places(2022, division = "Kooyong")
+#' })
 #' options(op)
 #' }
 get_polling_places <- function(year, division = NULL, refresh = FALSE) {
@@ -69,7 +73,9 @@ get_polling_places <- function(year, division = NULL, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_enrolment(2022)
+#' try({
+#'   get_enrolment(2022)
+#' })
 #' options(op)
 #' }
 get_enrolment <- function(year, refresh = FALSE) {
@@ -88,7 +94,9 @@ get_enrolment <- function(year, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_turnout(2022)
+#' try({
+#'   get_turnout(2022)
+#' })
 #' options(op)
 #' }
 get_turnout <- function(year, refresh = FALSE) {

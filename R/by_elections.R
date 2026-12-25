@@ -108,7 +108,9 @@ by_election_lookup <- function(division, year = NULL) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_by_election_fp("Farrer")
+#' try({
+#'   get_by_election_fp("Farrer")
+#' })
 #' options(op)
 #' }
 get_by_election_fp <- function(division, year = NULL, refresh = FALSE) {
@@ -133,7 +135,9 @@ get_by_election_fp <- function(division, year = NULL, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_by_election_tcp("Farrer")
+#' try({
+#'   get_by_election_tcp("Farrer")
+#' })
 #' options(op)
 #' }
 get_by_election_tcp <- function(division, year = NULL, refresh = FALSE) {
@@ -156,7 +160,9 @@ get_by_election_tcp <- function(division, year = NULL, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_by_election_tpp("Dunkley")
+#' try({
+#'   get_by_election_tpp("Dunkley")
+#' })
 #' options(op)
 #' }
 get_by_election_tpp <- function(division, year = NULL, refresh = FALSE) {
@@ -175,7 +181,9 @@ get_by_election_tpp <- function(division, year = NULL, refresh = FALSE) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_by_election_candidates("Farrer")
+#' try({
+#'   get_by_election_candidates("Farrer")
+#' })
 #' options(op)
 #' }
 get_by_election_candidates <- function(division, year = NULL, refresh = FALSE) {

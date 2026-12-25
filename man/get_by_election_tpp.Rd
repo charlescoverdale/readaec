@@ -26,7 +26,9 @@ were ALP and Coalition. In by-elections decided between other candidates
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_by_election_tpp("Dunkley")
+try({
+  get_by_election_tpp("Dunkley")
+})
 options(op)
 }
 }

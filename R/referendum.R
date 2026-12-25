@@ -47,7 +47,9 @@ referendum_event_id <- function(year) {
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_referendum_by_booth(2023, state = "TAS")
+#' try({
+#'   get_referendum_by_booth(2023, state = "TAS")
+#' })
 #' options(op)
 #' }
 get_referendum_by_booth <- function(year = 2023, state = NULL, refresh = FALSE) {
@@ -94,8 +96,10 @@ get_referendum_by_booth <- function(year = 2023, state = NULL, refresh = FALSE) 
 #' @examples
 #' \donttest{
 #' op <- options(readaec.cache_dir = tempdir())
-#' get_referendum_turnout(2023)
-#' get_referendum_turnout(2023, by = "state")
+#' try({
+#'   get_referendum_turnout(2023)
+#'   get_referendum_turnout(2023, by = "state")
+#' })
 #' options(op)
 #' }
 get_referendum_turnout <- function(year = 2023, by = "division", refresh = FALSE) {

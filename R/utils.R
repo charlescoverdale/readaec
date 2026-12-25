@@ -29,6 +29,15 @@ aec_cache_fresh <- function(path) {
   as.numeric(age) < aec_cache_ttl()
 }
 
+# TRUE if a downloaded body is a web page rather than a CSV. When the AEC takes
+# a results file (or the whole results host) offline it redirects to its home
+# page, which arrives as HTML with status 200. No AEC CSV starts with "<".
+aec_is_html <- function(bytes) {
+  start <- utils::head(bytes, 512L)
+  start <- start[!start %in% as.raw(c(0xef, 0xbb, 0xbf, 0x09, 0x0a, 0x0d, 0x20))]
+  length(start) > 0L && start[1L] == as.raw(0x3c)
+}
+
 #' Build a request to the AEC
 #'
 #' The one place requests are built. httr2 sets no transfer timeout, so a
@@ -56,14 +65,20 @@ aec_request <- function(url) {
 #'
 #' Downloads are written to a temporary file first and only moved into the
 #' cache once complete, so a failed download never leaves a corrupt file
-#' behind. Requests identify the package, retry on transient failures, and
+#' behind. A web page sent in place of a CSV is an error and is never cached.
+#' Requests identify the package, retry on transient failures, and
 #' report HTTP errors with the status code.
 #'
 #' @keywords internal
 aec_download <- function(url, basename, refresh = FALSE) {
   cache_file <- file.path(aec_cache_dir(), basename)
 
-  if (!refresh && aec_cache_fresh(cache_file)) {
+  # Versions up to 0.2.1 could cache a web page as if it were the CSV, so a
+  # cached page is fetched again whatever its age
+  cached <- !refresh && aec_cache_fresh(cache_file) &&
+    !aec_is_html(readBin(cache_file, "raw", n = 512L))
+
+  if (cached) {
     cli::cli_inform("Loading from cache: {basename}")
   } else {
     cli::cli_inform("Downloading from AEC: {basename}")
@@ -87,8 +102,19 @@ aec_download <- function(url, basename, refresh = FALSE) {
       )
     }
 
+    body <- httr2::resp_body_raw(resp)
+    if (aec_is_html(body)) {
+      cli::cli_abort(
+        c(
+          "The AEC returned a web page instead of {basename}.",
+          "i" = "The AEC results site may be temporarily offline, or the file may have moved. Try again later.",
+          "i" = "URL: {.url {url}}"
+        )
+      )
+    }
+
     tmp <- tempfile(tmpdir = aec_cache_dir(), fileext = ".part")
-    writeBin(httr2::resp_body_raw(resp), tmp)
+    writeBin(body, tmp)
     file.rename(tmp, cache_file)
   }
 

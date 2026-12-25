@@ -26,7 +26,9 @@ informal counts.
 \examples{
 \donttest{
 op <- options(readaec.cache_dir = tempdir())
-get_referendum_by_booth(2023, state = "TAS")
+try({
+  get_referendum_by_booth(2023, state = "TAS")
+})
 options(op)
 }
 }
