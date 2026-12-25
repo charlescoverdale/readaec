@@ -134,6 +134,28 @@ aec_fetch <- function(event_id, filename, refresh = FALSE) {
   )
 }
 
+# The files in the cache folder that this package wrote. The default folder
+# is the package's own. A folder set with options(readaec.cache_dir = ) may
+# also hold the user's work, so there only files with the names this package
+# gives them count.
+.aec_cache_files <- function(dir) {
+  files <- list.files(dir, full.names = TRUE)
+  own <- tools::R_user_dir("readaec", "cache")
+  if (normalizePath(dir, mustWork = FALSE) == normalizePath(own, mustWork = FALSE)) {
+    return(files)
+  }
+  pattern <- paste0(
+    "^([A-Za-z]+Download-[0-9]+(-[A-Z]+)?\\.csv|",
+    "file[0-9a-f]+\\.part)$"
+  )
+  files[grepl(pattern, basename(files)) & !dir.exists(files)]
+}
+
+# How many other files and folders are in the cache folder.
+.aec_cache_others <- function(dir) {
+  length(setdiff(list.files(dir), basename(.aec_cache_files(dir))))
+}
+
 #' Clear the local AEC data cache
 #'
 #' Deletes all files downloaded and cached by readaec. The next function call
@@ -144,20 +166,27 @@ aec_fetch <- function(event_id, filename, refresh = FALSE) {
 #' this, or pass `refresh = TRUE` to any download function to force a fresh
 #' copy. The cache location can be changed with `options(readaec.cache_dir = )`.
 #'
+#' In a folder set with `options(readaec.cache_dir = )`, only files that
+#' readaec downloaded are deleted. Anything else there is left alone.
+#'
 #' @return Invisibly returns `NULL`. Called for its side effect of deleting
 #'   cached files.
 #'
 #' @export
 #' @examples
 #' \donttest{
-#' op <- options(readaec.cache_dir = tempdir())
+#' op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 #' clear_cache()
 #' options(op)
 #' }
 clear_cache <- function() {
   d <- aec_cache_dir()
-  files <- list.files(d, full.names = TRUE)
+  files <- .aec_cache_files(d)
+  others <- .aec_cache_others(d)
   file.remove(files)
   cli::cli_inform("Cleared {length(files)} cached file{?s}.")
+  if (others > 0L) {
+    cli::cli_inform("Left {others} other file{?s} or folder{?s} there alone.")
+  }
   invisible(NULL)
 }

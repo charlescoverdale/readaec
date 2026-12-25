@@ -1,5 +1,12 @@
 # readaec (development version)
 
+## Bug fixes
+
+* `clear_cache()` deletes only files that readaec downloaded. If you had
+  pointed `options(readaec.cache_dir = )` at a folder that held your own
+  work, it deleted every file in it. The default cache folder was never
+  affected.
+
 * Downloads now stop with a clear message when the AEC sends a web page in
   place of a results file. When its results site is offline the AEC redirects
   every file to its home page, and readaec saved that page as the CSV: calls

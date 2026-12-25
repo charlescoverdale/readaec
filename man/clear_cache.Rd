@@ -19,10 +19,13 @@ Cached files are reused for 30 days and then downloaded again. Set
 \code{options(readaec.cache_ttl = )} to a different number of hours to change
 this, or pass \code{refresh = TRUE} to any download function to force a fresh
 copy. The cache location can be changed with \code{options(readaec.cache_dir = )}.
+
+In a folder set with \code{options(readaec.cache_dir = )}, only files that
+readaec downloaded are deleted. Anything else there is left alone.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 clear_cache()
 options(op)
 }
