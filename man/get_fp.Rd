@@ -7,22 +7,57 @@
 get_fp(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of first preference votes by division.
+A tibble with one row per candidate and one for informal votes in
+each division:
+\item{state, division_id, division}{The division, with the AEC's number for
+it.}
+\item{candidateid, surname, given_name, ballotposition}{The candidate. The
+AEC gives candidates new numbers at each election.}
+\item{elected, historicelected}{\code{"Y"} if the candidate won, and if they
+held the seat going into the election, otherwise \code{"N"}. The 2004 files do
+not say who held the seat, so \code{historicelected} is missing there.}
+\item{party, party_name}{Party code and name. Group by the code: the names
+vary, so that Labor (\code{"ALP"}) is Australian Labor Party in some states and
+Labor in others. The Coalition has several codes: \code{"LP"}, \code{"NP"},
+\code{"LNP"} in Queensland (\code{"LNQ"} in 2010) and \code{"CLP"} in the Northern
+Territory. \code{"IND"} is an independent. \code{"NAFD"} is a candidate with no
+party shown, whose \code{party_name} is missing.}
+\item{ordinaryvotes, absentvotes, provisionalvotes, prepollvotes,
+postalvotes}{Votes by type. From 2010, ordinary votes include early votes
+cast in person for the voter's own division, and \code{prepollvotes} are the
+other early votes. Before 2010 \code{prepollvotes} are all of the early votes.}
+\item{total_votes}{All of the candidate's votes.}
+\item{swing}{Change in the party's share of the vote since the election
+before, in percentage points, as the AEC gives it. A party that did not
+stand last time counts as having had nought.}
+\item{formal}{\code{FALSE} on the rows for informal votes.}
+\item{year}{The election year.}
 }
 \description{
-Get first preference votes by division
+Every candidate's first preference votes in every division, split by how
+they were cast.
 }
+\section{Informal votes}{
+
+The AEC's file has a row in each division for informal votes: ballot papers
+that were not filled in properly and so do not count. \code{formal} is \code{FALSE} on
+those rows. Leave them out before working out a share of the vote:
+\code{subset(get_fp(2025), formal)}.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_fp(2022)
+  fp <- subset(get_fp(2022), formal)
+  # Labor's share of the national vote
+  100 * sum(fp$total_votes[fp$party \%in\% "ALP"]) / sum(fp$total_votes)
 })
 options(op)
 }

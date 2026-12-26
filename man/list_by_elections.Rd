@@ -2,20 +2,23 @@
 % Please edit documentation in R/by_elections.R
 \name{list_by_elections}
 \alias{list_by_elections}
-\title{List all federal by-elections}
+\title{List federal by-elections}
+\source{
+Australian Electoral Commission,
+\url{https://www.aec.gov.au/elections/supplementary_by_elections/}.
+}
 \usage{
 list_by_elections()
 }
 \value{
-A data frame with one row per by-election, including columns
-\code{division}, \code{state}, \code{date}, \code{year}, \code{event_id}, and \code{has_downloads}.
-The \code{has_downloads} column is \code{TRUE} where AEC CSV downloads are
-available (2008 onwards).
+A data frame with one row for each of 25 by-elections, latest first:
+\code{division}, \code{state}, \code{date}, \code{year}, \code{event_id} (the AEC's number) and
+\code{has_downloads}, which is \code{TRUE} for the 24 this package has results for.
+There are none for Werriwa in 2005.
 }
 \description{
-Lists House of Representatives by-elections with results published on the
-AEC tally room, from 2005 onwards. The 2014 WA Senate special election is
-not included as it was not a House by-election.
+House of Representatives by-elections since 2005 that are on the AEC's results
+site.
 }
 \examples{
 list_by_elections()

@@ -2,23 +2,31 @@
 % Please edit documentation in R/elections.R
 \name{list_elections}
 \alias{list_elections}
-\title{List all available federal elections}
+\title{List federal elections}
 \usage{
 list_elections()
 }
 \value{
-A data frame with one row per election, including columns
-\code{year}, \code{date}, \code{event_id}, \code{type}, and \code{has_downloads}. The
-\code{has_downloads} column is \code{TRUE} for years where AEC CSV downloads
-are available (2007 onwards). The 2001 and 2004 elections are listed
-for reference but their data cannot be fetched.
+A data frame with one row per general election since 2001 and the
+columns:
+\item{year}{Election year, as the other functions take it.}
+\item{event_id}{The AEC's number for the election.}
+\item{date}{Polling day.}
+\item{type}{\code{"double_dissolution"} for 2016, when every senator was up for
+election, and \code{"general"} otherwise.}
+\item{has_downloads}{\code{TRUE} for the elections this package can download
+(2004 onwards). 2001 is listed for reference.}
+
+The 2014 Western Australian Senate election is not listed, because it did
+not elect a House. \code{\link[=get_senate]{get_senate()}} and \code{\link[=get_senators_elected]{get_senators_elected()}} take
+\code{year = 2014} for it.
 }
 \description{
-List all available federal elections
+List federal elections
 }
 \examples{
 list_elections()
 
 # Only years with downloadable data
-list_elections()[list_elections()$has_downloads, ]
+subset(list_elections(), has_downloads)
 }

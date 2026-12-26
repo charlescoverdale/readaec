@@ -1,0 +1,21 @@
+2022 Federal Election House of Representatives First Preferences By Candidate By Vote Type [Event:27966 Phase:FinalResults Generated:2022-07-19T10:29:59 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,AbsentVotes,ProvisionalVotes,PrePollVotes,PostalVotes,TotalVotes,Swing
+ACT,101,Canberra,36238,SMITH,Catherine,1,N,N,UAPP,United Australia Party,1349,72,5,107,154,1687,0.25
+ACT,101,Canberra,37456,MILES,James,2,N,N,ON,Pauline Hanson's One Nation,1227,53,5,86,160,1531,1.66
+ACT,101,Canberra,32830,BOHM,Tim,3,N,N,IND,Independent,3841,108,15,195,613,4772,0.47
+ACT,101,Canberra,37211,MINSON,Slade,4,N,N,LP,Liberal,16264,311,50,902,2575,20102,-6.08
+ACT,101,Canberra,36241,HOLLO,Tim,5,N,N,GRN,The Greens,19240,404,88,998,2065,22795,1.38
+ACT,101,Canberra,36228,PAYNE,Alicia,6,Y,Y,ALP,Australian Labor Party,34574,725,164,1570,4402,41435,4.38
+ACT,101,Canberra,999,Informal,Informal,999,N,N,,Informal,1340,45,9,46,228,1668,-0.39
+VIC,221,Kooyong,36081,RYAN,Monique,1,Y,N,IND,Independent,31938,1115,116,1455,6679,41303,40.29
+VIC,221,Kooyong,36035,HARDIMAN,Scott Andrew,2,N,N,UAPP,United Australia Party,694,67,2,103,145,1011,-0.22
+VIC,221,Kooyong,36949,THOM,Alexandra,3,N,N,LDP,Liberal Democrats,739,65,5,98,173,1080,1.05
+VIC,221,Kooyong,37284,DALE,Michele,4,N,N,DHJP,Derryn Hinch's Justice Party,100,10,0,14,53,177,0.12
+VIC,221,Kooyong,37640,COYNE,Josh,5,N,N,ON,Pauline Hanson's One Nation,487,55,5,69,125,741,0.72
+VIC,221,Kooyong,37800,ANDERSON,Will,6,N,N,IND,Independent,156,19,2,31,57,265,0.26
+VIC,221,Kooyong,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,31273,1120,110,1739,9494,43736,-6.51
+VIC,221,Kooyong,36442,LYNCH,Peter,8,N,N,ALP,Australian Labor Party,4760,363,29,494,1445,7091,-10.6
+VIC,221,Kooyong,36695,NEHMER,Rachael,9,N,N,AJP,Animal Justice Party,303,27,2,38,130,500,-0.65
+VIC,221,Kooyong,36544,MITCHEM,Piers,10,N,N,GRN,The Greens,4541,460,20,494,946,6461,-14.78
+VIC,221,Kooyong,37245,CONNOLLY,David,11,N,N,AUVA,Australian Values Party,107,7,0,8,30,152,0.15
+VIC,221,Kooyong,999,Informal,Informal,999,N,N,,Informal,2357,126,9,164,390,3046,-0.08

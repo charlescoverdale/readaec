@@ -7,25 +7,36 @@
 get_referendum_by_booth(year = 2023, state = NULL, refresh = FALSE)
 }
 \arguments{
-\item{year}{Referendum year. Use \code{\link[=list_referendums]{list_referendums()}} to see available
-years. Defaults to 2023 (the Voice referendum).}
+\item{year}{Referendum year. See \code{\link[=list_referendums]{list_referendums()}}.}
 
-\item{state}{Filter to a specific state (e.g. "VIC"). NULL returns all
-states.}
+\item{state}{One or more state abbreviations, such as \code{"VIC"}. \code{NULL}, the
+default, gives all of them, in one file per state.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of Yes/No votes by polling place.
+A tibble with one row per polling place: \code{state}, \code{division_id},
+\code{division}, \code{pollingplaceid}, \code{pollingplace}, \code{questionno}, \code{yesvotes},
+\code{yespercentage}, \code{novotes}, \code{nopercentage}, \code{formalvotes},
+\code{formalpercentage}, \code{informalvotes}, \code{informalpercentage}, \code{total_votes}
+and \code{year}.
 }
 \description{
-Returns Yes and No votes for every polling place, including formal and
-informal counts.
+Votes for Yes and No at every polling place.
 }
+\section{Which votes are included}{
+
+The AEC's polling place files hold ordinary votes only: those cast in person
+for the voter's own division, on the day or at an early voting centre. Postal,
+absent, provisional and other declaration votes are left out, so rows here do
+not add up to the result. For New South Wales they hold 1,694,477 of the
+2,058,764 votes for Yes. The final result is in \code{\link[=get_referendum_result]{get_referendum_result()}}.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_referendum_by_booth(2023, state = "TAS")
 })

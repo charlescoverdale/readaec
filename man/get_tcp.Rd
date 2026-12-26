@@ -7,22 +7,26 @@
 get_tcp(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of TCP votes by division.
+A tibble with two rows per division and the columns of \code{\link[=get_fp]{get_fp()}},
+except \code{formal}. \code{swing} is as the AEC gives it: where the last two
+candidates came from different parties last time, a candidate's whole share
+can appear as the swing.
 }
 \description{
-Get two-candidate preferred votes by division
+Votes for the last two candidates in every division, once the preferences of
+all the others are passed on. The one with more votes wins the seat.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_tcp(2022)
+  subset(get_tcp(2022), division == "Kooyong")
 })
 options(op)
 }

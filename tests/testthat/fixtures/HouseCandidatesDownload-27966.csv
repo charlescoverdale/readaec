@@ -1,0 +1,13 @@
+2022 Federal Election House of Representatives Candidates [Event:27966 Phase:FinalResults Generated:2022-07-19T10:29:58 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,PartyAb,PartyNm,CandidateID,Surname,GivenNm,Elected,HistoricElected
+VIC,221,Kooyong,IND,Independent,37800,ANDERSON,Will,N,N
+VIC,221,Kooyong,AUVA,Australian Values Party,37245,CONNOLLY,David,N,N
+VIC,221,Kooyong,ON,Pauline Hanson's One Nation,37640,COYNE,Josh,N,N
+VIC,221,Kooyong,DHJP,Derryn Hinch's Justice Party,37284,DALE,Michele,N,N
+VIC,221,Kooyong,LP,Liberal,36729,FRYDENBERG,Josh,N,Y
+VIC,221,Kooyong,UAPP,United Australia Party,36035,HARDIMAN,Scott Andrew,N,N
+VIC,221,Kooyong,ALP,Australian Labor Party,36442,LYNCH,Peter,N,N
+VIC,221,Kooyong,GVIC,The Greens,36544,MITCHEM,Piers,N,N
+VIC,221,Kooyong,AJP,Animal Justice Party,36695,NEHMER,Rachael,N,N
+VIC,221,Kooyong,IND,Independent,36081,RYAN,Monique,Y,N
+VIC,221,Kooyong,LDP,Liberal Democrats,36949,THOM,Alexandra,N,N

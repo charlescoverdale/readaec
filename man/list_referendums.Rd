@@ -7,9 +7,9 @@
 list_referendums()
 }
 \value{
-A data frame with one row per referendum with results published
-on the AEC tally room, including columns \code{year}, \code{date}, \code{event_id},
-and \code{description}.
+A data frame with one row per referendum with results on the AEC's
+results site, and the columns \code{year}, \code{date}, \code{event_id} and
+\code{description}.
 }
 \description{
 List available referendums

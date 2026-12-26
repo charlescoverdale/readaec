@@ -1,0 +1,42 @@
+2024 Dunkley By-election House of Representatives Two Party Preferred By Polling Place [Event:29778 Phase:FinalResults Generated:2024-04-02T12:16:58 Cycle:6706f2c9-40ec-4c08-addb-9b5d1e7fcb9a Created:2024-04-02T12:16:56 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.11.272.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,Australian Labor Party Votes,Australian Labor Party Percentage,Liberal/National Coalition Votes,Liberal/National Coalition Percentage,TotalVotes,Swing
+VIC,210,Dunkley,3956,Carrum Downs,854,55.28,691,44.72,1545,-6.91
+VIC,210,Dunkley,31974,Carrum Downs Central,1149,59.97,767,40.03,1916,-1.71
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,6504,52.61,5859,47.39,12363,-4.02
+VIC,210,Dunkley,64692,Carrum Downs North,1132,52.41,1028,47.59,2160,-3.44
+VIC,210,Dunkley,31051,Carrum Downs South,512,56.08,401,43.92,913,-6.58
+VIC,210,Dunkley,97548,Carrum Downs West,190,54.76,157,45.24,347,-1.1
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,4,50,4,50,8,0
+VIC,210,Dunkley,3600,Frankston,978,57.7,717,42.3,1695,-0.15
+VIC,210,Dunkley,3594,Frankston Central,809,56.97,611,43.03,1420,-3.08
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,6390,53.34,5589,46.66,11979,-4.44
+VIC,210,Dunkley,3596,Frankston East,786,56.47,606,43.53,1392,-2.39
+VIC,210,Dunkley,3598,Frankston Heights,767,57.84,559,42.16,1326,-2.7
+VIC,210,Dunkley,11886,Frankston Heights East,713,53.69,615,46.31,1328,-5.05
+VIC,210,Dunkley,3587,Frankston North,721,59.24,496,40.76,1217,-5.18
+VIC,210,Dunkley,3599,Frankston Rail,713,63.1,417,36.9,1130,-4.04
+VIC,210,Dunkley,3593,Frankston South,719,54.06,611,45.94,1330,0.31
+VIC,210,Dunkley,3590,Frankston South East,964,48.47,1025,51.53,1989,-2.87
+VIC,210,Dunkley,3588,Frankston South West,690,48.8,724,51.2,1414,-1.77
+VIC,210,Dunkley,3602,Karingal,912,58.73,641,41.27,1553,-5.76
+VIC,210,Dunkley,3589,Karingal Central,487,57.43,361,42.57,848,-7.59
+VIC,210,Dunkley,3603,Karingal Heights,890,60.46,582,39.54,1472,-1.58
+VIC,210,Dunkley,3640,Langwarrin,1200,48.9,1254,51.1,2454,-4.98
+VIC,210,Dunkley,65123,Langwarrin Central,963,49.64,977,50.36,1940,-4.42
+VIC,210,Dunkley,33071,Langwarrin North,702,50.29,694,49.71,1396,-5.57
+VIC,210,Dunkley,11656,Langwarrin Park,1055,53.31,924,46.69,1979,-1.03
+VIC,210,Dunkley,3607,Mount Eliza,597,43.74,768,56.26,1365,-0.63
+VIC,210,Dunkley,11652,Mount Eliza Central,240,38.65,381,61.35,621,0.7
+VIC,210,Dunkley,3608,Mount Eliza North,266,46.02,312,53.98,578,-10.25
+VIC,210,Dunkley,109499,Mount Eliza PPVC,1912,43.85,2448,56.15,4360,-4.77
+VIC,210,Dunkley,65124,Mount Eliza South,692,48.56,733,51.44,1425,-1.07
+VIC,210,Dunkley,3604,Mount Eliza West,423,46.69,483,53.31,906,-1.64
+VIC,210,Dunkley,109306,Other Mobile Team 1,0,0,0,0,0,-53.06
+VIC,210,Dunkley,4159,Seaford,884,62.92,521,37.08,1405,-0.38
+VIC,210,Dunkley,31462,Seaford East,953,59.08,660,40.92,1613,-2.7
+VIC,210,Dunkley,4160,Seaford North,643,58.4,458,41.6,1101,-3.6
+VIC,210,Dunkley,3601,Seaford South,812,65.12,435,34.88,1247,1.9
+VIC,210,Dunkley,3979,Skye,637,58.07,460,41.93,1097,-0.52
+VIC,210,Dunkley,108776,Special Hospital Team 1,60,50,60,50,120,-3.54
+VIC,210,Dunkley,109073,Special Hospital Team 2,45,52.94,40,47.06,85,-0.68
+VIC,210,Dunkley,109122,Special Hospital Team 3,65,52,60,48,125,-1.27

@@ -7,26 +7,36 @@
 get_by_election_fp(division, year = NULL, refresh = FALSE)
 }
 \arguments{
-\item{division}{Division name (e.g. "Farrer").}
+\item{division}{Division name, such as \code{"Dunkley"}.}
 
-\item{year}{By-election year. Only needed where a division has had more
-than one by-election (e.g. Mayo in 2008 and 2018).}
+\item{year}{Year of the by-election. Only needed for a division that has had
+more than one (Mayo, in 2008 and 2018).}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of first preference votes by polling place.
+A tibble with one row per candidate at each polling place, and one for
+informal votes, with the columns of \code{\link[=get_fp_by_booth]{get_fp_by_booth()}} and \code{date}, the
+polling day, in place of \code{year}.
 }
 \description{
-By-election results are published at polling place level. Use
-\code{\link[=list_by_elections]{list_by_elections()}} to see which by-elections are available.
+Get by-election first preference votes by polling place
 }
+\section{Which votes are included}{
+
+The AEC's polling place files hold ordinary votes only: those cast in person
+for the voter's own division, on the day or at an early voting centre. Postal
+and other declaration votes are left out, so rows here do not add up to the
+result. In Dunkley in 2024 they hold 39,033 of the winner's 48,019 votes on the
+two-candidate count. The final result is in \code{\link[=get_by_election_result]{get_by_election_result()}}.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_by_election_fp("Farrer")
+  get_by_election_fp("Dunkley")
 })
 options(op)
 }

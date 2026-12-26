@@ -11,3 +11,5 @@
 ^vignettes/precompute\.R$
 ^\.[^/]+$
 ^llms\.txt$
+^data-raw$
+^README\.Rmd$

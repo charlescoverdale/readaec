@@ -7,33 +7,48 @@
 get_dop(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame with one row per candidate per count per
-division, including \code{countnumber}, \code{calculationtype}
-(preference count, transfer count, and percentages), and
-\code{calculationvalue}.
+A tibble with four rows per candidate for each count in each
+division. \code{calculationtype} says what \code{calculationvalue} is:
+\item{Preference Count}{votes held after the count}
+\item{Preference Percent}{the same as a share of formal votes}
+\item{Transfer Count}{votes gained at the count, or lost if negative}
+\item{Transfer Percent}{the share of the excluded candidate's votes that
+went to this candidate}
+
+The other columns are \code{state}, \code{division_id}, \code{division}, \code{countnumber},
+\code{ballotposition}, \code{candidateid}, \code{surname}, \code{given_name}, \code{party},
+\code{party_name}, \code{elected}, \code{historicelected} and \code{year}. \code{party} has the
+codes of \code{\link[=get_fp]{get_fp()}}, not the few this file has of its own, such as
+\code{"GVIC"} for the Greens in Victoria.
 }
 \description{
-Returns the count-by-count distribution of preferences for every division:
-each exclusion round, the candidate excluded, and where their preferences
-flowed. This is the dataset for analysing seats won from second or third
-place on preference flows, which division-level TPP and TCP figures
-cannot show.
+The count that decides each seat, step by step: who was excluded at each
+count and where their votes went.
+}
+\details{
+At count 0 each candidate holds their first preferences. At each later count
+the candidate with the fewest votes is excluded and their ballot papers pass
+to the next preference marked. The last count has two candidates left.
+
+The last count gives the same votes as \code{\link[=get_tcp]{get_tcp()}}, except in Kooyong,
+McMillan and McPherson in 2004 and Wills in 2007, where the AEC's files are out
+by up to 297 votes.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   dop <- get_dop(2025)
 
-  # Final count in a single seat
-  mel <- subset(dop, division == "Melbourne")
-  subset(mel, countnumber == max(countnumber))
+  # The last count in a single seat
+  mel <- subset(dop, division == "Melbourne" & calculationtype == "Preference Count")
+  subset(mel, countnumber == max(countnumber) & calculationvalue > 0)
 })
 options(op)
 }

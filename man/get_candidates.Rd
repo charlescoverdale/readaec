@@ -7,22 +7,27 @@
 get_candidates(year, chamber = "house", refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}. With
+\code{chamber = "senate"}, 2014 gives the Western Australian Senate election.}
 
-\item{chamber}{"house" or "senate".}
+\item{chamber}{\code{"house"} or \code{"senate"}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of candidates.
+A tibble with one row per candidate: \code{state}, \code{party}, \code{party_name},
+\code{candidateid}, \code{surname}, \code{given_name}, \code{elected}, \code{historicelected} (both
+\code{"Y"} or \code{"N"}, as in \code{\link[=get_fp]{get_fp()}}) and \code{year}, with \code{division_id} and
+\code{division} for the House. \code{party} has the codes of \code{\link[=get_fp]{get_fp()}}, not the few
+this file has of its own, such as \code{"GVIC"} for the Greens in Victoria.
 }
 \description{
 Get all candidates for an election
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_candidates(2022)
   get_candidates(2022, chamber = "senate")

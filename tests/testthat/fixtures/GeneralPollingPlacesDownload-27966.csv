@@ -1,0 +1,49 @@
+2022 Federal Election Polling Places [Event:27966 Phase:FinalResults Generated:2022-07-19T10:31:27 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+State,DivisionID,DivisionNm,PollingPlaceID,PollingPlaceTypeID,PollingPlaceNm,PremisesNm,PremisesAddress1,PremisesAddress2,PremisesAddress3,PremisesSuburb,PremisesStateAb,PremisesPostCode,Latitude,Longitude
+NSW,149,Sydney,83845,1,Darlinghurst South,COMA Gallery,First Floor,71-73 Stanley St,,DARLINGHURST,NSW,2010,0,0
+NSW,149,Sydney,2887,1,Surry Hills,The Girls & Boys Brigade,404 Riley St,,,Surry Hills,NSW,2010,0,0
+VIC,221,Kooyong,104871,1,Ashburton (Kooyong),Ashburton Primary School,10 Fakenham Rd,,,ASHBURTON,VIC,3147,-37.8620897959193,145.082780360594
+VIC,221,Kooyong,4200,1,Balwyn,Balwyn Primary School,86b Balwyn Rd,,,BALWYN,VIC,3103,-37.8143155,145.0827251
+VIC,221,Kooyong,4201,1,Balwyn Central,Belmore School,49-53 Stroud St,,,BALWYN,VIC,3103,-37.8038473454514,145.081229747237
+VIC,221,Kooyong,4203,1,Balwyn North,Balwyn North Primary School,40 Buchanan Ave,,,BALWYN NORTH,VIC,3104,-37.7975771050442,145.07587860885
+VIC,221,Kooyong,4208,1,Balwyn North Central,Boroondara Park Primary School,40 Almond St,,,BALWYN NORTH,VIC,3104,-37.7894,145.088
+VIC,221,Kooyong,4204,1,Bellevue,Bellevue Primary School,20 Highview Rd,,,BALWYN NORTH,VIC,3104,-37.7818781851967,145.079509879936
+VIC,221,Kooyong,58743,5,Box Hill KOOYONG PPVC,Box Hill Town Hall,1022 Whitehorse Rd,,,BOX HILL,VIC,3128,-37.8187759086749,145.126651847722
+VIC,221,Kooyong,3920,1,Camberwell,Camberwell Primary School,290 Camberwell Rd,,,CAMBERWELL,VIC,3124,-37.8328,145.058
+VIC,221,Kooyong,3921,1,Camberwell Middle,Camberwell Church of Christ,620 Riversdale Rd,,,CAMBERWELL,VIC,3124,-37.8326,145.066
+VIC,221,Kooyong,64001,1,Camberwell South (Kooyong),Camberwell South Primary School,4 Peate Ave,,,GLEN IRIS,VIC,3146,-37.8478541144121,145.062155285737
+VIC,221,Kooyong,3432,1,Camberwell West,St Dominic's Catholic School,145 Highfield Rd,,,CAMBERWELL,VIC,3124,-37.8389,145.084
+VIC,221,Kooyong,4209,1,Canterbury,Canterbury Presbyterian Church,146 Canterbury Rd,,,CANTERBURY,VIC,3126,-37.823713605215,145.076003575971
+VIC,221,Kooyong,4213,1,Canterbury South,Camberwell High School,100a Prospect Hill Rd,,,CAMBERWELL,VIC,3124,-37.8301377550296,145.072729965837
+VIC,221,Kooyong,4210,1,Canterbury West,Habitat Uniting Church,1 Mont Albert Rd,,,CANTERBURY,VIC,3126,-37.8157118440582,145.05990591964
+VIC,221,Kooyong,3427,1,Chatham,Canterbury Primary School,197 Prospect Hill Rd,,,CANTERBURY,VIC,3126,-37.8314785858995,145.085249363517
+VIC,221,Kooyong,4215,1,Deepdene,Our Lady of Good Counsel Primary School,12 Whitehorse Rd,,,DEEPDENE,VIC,3103,-37.8112,145.063
+VIC,221,Kooyong,108642,5,EAV COVID19 Kooyong PPVC,AEC National EAV2 Centre,10 Mort St,,,CANBERRA,ACT,2601,-35.27721071,149.13102137
+VIC,221,Kooyong,65528,5,EAV Kooyong PPVC,AEC National EAV Centre,10 Mort St,,,CANBERRA,ACT,2601,-35.27731412,149.13122656
+VIC,221,Kooyong,4217,1,Glenferrie,Auburn Uniting Church,81 Oxley Rd,,,HAWTHORN,VIC,3122,-37.82489431,145.04289472
+VIC,221,Kooyong,3425,1,Glen Iris East (Kooyong),Alfred Road Pre-School,48a Alfred Rd,,,GLEN IRIS,VIC,3146,-37.8544508462931,145.088895910368
+VIC,221,Kooyong,4205,1,Greythorn,Greythorn Primary School,124 Greythorn Rd,,,BALWYN NORTH,VIC,3104,-37.8019648465396,145.097200914673
+VIC,221,Kooyong,3431,1,Hartwell,Hartwell Primary School,4 Milverton St,,,CAMBERWELL,VIC,3124,-37.8481338458731,145.083365912021
+VIC,221,Kooyong,4222,1,Hawthorn,Christ Church Memorial Hall,2 Denham St,,,HAWTHORN,VIC,3122,-37.8190304612177,145.018237326511
+VIC,221,Kooyong,4218,1,Hawthorn Central,Glenferrie Primary School,78-98 Manningtree Rd,,,HAWTHORN,VIC,3122,-37.8243,145.033
+VIC,221,Kooyong,4199,1,Hawthorn East Central,Auburn Primary School,51 Rathmines Rd,,,HAWTHORN EAST,VIC,3123,-37.8202036034226,145.050253420825
+VIC,221,Kooyong,3918,1,Hawthorn East South,Auburn South Primary School,419 Tooronga Rd,,,HAWTHORN EAST,VIC,3123,-37.8394336032395,145.045852779489
+VIC,221,Kooyong,38306,5,Hawthorn KOOYONG PPVC,5-7 Guest St,,,,HAWTHORN,VIC,3122,-37.82313084,145.03287692
+VIC,221,Kooyong,4220,1,Hawthorn South,Kennon Memorial Hall,464 Glenferrie Rd,,,HAWTHORN,VIC,3122,-37.8349931223506,145.033307112153
+VIC,221,Kooyong,4198,1,Hawthorn West,Hawthorn Citizens Youth Club,241 Auburn Rd,,,HAWTHORN,VIC,3122,-37.8287,145.044
+VIC,221,Kooyong,4224,1,Kew,Kew Primary School,20 Peel St,,,KEW,VIC,3101,-37.8041573121552,145.033246625527
+VIC,221,Kooyong,4225,1,Kew East,Kew East Uniting Church Hall,142 Normanby Rd,,,KEW EAST,VIC,3102,-37.7976008736766,145.055990132297
+VIC,221,Kooyong,4226,1,Kew East Central,Kew East Primary School,35 Kitchener St,,,KEW EAST,VIC,3102,-37.7963,145.049
+VIC,221,Kooyong,4223,1,Kew North,1st Kew Scout Hall,177 Willsmere Rd,,,KEW,VIC,3101,-37.7919,145.04
+VIC,221,Kooyong,4229,1,Kew North West,Studley Park Kindergarten,31 Stawell St,,,KEW,VIC,3101,-37.8049791496804,145.023478800621
+VIC,221,Kooyong,4228,1,Kew South,Methodist Ladies' College,207 Barkers Rd,,,KEW,VIC,3101,-37.813685812583,145.038616933556
+VIC,221,Kooyong,4214,1,Kew West,Genazzano FCJ College,301 Cotham Rd,,,KEW,VIC,3101,-37.8095668038344,145.05720462078
+VIC,221,Kooyong,65214,5,Malvern KOOYONG PPVC,St George's Anglican Church,296 Glenferrie Rd,,,MALVERN,VIC,3144,-37.8551122122298,145.029730190579
+VIC,221,Kooyong,83914,5,Melbourne KOOYONG PPVC,Melbourne Convention and Exhibition Centre,"Door 10, Halls 19 & 20",1 Convention Centre Pl,,SOUTH WHARF,VIC,3006,-37.825282,144.95182
+VIC,221,Kooyong,3438,1,Mont Albert,Mont Albert North Scout Hall,23 Boondara Rd,,,MONT ALBERT NORTH,VIC,3129,-37.8047399,145.1100492
+VIC,221,Kooyong,63986,1,Mont Albert North (Kooyong),Box Hill Secondary College,19 Dunloe Ave,,,MONT ALBERT NORTH,VIC,3129,-37.8093873,145.1130579
+VIC,221,Kooyong,105507,5,Richmond KOOYONG PPVC,Collingwood Masonic Hall,141 Gipps St,,,ABBOTSFORD,VIC,3067,-37.8051548,144.992687
+VIC,221,Kooyong,3440,1,Surrey Hills,Surrey Hills Uniting Church,679 Canterbury Rd,,,SURREY HILLS,VIC,3127,-37.8262626369931,145.10159380125
+VIC,221,Kooyong,3429,1,Surrey Hills East (Kooyong),Our Lady of Perpetual Succor School,31 Erasmus St,,,SURREY HILLS,VIC,3127,-37.8301880476646,145.11098165919
+VIC,221,Kooyong,4212,1,Surrey Hills North,Chatham Primary School,47a Weybridge St,,,SURREY HILLS,VIC,3127,-37.8175518461995,145.090858914067
+VIC,221,Kooyong,4230,1,Surrey Hills West,Holy Trinity Anglican Church,177 Union Rd,,,SURREY HILLS,VIC,3127,-37.8223807096076,145.09816174233

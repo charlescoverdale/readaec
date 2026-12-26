@@ -2,27 +2,63 @@
 % Please edit documentation in R/senate.R
 \name{get_senate}
 \alias{get_senate}
-\title{Get Senate first preference votes by state}
+\title{Get Senate first preference votes}
+\source{
+The AEC's notice of 20 February 2014,
+\url{https://www.aec.gov.au/media/media-releases/2014/02-20.htm}, for the void
+result.
+}
 \usage{
 get_senate(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}. 2014 gives the
+Western Australian Senate election.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of Senate first preference votes by state.
+A tibble with the columns \code{state}, \code{group} (the letter above the
+party's column on the ballot paper), \code{candidateid}, \code{ballotposition}
+(within the group), \code{candidatedetails}, \code{party_name}, the votes by type as
+in \code{\link[=get_fp]{get_fp()}}, \code{total_votes} and \code{year}.
 }
 \description{
-Get Senate first preference votes by state
+First preference votes for every Senate candidate and party in every state
+and territory.
 }
+\section{How the rows add up}{
+
+A Senate voter can mark a party above the line or candidates below it. For
+each group that had a box above the line, the row with \code{ballotposition} 0
+holds the votes marked there. The rows that follow hold the votes for each of the
+group's candidates below the line. The two never overlap, so a group's vote is
+the sum of all its rows, and all the rows of a state add to its formal vote.
+There are no rows for informal votes.
+
+Add up by \code{state} and \code{group}, not by \code{party_name}. The rows of one group can
+have several names: where the Liberals and Nationals run together, the votes
+above the line are under a joint name and those below it under each party's
+own. Candidates outside any group are in \code{"UG"}.
+}
+
+\section{Western Australia in 2013 and 2014}{
+
+The Senate result for Western Australia at the 2013 election was declared
+void in February 2014 and voters went back to the polls on 5 April. The AEC's
+2013 files still hold the void result. Use \code{year = 2014} for the election
+that replaced it, which has rows for Western Australia only.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_senate(2022)
+  sen <- get_senate(2022)
+  nsw <- subset(sen, state == "NSW")
+  votes <- sort(tapply(nsw$total_votes, nsw$group, sum), decreasing = TRUE)
+  round(100 * head(votes) / sum(votes), 2)
 })
 options(op)
 }

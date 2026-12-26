@@ -7,25 +7,27 @@
 get_referendum_turnout(year = 2023, by = "division", refresh = FALSE)
 }
 \arguments{
-\item{year}{Referendum year. Use \code{\link[=list_referendums]{list_referendums()}} to see available
-years. Defaults to 2023 (the Voice referendum).}
+\item{year}{Referendum year. See \code{\link[=list_referendums]{list_referendums()}}.}
 
-\item{by}{Aggregation level: "division" (default) or "state".}
+\item{by}{\code{"division"} (the default) or \code{"state"}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of enrolment and turnout.
+A tibble with one row per division, or per state and territory:
+\code{enrolment}, \code{turnout} (people who voted), \code{turnoutpercentage} and \code{year},
+after \code{division_id}, \code{division} and \code{state}, or \code{state} and its full name,
+\code{statenm}.
 }
 \description{
-Get referendum turnout
+How many people were enrolled and how many voted, with every type of vote
+included.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_referendum_turnout(2023)
   get_referendum_turnout(2023, by = "state")
 })
 options(op)

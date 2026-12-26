@@ -1,16 +1,19 @@
 # readaec
 
-> Provides clean, tidy access to Australian Electoral Commission (AEC) federal election data. Install with `install.packages("readaec")`.
+> Downloads Australian federal election results from the Australian Electoral Commission and returns them as tables with the same column names for every election. Covers the House of Representatives and Senate from 2004 onwards, by division and by polling place, with the distribution of preferences, plus by-elections from 2008 onwards and the 2023 referendum. Files are saved on first use, so later calls do not need a connection.
+
+Install with `install.packages("readaec")`, or `pak::pak("charlescoverdale/readaec")` for the development version, which this file describes.
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/readaec/main/llms-full.txt
 
-Version: 0.2.1. License: MIT.
+License: MIT.
 
 ## Functions
 
 - [`clear_cache()`](https://charlescoverdale.github.io/readaec/reference/clear_cache.html): Clear the local AEC data cache
 - [`get_by_election_candidates()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_candidates.html): Get by-election candidates
 - [`get_by_election_fp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_fp.html): Get by-election first preference votes by polling place
+- [`get_by_election_result()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_result.html): Get the final result of a by-election
 - [`get_by_election_tcp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_tcp.html): Get by-election two-candidate preferred votes by polling place
 - [`get_by_election_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_tpp.html): Get by-election two-party preferred votes by polling place
 - [`get_candidates()`](https://charlescoverdale.github.io/readaec/reference/get_candidates.html): Get all candidates for an election
@@ -21,21 +24,29 @@ Version: 0.2.1. License: MIT.
 - [`get_members_elected()`](https://charlescoverdale.github.io/readaec/reference/get_members_elected.html): Get members elected to the House of Representatives
 - [`get_polling_places()`](https://charlescoverdale.github.io/readaec/reference/get_polling_places.html): Get polling place locations
 - [`get_referendum_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.html): Get referendum results by polling place
+- [`get_referendum_result()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_result.html): Get the final result of a referendum
 - [`get_referendum_turnout()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_turnout.html): Get referendum turnout
-- [`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.html): Get Senate first preference votes by state
+- [`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.html): Get Senate first preference votes
 - [`get_senators_elected()`](https://charlescoverdale.github.io/readaec/reference/get_senators_elected.html): Get senators elected
-- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.html): Compare TPP results between two elections
+- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.html): Compare two elections, division by division
 - [`get_tcp()`](https://charlescoverdale.github.io/readaec/reference/get_tcp.html): Get two-candidate preferred votes by division
 - [`get_tcp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tcp_by_booth.html): Get two-candidate preferred votes by polling place
 - [`get_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_tpp.html): Get two-party preferred votes by division
 - [`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.html): Get two-party preferred votes by polling place
 - [`get_turnout()`](https://charlescoverdale.github.io/readaec/reference/get_turnout.html): Get turnout by division
-- [`list_by_elections()`](https://charlescoverdale.github.io/readaec/reference/list_by_elections.html): List all federal by-elections
-- [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.html): List all available federal elections
+- [`list_by_elections()`](https://charlescoverdale.github.io/readaec/reference/list_by_elections.html): List federal by-elections
+- [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.html): List federal elections
 - [`list_referendums()`](https://charlescoverdale.github.io/readaec/reference/list_referendums.html): List available referendums
+
+## Before using the numbers
+
+- Polling place, by-election and referendum polling place tables hold ordinary votes only. Use the division tables, `get_by_election_result()` and `get_referendum_result()` for totals.
+- Rows for informal votes have `formal == FALSE`. Leave them out before working out a share.
+- `alp_swing` is the swing to Labor in every year.
+- Add up Senate votes by `state` and `group`, not by `party_name`.
 
 ## Documentation
 
 - [Full reference](https://charlescoverdale.github.io/readaec/reference/)
+- [Article: Richmond, a safe seat in a three-horse race](https://charlescoverdale.github.io/readaec/articles/richmond-example.html)
 - [GitHub](https://github.com/charlescoverdale/readaec)
-- [CRAN](https://CRAN.R-project.org/package=readaec)

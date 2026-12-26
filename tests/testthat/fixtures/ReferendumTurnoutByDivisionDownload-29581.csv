@@ -1,0 +1,4 @@
+2023 Referendum Referendum Turnout By Division [Event:29581 Phase:FinalResults Generated:2023-11-07T15:27:37 Cycle:a13f6eac-2476-4960-8e8c-514dca562bf5 Created:2023-11-07T15:27:30 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.11.204.0]
+DivisionID,DivisionNm,StateAb,Enrolment,Turnout,TurnoutPercentage
+101,Canberra,ACT,101799,93121,91.48
+221,Kooyong,VIC,114138,106425,93.24

@@ -1,30 +1,42 @@
-test_that("list_referendums returns the 2023 referendum", {
-  df <- list_referendums()
-  expect_s3_class(df, "data.frame")
-  expect_true(2023 %in% df$year)
+test_that("the official result adds up and gives the known shares", {
+  r <- get_referendum_result(2023)
+  states <- r[r$state != "National", ]
+  nation <- r[r$state == "National", ]
+  for (col in c("yes_votes", "no_votes", "informal_votes", "total_votes")) {
+    expect_identical(sum(states[[col]]), nation[[col]])
+  }
+  expect_identical(nation$yes_votes, 6286894)
+  expect_identical(c(nation$yes_pct, nation$no_pct), c(39.94, 60.06))
+  # Only the Australian Capital Territory voted Yes
+  expect_identical(states$state[states$yes_pct > 50], "ACT")
 })
 
-test_that("invalid referendum year errors", {
-  expect_error(get_referendum_by_booth(1999), "No referendum data")
+test_that("the official result agrees with the AEC's turnout file", {
+  local_aec_files()
+  t <- get_referendum_turnout(2023, by = "state")
+  r <- get_referendum_result(2023)
+  expect_identical(t$turnout, r$total_votes[match(t$state, r$state)])
+  expect_identical(sum(t$enrolment), 17671784)
+  d <- get_referendum_turnout(2023)
+  expect_true(all(c("division", "division_id", "enrolment", "turnout") %in% names(d)))
+  expect_error(get_referendum_turnout(2023, by = "booth"), "by", class = "readaec_input_error")
 })
 
-test_that("get_referendum_by_booth returns Yes/No counts", {
-  skip_on_cran()
-  op <- options(readaec.cache_dir = tempdir())
-  on.exit(options(op))
-  df <- get_referendum_by_booth(2023, state = "TAS")
-  expect_s3_class(df, "data.frame")
-  expect_true(all(c("division", "yesvotes", "novotes") %in% names(df)))
-  expect_equal(unique(df$state), "TAS")
+test_that("polling place files hold part of the vote", {
+  local_aec_files()
+  b <- get_referendum_by_booth(2023, state = "TAS")
+  expect_identical(sum(b$yesvotes), 124444)
+  expect_identical(sum(b$novotes), 176761)
+  expect_identical(b$yesvotes + b$novotes, b$formalvotes)
+  expect_true(all(c("division", "division_id", "pollingplace") %in% names(b)))
+  r <- get_referendum_result(2023)
+  expect_lt(sum(b$yesvotes), r$yes_votes[r$state == "TAS"])
 })
 
-test_that("get_referendum_turnout works by division and state", {
-  skip_on_cran()
-  op <- options(readaec.cache_dir = tempdir())
-  on.exit(options(op))
-  div <- get_referendum_turnout(2023)
-  expect_true(all(c("division", "enrolment", "turnout") %in% names(div)))
-  expect_true(nrow(div) > 100)
-  st <- get_referendum_turnout(2023, by = "state")
-  expect_equal(nrow(st), 8)
+test_that("only years with a referendum will do", {
+  for (bad in list(1999, "2023", NA, NULL, c(2023, 2023))) {
+    expect_error(get_referendum_result(bad), "referendum year", class = "readaec_input_error")
+    expect_error(get_referendum_by_booth(bad), "referendum year", class = "readaec_input_error")
+    expect_error(get_referendum_turnout(bad), "referendum year", class = "readaec_input_error")
+  }
 })

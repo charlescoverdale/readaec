@@ -8,25 +8,26 @@ clear_cache()
 }
 \value{
 Invisibly returns \code{NULL}. Called for its side effect of deleting
-cached files.
+saved files.
 }
 \description{
-Deletes all files downloaded and cached by readaec. The next function call
-will re-download fresh data from the AEC.
+Deletes the files that readaec has saved on this computer. The next call
+downloads them again.
 }
 \details{
-Cached files are reused for 30 days and then downloaded again. Set
+A saved file is used for 30 days and then downloaded again. Set
 \code{options(readaec.cache_ttl = )} to a different number of hours to change
 this, or pass \code{refresh = TRUE} to any download function to force a fresh
-copy. The cache location can be changed with \code{options(readaec.cache_dir = )}.
+copy. The folder can be changed with \code{options(readaec.cache_dir = )}.
 
 In a folder set with \code{options(readaec.cache_dir = )}, only files that
 readaec downloaded are deleted. Anything else there is left alone.
+
+Think before clearing the cache while the AEC's results site is offline:
+the saved copies are what the package falls back on.
 }
 \examples{
-\donttest{
 op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 clear_cache()
 options(op)
-}
 }

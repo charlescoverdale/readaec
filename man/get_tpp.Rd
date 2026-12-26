@@ -7,22 +7,47 @@
 get_tpp(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of TPP votes by division.
+A tibble with one row per division:
+\item{division, division_id, state}{The division.}
+\item{party}{Code of the party that leads the two-party count. This is not
+always the party that won the seat: see \code{\link[=get_members_elected]{get_members_elected()}}.}
+\item{alp_votes, alp_pct}{Labor's two-party votes and share.}
+\item{lnp_votes, lnp_pct}{The Coalition's. Here \code{lnp} stands for the
+Liberal and National parties together, not only Queensland's Liberal
+National Party.}
+\item{total_votes}{Formal votes.}
+\item{alp_swing}{Swing to Labor in percentage points. Negative is a swing to
+the Coalition.}
+\item{year}{The election year.}
 }
 \description{
-Get two-party preferred votes by division
+Votes for Labor and for the Coalition in every division once preferences are
+passed on to one or the other, whoever the last two candidates were.
 }
+\section{Swing}{
+
+The AEC gives one swing for each division. In some years it is the swing to
+Labor and in others the swing to the Coalition, depending on which was in
+government. \code{alp_swing} is the swing to Labor in every year. It is measured
+from the result the AEC works out for the last election on the present
+boundaries, so it differs from the change in \code{alp_pct} where boundaries have
+moved. It is missing in the few divisions where the AEC's file has no
+earlier result (Whitlam in 2019; Bendigo, Brisbane and Nicholls in 2025).
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_tpp(2022)
+  tpp <- get_tpp(2022)
+  # The national result
+  100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
 })
 options(op)
 }

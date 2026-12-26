@@ -1,0 +1,36 @@
+2022 Federal Election Senate First Preferences By State By Vote Type  [Event:27966 Phase:FinalResults Generated:2022-07-19T10:30:18 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,Group,CandidateID,BallotPosition,CandidateDetails,PartyName,OrdinaryVotes,AbsentVotes,ProvisionalVotes,PrePollVotes,PostalVotes,TotalVotes
+ACT,A,37878,0,A Above-the-line Votes,Australian Labor Party,65283,1249,475,2381,7521,76909
+ACT,A,36044,1,"GALLAGHER, Katy",Australian Labor Party,15433,257,95,424,1512,17721
+ACT,A,36045,2,"NORTHAM, Maddy",Australian Labor Party,451,13,2,17,71,554
+ACT,B,37876,0,B Above-the-line Votes,Sustainable Australia Party - Stop Overdevelopment / Corruption,918,33,8,78,224,1261
+ACT,B,37241,1,"ANGEL, Joy",Sustainable Australia Party - Stop Overdevelopment / Corruption,241,9,3,11,38,302
+ACT,B,37248,2,"HAYDON, John",Sustainable Australia Party - Stop Overdevelopment / Corruption,60,0,0,2,13,75
+ACT,C,37873,0,C Above-the-line Votes,United Australia Party,4334,146,45,257,411,5193
+ACT,C,36097,1,"SAVOULIDIS, James",United Australia Party,674,13,3,35,65,790
+ACT,C,36098,2,"PAGE, Tracey",United Australia Party,101,6,2,9,11,129
+ACT,D,37881,0,D Above-the-line Votes,Liberal,53705,946,350,2079,6882,63962
+ACT,D,37184,1,"SESELJA, Zed",Liberal,4761,107,41,173,518,5600
+ACT,D,37189,2,"LAM, Kacey",Liberal,949,15,4,42,167,1177
+ACT,E,37875,0,E Above-the-line Votes,David Pocock,38957,943,267,1028,3572,44767
+ACT,E,35953,1,"POCOCK, David",David Pocock,13613,289,90,353,1201,15546
+ACT,E,35954,2,"DOUBE, Clare",David Pocock,73,2,0,0,18,93
+ACT,F,37871,0,F Above-the-line Votes,Kim for Canberra,7002,132,51,178,801,8164
+ACT,F,36889,1,"RUBENSTEIN, Kim",Kim for Canberra,3790,38,15,80,376,4299
+ACT,F,36891,2,"HUYNH, Kim",Kim for Canberra,126,1,2,9,21,159
+ACT,G,37880,0,G Above-the-line Votes,Australian Progressives,340,9,3,26,77,455
+ACT,G,37384,1,"FAULKNER, Therese",Australian Progressives,185,5,2,8,23,223
+ACT,G,37386,2,"LIN, Stephen",Australian Progressives,41,0,0,2,5,48
+ACT,H,37879,0,H Above-the-line Votes,The Greens,19706,568,197,1067,2243,23781
+ACT,H,36071,1,"GORENG GORENG, Tjanara",The Greens,4370,109,27,159,424,5089
+ACT,H,36072,2,"CRUZ, James",The Greens,411,12,2,20,45,490
+ACT,I,37872,0,I Above-the-line Votes,Legalise Cannabis Australia,3350,148,42,217,278,4035
+ACT,I,36089,1,"KATELARIS, Andrew",Legalise Cannabis Australia,339,11,4,16,35,405
+ACT,I,36092,2,"STANVIC, Michelle",Legalise Cannabis Australia,64,3,0,3,6,76
+ACT,J,37874,0,J Above-the-line Votes,Animal Justice Party,1209,44,14,70,242,1579
+ACT,J,36246,1,"del VALLE, Yana",Animal Justice Party,229,10,3,9,22,273
+ACT,J,36251,2,"FAHIZ, Jannah",Animal Justice Party,31,1,0,3,2,37
+ACT,K,37877,0,K Above-the-line Votes,Informed Medical Options Party,913,27,9,42,117,1108
+ACT,K,36260,1,"SIMMS, Michael",Informed Medical Options Party,218,7,0,7,40,272
+ACT,K,36279,2,"LIDDICOAT, Mary-Jane",Informed Medical Options Party,63,2,0,5,8,78
+ACT,UG,36976,1,"LI, Fuxin",Independent,492,17,0,13,45,567

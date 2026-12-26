@@ -7,20 +7,25 @@
 get_enrolment(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of enrolment figures by division.
+A tibble with one row per division: \code{division_id}, \code{division},
+\code{state}, \code{closeofrollsenrolment} (enrolled when the rolls closed), the
+additions and deletions made after that (\code{notebookrolladditions},
+\code{notebookrolldeletions} and the four \code{reinstatements} columns),
+\code{enrolment} (the final figure, which turnout is measured against) and
+\code{year}.
 }
 \description{
-Get enrolment by division
+How many people were on the electoral roll in each division.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_enrolment(2022)
 })

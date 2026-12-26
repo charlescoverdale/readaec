@@ -1,6 +1,6 @@
-# Election metadata -------------------------------------------------------
-
-#' @keywords internal
+# Election dates and event numbers, checked against the AEC's lists of elections
+# (www.aec.gov.au/elections/federal_elections/) and of results
+# (results.aec.gov.au) on 26 December 2026.
 aec_elections <- data.frame(
   year = c(2001, 2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025),
   event_id = c(10822, 12246, 13745, 15508, 17496, 20499, 24310, 27966, 31496),
@@ -12,46 +12,59 @@ aec_elections <- data.frame(
     "general", "general", "general", "general", "general",
     "double_dissolution", "general", "general", "general"
   ),
-  # AEC CSV downloads are only available from 2007 onwards
-  has_downloads = c(FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE),
+  # The AEC has files for 2004 onwards
+  has_downloads = c(FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE),
   stringsAsFactors = FALSE
 )
 
-#' List all available federal elections
+# The fresh election for Western Australia's senators on 5 April 2014, held
+# after the 2013 result was declared void.
+WA_SENATE_2014 <- 17875
+
+#' List federal elections
 #'
-#' @return A data frame with one row per election, including columns
-#'   `year`, `date`, `event_id`, `type`, and `has_downloads`. The
-#'   `has_downloads` column is `TRUE` for years where AEC CSV downloads
-#'   are available (2007 onwards). The 2001 and 2004 elections are listed
-#'   for reference but their data cannot be fetched.
+#' @return A data frame with one row per general election since 2001 and the
+#'   columns:
+#'   \item{year}{Election year, as the other functions take it.}
+#'   \item{event_id}{The AEC's number for the election.}
+#'   \item{date}{Polling day.}
+#'   \item{type}{`"double_dissolution"` for 2016, when every senator was up for
+#'     election, and `"general"` otherwise.}
+#'   \item{has_downloads}{`TRUE` for the elections this package can download
+#'     (2004 onwards). 2001 is listed for reference.}
+#'
+#'   The 2014 Western Australian Senate election is not listed, because it did
+#'   not elect a House. [get_senate()] and [get_senators_elected()] take
+#'   `year = 2014` for it.
 #' @export
 #' @examples
 #' list_elections()
 #'
 #' # Only years with downloadable data
-#' list_elections()[list_elections()$has_downloads, ]
+#' subset(list_elections(), has_downloads)
 list_elections <- function() {
   aec_elections
 }
 
-#' @keywords internal
-year_to_event_id <- function(year) {
-  valid <- aec_elections$year
-  if (!year %in% valid) {
-    cli::cli_abort(
-      "Year {year} is not a valid election year. Use {.fn list_elections} to see available years."
-    )
+# The AEC's number for the election in one year. `wa_senate` allows 2014.
+year_to_event_id <- function(year, wa_senate = FALSE) {
+  if (!is.numeric(year) || length(year) != 1L || is.na(year)) {
+    aec_abort(c(
+      "{.arg year} must be one election year, such as 2025.",
+      "i" = "For several elections, call the function once for each year."
+    ), "readaec_input_error")
   }
+  if (wa_senate && year == 2014) return(WA_SENATE_2014)
   row <- aec_elections[aec_elections$year == year, ]
+  if (!nrow(row)) {
+    aec_abort("{year} is not a federal election year since 2001. See {.fn list_elections}.",
+              "readaec_input_error")
+  }
   if (!row$has_downloads) {
-    cli::cli_abort(
-      "AEC CSV downloads are not available for {year}. Data is only available from 2007 onwards."
+    aec_abort(
+      "Results for {year} are not available as files. The files start in 2004.",
+      "readaec_input_error"
     )
   }
   row$event_id
-}
-
-#' @keywords internal
-aec_url <- function(event_id, filename) {
-  glue::glue("https://results.aec.gov.au/{event_id}/Website/Downloads/{filename}-{event_id}.csv")
 }

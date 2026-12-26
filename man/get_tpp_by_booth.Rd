@@ -7,20 +7,40 @@
 get_tpp_by_booth(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of TPP votes by polling place.
+A tibble with one row per polling place:
+\item{state, division_id, division, pollingplaceid, pollingplace}{Where the
+votes were cast.}
+\item{alp_votes, alp_pct, lnp_votes, lnp_pct, total_votes}{Votes and shares
+for Labor and for the Coalition, as in \code{\link[=get_tpp]{get_tpp()}}. The shares are
+missing where nobody voted.}
+\item{alp_swing}{Swing to Labor in percentage points since the last
+election. Missing where the AEC has no earlier result for the polling
+place, such as a new one.}
+\item{year}{The election year.}
 }
 \description{
-Get two-party preferred votes by polling place
+Votes for Labor and for the Coalition at every polling place once preferences
+are passed on to one or the other.
 }
+\section{Which votes are included}{
+
+The AEC's polling place files hold ordinary votes only: those cast in person
+for the voter's own division on the day or, from 2010, at an early voting
+centre. Postal, absent, provisional and other declaration votes are counted
+for the whole division and belong to no polling place, so rows here do not add
+up to the result. In 2025 they held 80\% of all formal votes. Use \code{\link[=get_fp]{get_fp()}}
+for division totals.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_tpp_by_booth(2022)
 })

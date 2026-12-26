@@ -7,25 +7,39 @@
 get_polling_places(year, division = NULL, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{division}{Filter to a specific division name. NULL returns all.}
+\item{division}{One or more division names, such as \code{"Kooyong"}. \code{NULL}, the
+default, gives every division.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of polling places with lat/lon coordinates.
+A tibble with one row per polling place: \code{state}, \code{division_id},
+\code{division}, \code{pollingplaceid}, \code{pollingplacetypeid}, \code{pollingplace}, the
+premises' name and address (\code{premisesnm}, \code{premisesaddress1} to
+\code{premisesaddress3}, \code{premisessuburb}, \code{premisesstateab},
+\code{premisespostcode}), \code{latitude}, \code{longitude} and \code{year}. A place that
+serves several divisions has a row for each.
 }
 \description{
-Returns all polling place addresses and coordinates for a given election.
+The address and coordinates of every polling place at an election.
+}
+\details{
+The rows are not all places people could walk to. \code{pollingplacetypeid} tells
+them apart: 1 is a polling place open on the day, 2 a team that visits
+hospitals, 3 a team that visits remote communities, 4 another mobile team, such
+as one for prisons, and 5 an early voting centre (from 2010). The AEC does not
+explain the codes. These meanings are from the names of the places.
+
+Most mobile teams have no coordinates. In 2004 nothing does.
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_polling_places(2022)
-  get_polling_places(2022, division = "Kooyong")
+  get_polling_places(2022, division = c("Kooyong", "Higgins"))
 })
 options(op)
 }

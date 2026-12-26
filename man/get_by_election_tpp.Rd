@@ -7,25 +7,37 @@
 get_by_election_tpp(division, year = NULL, refresh = FALSE)
 }
 \arguments{
-\item{division}{Division name (e.g. "Farrer").}
+\item{division}{Division name, such as \code{"Dunkley"}.}
 
-\item{year}{By-election year. Only needed where a division has had more
-than one by-election (e.g. Mayo in 2008 and 2018).}
+\item{year}{Year of the by-election. Only needed for a division that has had
+more than one (Mayo, in 2008 and 2018).}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of TPP votes by polling place.
+A tibble with one row per polling place, with the columns of
+\code{\link[=get_tpp_by_booth]{get_tpp_by_booth()}} and \code{date}, the polling day, in place of \code{year}.
+\code{alp_swing} is the swing to Labor since the last general election.
 }
 \description{
-Note that TPP figures are only meaningful where the final two candidates
-were ALP and Coalition. In by-elections decided between other candidates
-(such as Farrer in 2026), use \code{\link[=get_by_election_tcp]{get_by_election_tcp()}} instead.
+Votes for Labor and for the Coalition at every polling place once preferences
+are passed on to one or the other. Where the last two candidates were not
+Labor and the Coalition this is not the count that decided the seat: use
+\code{\link[=get_by_election_tcp]{get_by_election_tcp()}}.
 }
+\section{Which votes are included}{
+
+The AEC's polling place files hold ordinary votes only: those cast in person
+for the voter's own division, on the day or at an early voting centre. Postal
+and other declaration votes are left out, so rows here do not add up to the
+result. In Dunkley in 2024 they hold 39,033 of the winner's 48,019 votes on the
+two-candidate count. The final result is in \code{\link[=get_by_election_result]{get_by_election_result()}}.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_by_election_tpp("Dunkley")
 })

@@ -7,23 +7,32 @@
 get_senators_elected(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}. 2014 gives the
+Western Australian Senate election.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame with one row per senator elected, including
-\code{state}, \code{given_name}, \code{surname}, \code{party}, \code{party_name}, and
-\code{elected_order}.
+A tibble with one row per senator: \code{state}, \code{given_name}, \code{surname},
+\code{party_name}, \code{party}, \code{elected_order} and \code{year}. Most elections fill 40 of
+the 76 seats. The double dissolution of 2016 filled them all.
 }
 \description{
-Returns the senators elected at each election, in the order they were
-elected within each state or territory.
+The senators elected at each election, in the order they were elected within
+each state or territory.
 }
+\section{Western Australia in 2013 and 2014}{
+
+The Senate result for Western Australia at the 2013 election was declared
+void in February 2014 and voters went back to the polls on 5 April. The AEC's
+2013 files still hold the void result. Use \code{year = 2014} for the election
+that replaced it, which has rows for Western Australia only.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_senators_elected(2025)
 })

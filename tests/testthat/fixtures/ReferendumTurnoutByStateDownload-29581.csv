@@ -1,0 +1,10 @@
+2023 Referendum Referendum Turnout By State [Event:29581 Phase:FinalResults Generated:2023-11-07T15:27:37 Cycle:a13f6eac-2476-4960-8e8c-514dca562bf5 Created:2023-11-07T15:27:30 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.11.204.0]
+StateAb,StateNm,Enrolment,Turnout,TurnoutPercentage
+NSW,New South Wales,5586087,5073929,90.83
+VIC,Victoria,4467175,4066512,91.03
+QLD,Queensland,3631607,3205639,88.27
+WA,Western Australia,1826031,1598271,87.53
+SA,South Australia,1284140,1177541,91.7
+TAS,Tasmania,406939,374563,92.04
+ACT,Australian Capital Territory,316814,289451,91.36
+NT,Northern Territory,152991,109325,71.46

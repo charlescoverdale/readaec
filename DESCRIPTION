@@ -5,25 +5,27 @@ Authors@R:
     person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0005-0405-6153"))
-Description: Provides clean, tidy access to Australian Electoral Commission
-    (AEC) federal election data. Includes results for the House of
-    Representatives and Senate from 2007 onwards, at both division and polling
-    place level, plus by-elections from 2008 onwards, the 2023 referendum,
-    and the full distribution of preferences. Data is downloaded directly from the AEC
-    <https://results.aec.gov.au> on first use and cached locally for
-    subsequent calls.
+Description: Downloads Australian federal election results from the Australian
+    Electoral Commission <https://results.aec.gov.au> and returns them as
+    tables with the same column names for every election. Covers the House of
+    Representatives and Senate from 2004 onwards, by division and by polling
+    place, with the distribution of preferences, plus by-elections from 2008
+    onwards and the 2023 referendum. Files are saved on first use, so later
+    calls do not need a connection.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-AU
 Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0)
 Imports:
+    cli,
     httr2,
     readr,
-    dplyr,
-    cli,
-    glue,
-    tools
+    tools,
+    utils
 Suggests:
+    dplyr,
     ggplot2,
     purrr,
     tidyr,

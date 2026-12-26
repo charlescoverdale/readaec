@@ -1,50 +1,123 @@
-test_that("get_swing returns correct structure", {
-  skip_on_cran()
-  df <- get_swing(2019, 2022)
-  expect_s3_class(df, "data.frame")
-  expect_true(all(c(
-    "division", "division_id", "state",
-    "alp_pct_from", "alp_pct_to", "alp_swing",
-    "lnp_pct_from", "lnp_pct_to", "lnp_swing",
-    "winner_from", "winner_to", "seat_changed",
-    "redistribution_flag", "year_from", "year_to"
-  ) %in% names(df)))
+swing <- function(...) as.data.frame(get_swing(...))
+
+test_that("seats that changed hands are the AEC's own list at every election", {
+  local_aec_files()
+  # How many seats are in the AEC's HouseSeatsWhichChangedHands file
+  changed <- list(c(2004, 2007, 27), c(2007, 2010, 18), c(2010, 2013, 22), c(2013, 2016, 19),
+                  c(2016, 2019, 9), c(2019, 2022, 20), c(2022, 2025, 20))
+  for (x in changed) {
+    s <- swing(x[1], x[2])
+    got <- s$division[s$seat_changed %in% TRUE]
+    # Bob Katter's party changed and the AEC does not count it
+    if (x[2] == 2013) got <- setdiff(got, "Kennedy")
+    expect_length(got, x[3])
+  }
 })
 
-test_that("get_swing errors if from >= to", {
-  expect_error(get_swing(2022, 2019))
-  expect_error(get_swing(2022, 2022))
+test_that("every division at either election has one row", {
+  local_aec_files()
+  years <- aec_elections$year[-1]
+  for (i in seq_along(years)[-1]) {
+    s <- swing(years[i - 1], years[i])
+    a <- get_tpp(years[i - 1])
+    b <- get_tpp(years[i])
+    expect_setequal(s$division_from[!is.na(s$division_from)], a$division)
+    expect_false(anyDuplicated(s$division_from[!is.na(s$division_from)]) > 0)
+    kept <- !is.na(s$alp_pct_to)
+    expect_setequal(s$division[kept], b$division)
+    expect_false(anyDuplicated(s$division[kept]) > 0)
+    # The shares are those of the division named
+    expect_identical(s$alp_pct_to[kept], b$alp_pct[match(s$division[kept], b$division)])
+  }
 })
 
-test_that("get_swing seat_changed is logical", {
-  skip_on_cran()
-  df <- get_swing(2019, 2022)
-  expect_type(df$seat_changed, "logical")
+test_that("a renamed division is one division", {
+  local_aec_files()
+  s <- swing(2016, 2019, division = "Cooper")
+  expect_identical(s$division_from, "Batman")
+  expect_identical(s, swing(2016, 2019, division = "batman"))
+  expect_false(is.na(s$alp_swing))
+  # The AEC kept the number here and gave a new one there
+  expect_identical(swing(2013, 2016, division = "Fenner")$division_from, "Fraser")
+  expect_identical(nrow(swing(2019, 2022, division = "Corangamite")), 1L)
+  # Followed through more than one election
+  expect_identical(swing(2013, 2025, division = "Cooper")$division_from, "Batman")
 })
 
-test_that("get_swing division filter works", {
-  skip_on_cran()
-  df <- get_swing(2019, 2022, division = "Kooyong")
-  expect_equal(nrow(df), 1)
-  expect_equal(tolower(df$division), "kooyong")
+test_that("a name that moved to another division is not mixed up", {
+  local_aec_files()
+  reid <- swing(2007, 2010, division = "Reid")
+  expect_identical(reid$division_from, c("Lowe", "Reid"))
+  expect_identical(is.na(reid$alp_pct_to), c(FALSE, TRUE))
+  # Lowe was 57.37 and the old Reid 66.80
+  expect_identical(reid$alp_pct_from[2], 66.80)
+  hunter <- swing(2013, 2016, division = "Hunter")
+  expect_identical(hunter$division_from, c("Charlton", "Hunter"))
+  # The Fraser of 2019 is in Melbourne and has nothing to do with Canberra's
+  expect_identical(swing(2013, 2019, division = "Fenner")$division_from, "Fraser")
+  fraser <- swing(2016, 2019, division = "Fraser")
+  expect_identical(fraser$state, "VIC")
+  expect_true(is.na(fraser$division_from))
 })
 
-test_that("get_swing state filter works", {
-  skip_on_cran()
-  df <- get_swing(2019, 2022, state = "VIC")
-  expect_true(all(df$state == "VIC"))
+test_that("redrawn boundaries are flagged and the AEC's swing given beside", {
+  local_aec_files()
+  s <- swing(2022, 2025)
+  r <- s[s$division == "Riverina", ]
+  expect_identical(r$alp_swing, 2.23)
+  expect_identical(r$aec_alp_swing, -2.91)
+  expect_true(r$redistribution_flag)
+  # Only New South Wales, Victoria, Western Australia and the Northern
+  # Territory were redrawn between these elections
+  drawn <- c("NSW", "VIC", "WA", "NT")
+  expect_setequal(unique(s$state[s$redistribution_flag %in% TRUE]), drawn)
+  # Not known where the AEC gives no swing
+  expect_true(is.na(s$redistribution_flag[s$division == "Brisbane"]))
+  # New and abolished divisions
+  expect_true(all(s$redistribution_flag[is.na(s$division_from) | is.na(s$alp_pct_to)]))
 })
 
-test_that("get_swing alp_swing is correct", {
-  skip_on_cran()
-  df <- get_swing(2019, 2022, division = "Kooyong")
-  expect_equal(df$alp_swing, round(df$alp_pct_to - df$alp_pct_from, 2))
+test_that("the flag looks at every election in between", {
+  local_aec_files()
+  a <- swing(2019, 2022, division = "Riverina")
+  b <- swing(2019, 2025, division = "Riverina")
+  expect_false(a$redistribution_flag)
+  expect_true(b$redistribution_flag)
+  # There is no AEC swing over two elections
+  expect_true(is.na(b$aec_alp_swing))
 })
 
-test_that("get_swing works across non-adjacent elections", {
-  skip_on_cran()
-  df <- get_swing(2013, 2025)
-  expect_true(nrow(df) > 100)
-  expect_equal(unique(df$year_from), 2013)
-  expect_equal(unique(df$year_to), 2025)
+test_that("winners are the members elected, not the two-party leader", {
+  local_aec_files()
+  k <- swing(2019, 2022, division = "Kooyong")
+  expect_identical(c(k$winner_from, k$winner_to), c("LP", "IND"))
+  expect_identical(k$tpp_leader_to, "LNP")
+  expect_true(k$seat_changed)
+  expect_identical(k$alp_swing, -k$lnp_swing)
+  # Queensland's merged party had three codes over these elections
+  q <- swing(2007, 2010, state = "QLD")
+  d <- q[q$division == "Maranoa", ]
+  expect_identical(c(d$winner_from, d$winner_to), c("NP", "LNQ"))
+  expect_false(d$seat_changed)
+})
+
+test_that("rows can be kept by state and by division", {
+  local_aec_files()
+  two <- swing(2019, 2022, state = c("vic", "TAS"))
+  expect_setequal(unique(two$state), c("VIC", "TAS"))
+  expect_identical(nrow(two), 44L)
+  pair <- swing(2019, 2022, division = c("Kooyong", "Curtin"))
+  expect_setequal(pair$division, c("Kooyong", "Curtin"))
+  expect_warning(none <- swing(2019, 2022, division = "Nowhere"), "Nowhere",
+                 class = "readaec_no_division")
+  expect_identical(nrow(none), 0L)
+  expect_error(swing(2019, 2022, state = "Victoria"), class = "readaec_input_error")
+})
+
+test_that("the two years must be in order", {
+  local_aec_files()
+  expect_error(get_swing(2022, 2019), "earlier", class = "readaec_input_error")
+  expect_error(get_swing(2022, 2022), "earlier", class = "readaec_input_error")
+  expect_error(get_swing(2022, c(2022, 2025)), class = "readaec_input_error")
+  expect_error(get_swing("2022", 2025), class = "readaec_input_error")
 })

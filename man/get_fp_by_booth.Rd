@@ -7,24 +7,39 @@
 get_fp_by_booth(year, state = NULL, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{state}{Filter to a specific state (e.g. "VIC"). NULL returns all states.}
+\item{state}{One or more state abbreviations, such as \code{"VIC"}. \code{NULL}, the
+default, gives all of them, in one file per state.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of first preference votes by polling place.
+A tibble with one row per candidate at each polling place, and one for
+informal votes. \code{formal} is \code{FALSE} on the rows for informal votes. The
+other columns are as in \code{\link[=get_fp]{get_fp()}}, with \code{pollingplaceid} and
+\code{pollingplace} added and \code{ordinaryvotes} the only count. \code{pollingplaceid}
+matches \code{\link[=get_polling_places]{get_polling_places()}}.
 }
 \description{
 Get first preference votes by polling place
 }
+\section{Which votes are included}{
+
+The AEC's polling place files hold ordinary votes only: those cast in person
+for the voter's own division on the day or, from 2010, at an early voting
+centre. Postal, absent, provisional and other declaration votes are counted
+for the whole division and belong to no polling place, so rows here do not add
+up to the result. In 2025 they held 80\% of all formal votes. Use \code{\link[=get_fp]{get_fp()}}
+for division totals.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_fp_by_booth(2022, state = "VIC")
+  get_fp_by_booth(2022, state = "TAS")
 })
 options(op)
 }

@@ -1,0 +1,362 @@
+2024 Dunkley By-election House of Representatives First Preferences By Candidate By Polling Place for VIC [Event:29778 Phase:FinalResults Generated:2024-04-02T12:16:57 Cycle:6706f2c9-40ec-4c08-addb-9b5d1e7fcb9a Created:2024-04-02T12:16:56 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.11.272.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,Swing
+VIC,210,Dunkley,3956,Carrum Downs,38281,CONROY,Nathan,1,N,N,LP,Liberal,514,8.75
+VIC,210,Dunkley,3956,Carrum Downs,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,69,2.4
+VIC,210,Dunkley,3956,Carrum Downs,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,66,4.27
+VIC,210,Dunkley,3956,Carrum Downs,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,56,3.62
+VIC,210,Dunkley,3956,Carrum Downs,37460,BERGWERF,Darren,5,N,N,IND,Independent,112,2.33
+VIC,210,Dunkley,3956,Carrum Downs,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,102,-2.32
+VIC,210,Dunkley,3956,Carrum Downs,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,15,0.97
+VIC,210,Dunkley,3956,Carrum Downs,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,611,-5.33
+VIC,210,Dunkley,3956,Carrum Downs,999,Informal,Informal,999,N,N,,Informal,126,0.73
+VIC,210,Dunkley,31974,Carrum Downs Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,553,6.23
+VIC,210,Dunkley,31974,Carrum Downs Central,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,91,2.31
+VIC,210,Dunkley,31974,Carrum Downs Central,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,49,2.56
+VIC,210,Dunkley,31974,Carrum Downs Central,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,43,2.24
+VIC,210,Dunkley,31974,Carrum Downs Central,37460,BERGWERF,Darren,5,N,N,IND,Independent,133,1.24
+VIC,210,Dunkley,31974,Carrum Downs Central,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,169,-0.06
+VIC,210,Dunkley,31974,Carrum Downs Central,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,33,1.72
+VIC,210,Dunkley,31974,Carrum Downs Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,845,1.35
+VIC,210,Dunkley,31974,Carrum Downs Central,999,Informal,Informal,999,N,N,,Informal,146,-0.14
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,4736,5.27
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,302,0.89
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,251,2.03
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,157,1.27
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,37460,BERGWERF,Darren,5,N,N,IND,Independent,900,4.01
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,617,-2.11
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,143,1.16
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,5257,-1.22
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,999,Informal,Informal,999,N,N,,Informal,594,-0.06
+VIC,210,Dunkley,64692,Carrum Downs North,38281,CONROY,Nathan,1,N,N,LP,Liberal,833,6.3
+VIC,210,Dunkley,64692,Carrum Downs North,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,67,1.4
+VIC,210,Dunkley,64692,Carrum Downs North,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,37,1.71
+VIC,210,Dunkley,64692,Carrum Downs North,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,36,1.67
+VIC,210,Dunkley,64692,Carrum Downs North,37460,BERGWERF,Darren,5,N,N,IND,Independent,151,2.32
+VIC,210,Dunkley,64692,Carrum Downs North,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,171,-3.6
+VIC,210,Dunkley,64692,Carrum Downs North,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,26,1.2
+VIC,210,Dunkley,64692,Carrum Downs North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,839,-0.26
+VIC,210,Dunkley,64692,Carrum Downs North,999,Informal,Informal,999,N,N,,Informal,114,-0.29
+VIC,210,Dunkley,31051,Carrum Downs South,38281,CONROY,Nathan,1,N,N,LP,Liberal,302,11.15
+VIC,210,Dunkley,31051,Carrum Downs South,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,32,1.52
+VIC,210,Dunkley,31051,Carrum Downs South,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,34,3.72
+VIC,210,Dunkley,31051,Carrum Downs South,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,64,7.01
+VIC,210,Dunkley,31051,Carrum Downs South,37460,BERGWERF,Darren,5,N,N,IND,Independent,37,0.82
+VIC,210,Dunkley,31051,Carrum Downs South,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,65,-2.23
+VIC,210,Dunkley,31051,Carrum Downs South,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,11,1.2
+VIC,210,Dunkley,31051,Carrum Downs South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,368,-6.26
+VIC,210,Dunkley,31051,Carrum Downs South,999,Informal,Informal,999,N,N,,Informal,76,0.78
+VIC,210,Dunkley,97548,Carrum Downs West,38281,CONROY,Nathan,1,N,N,LP,Liberal,118,4.64
+VIC,210,Dunkley,97548,Carrum Downs West,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,10,0.61
+VIC,210,Dunkley,97548,Carrum Downs West,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,21,6.05
+VIC,210,Dunkley,97548,Carrum Downs West,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,6,1.73
+VIC,210,Dunkley,97548,Carrum Downs West,37460,BERGWERF,Darren,5,N,N,IND,Independent,12,-0.31
+VIC,210,Dunkley,97548,Carrum Downs West,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,27,-2.03
+VIC,210,Dunkley,97548,Carrum Downs West,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,10,2.88
+VIC,210,Dunkley,97548,Carrum Downs West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,143,3.72
+VIC,210,Dunkley,97548,Carrum Downs West,999,Informal,Informal,999,N,N,,Informal,19,-1.99
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,4,0.11
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,0,-0.01
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,0,0
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,0,0
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,37460,BERGWERF,Darren,5,N,N,IND,Independent,0,-0.02
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,2,17.84
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,0,0
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,2,-14.31
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,999,Informal,Informal,999,N,N,,Informal,0,-0.01
+VIC,210,Dunkley,3600,Frankston,38281,CONROY,Nathan,1,N,N,LP,Liberal,573,4.57
+VIC,210,Dunkley,3600,Frankston,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,62,1.84
+VIC,210,Dunkley,3600,Frankston,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,42,2.48
+VIC,210,Dunkley,3600,Frankston,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,72,4.25
+VIC,210,Dunkley,3600,Frankston,37460,BERGWERF,Darren,5,N,N,IND,Independent,72,0.11
+VIC,210,Dunkley,3600,Frankston,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,170,-3.87
+VIC,210,Dunkley,3600,Frankston,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,22,1.3
+VIC,210,Dunkley,3600,Frankston,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,682,1.21
+VIC,210,Dunkley,3600,Frankston,999,Informal,Informal,999,N,N,,Informal,73,-0.81
+VIC,210,Dunkley,3594,Frankston Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,484,6.49
+VIC,210,Dunkley,3594,Frankston Central,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,58,1.64
+VIC,210,Dunkley,3594,Frankston Central,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,57,4.01
+VIC,210,Dunkley,3594,Frankston Central,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,33,2.32
+VIC,210,Dunkley,3594,Frankston Central,37460,BERGWERF,Darren,5,N,N,IND,Independent,54,-1.95
+VIC,210,Dunkley,3594,Frankston Central,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,146,-2.94
+VIC,210,Dunkley,3594,Frankston Central,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,16,1.13
+VIC,210,Dunkley,3594,Frankston Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,572,-0.26
+VIC,210,Dunkley,3594,Frankston Central,999,Informal,Informal,999,N,N,,Informal,67,-1.05
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,4668,6.41
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,305,0.92
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,337,2.81
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,169,1.41
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,37460,BERGWERF,Darren,5,N,N,IND,Independent,487,0.72
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,736,-4.39
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,173,1.44
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,5104,-0.11
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,999,Informal,Informal,999,N,N,,Informal,489,-0.35
+VIC,210,Dunkley,3596,Frankston East,38281,CONROY,Nathan,1,N,N,LP,Liberal,472,6.91
+VIC,210,Dunkley,3596,Frankston East,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,76,3.5
+VIC,210,Dunkley,3596,Frankston East,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,56,4.02
+VIC,210,Dunkley,3596,Frankston East,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,37,2.66
+VIC,210,Dunkley,3596,Frankston East,37460,BERGWERF,Darren,5,N,N,IND,Independent,71,-0.82
+VIC,210,Dunkley,3596,Frankston East,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,107,-2.16
+VIC,210,Dunkley,3596,Frankston East,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,6,0.43
+VIC,210,Dunkley,3596,Frankston East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,567,-1
+VIC,210,Dunkley,3596,Frankston East,999,Informal,Informal,999,N,N,,Informal,72,-1.42
+VIC,210,Dunkley,3598,Frankston Heights,38281,CONROY,Nathan,1,N,N,LP,Liberal,433,5.8
+VIC,210,Dunkley,3598,Frankston Heights,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,43,1.2
+VIC,210,Dunkley,3598,Frankston Heights,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,51,3.85
+VIC,210,Dunkley,3598,Frankston Heights,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,2.34
+VIC,210,Dunkley,3598,Frankston Heights,37460,BERGWERF,Darren,5,N,N,IND,Independent,61,-1.04
+VIC,210,Dunkley,3598,Frankston Heights,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,103,-4.68
+VIC,210,Dunkley,3598,Frankston Heights,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,6,0.45
+VIC,210,Dunkley,3598,Frankston Heights,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,598,2.95
+VIC,210,Dunkley,3598,Frankston Heights,999,Informal,Informal,999,N,N,,Informal,56,-0.52
+VIC,210,Dunkley,11886,Frankston Heights East,38281,CONROY,Nathan,1,N,N,LP,Liberal,500,10.86
+VIC,210,Dunkley,11886,Frankston Heights East,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,35,1.24
+VIC,210,Dunkley,11886,Frankston Heights East,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,42,3.16
+VIC,210,Dunkley,11886,Frankston Heights East,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,2.33
+VIC,210,Dunkley,11886,Frankston Heights East,37460,BERGWERF,Darren,5,N,N,IND,Independent,50,-1.58
+VIC,210,Dunkley,11886,Frankston Heights East,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,97,-2.52
+VIC,210,Dunkley,11886,Frankston Heights East,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,19,1.43
+VIC,210,Dunkley,11886,Frankston Heights East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,554,-1.01
+VIC,210,Dunkley,11886,Frankston Heights East,999,Informal,Informal,999,N,N,,Informal,68,-1.05
+VIC,210,Dunkley,3587,Frankston North,38281,CONROY,Nathan,1,N,N,LP,Liberal,360,9.29
+VIC,210,Dunkley,3587,Frankston North,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,66,-0.02
+VIC,210,Dunkley,3587,Frankston North,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,37,3.04
+VIC,210,Dunkley,3587,Frankston North,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,42,3.45
+VIC,210,Dunkley,3587,Frankston North,37460,BERGWERF,Darren,5,N,N,IND,Independent,98,1.98
+VIC,210,Dunkley,3587,Frankston North,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,84,-2.34
+VIC,210,Dunkley,3587,Frankston North,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,11,0.9
+VIC,210,Dunkley,3587,Frankston North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,519,-2.19
+VIC,210,Dunkley,3587,Frankston North,999,Informal,Informal,999,N,N,,Informal,82,0.21
+VIC,210,Dunkley,3599,Frankston Rail,38281,CONROY,Nathan,1,N,N,LP,Liberal,326,9.56
+VIC,210,Dunkley,3599,Frankston Rail,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,57,2.55
+VIC,210,Dunkley,3599,Frankston Rail,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,33,2.92
+VIC,210,Dunkley,3599,Frankston Rail,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,27,2.39
+VIC,210,Dunkley,3599,Frankston Rail,37460,BERGWERF,Darren,5,N,N,IND,Independent,49,1.03
+VIC,210,Dunkley,3599,Frankston Rail,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,135,-8.2
+VIC,210,Dunkley,3599,Frankston Rail,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,16,1.42
+VIC,210,Dunkley,3599,Frankston Rail,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,487,0.5
+VIC,210,Dunkley,3599,Frankston Rail,999,Informal,Informal,999,N,N,,Informal,59,-1.14
+VIC,210,Dunkley,3593,Frankston South,38281,CONROY,Nathan,1,N,N,LP,Liberal,530,3.02
+VIC,210,Dunkley,3593,Frankston South,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,29,0.1
+VIC,210,Dunkley,3593,Frankston South,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,20,1.5
+VIC,210,Dunkley,3593,Frankston South,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,2.33
+VIC,210,Dunkley,3593,Frankston South,37460,BERGWERF,Darren,5,N,N,IND,Independent,37,-0.19
+VIC,210,Dunkley,3593,Frankston South,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,69,-7.08
+VIC,210,Dunkley,3593,Frankston South,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,27,2.03
+VIC,210,Dunkley,3593,Frankston South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,587,6.9
+VIC,210,Dunkley,3593,Frankston South,999,Informal,Informal,999,N,N,,Informal,43,0.47
+VIC,210,Dunkley,3590,Frankston South East,38281,CONROY,Nathan,1,N,N,LP,Liberal,880,7.05
+VIC,210,Dunkley,3590,Frankston South East,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,47,0.48
+VIC,210,Dunkley,3590,Frankston South East,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,54,2.71
+VIC,210,Dunkley,3590,Frankston South East,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,1.56
+VIC,210,Dunkley,3590,Frankston South East,37460,BERGWERF,Darren,5,N,N,IND,Independent,83,0.05
+VIC,210,Dunkley,3590,Frankston South East,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,104,-4.75
+VIC,210,Dunkley,3590,Frankston South East,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,21,1.06
+VIC,210,Dunkley,3590,Frankston South East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,769,1.44
+VIC,210,Dunkley,3590,Frankston South East,999,Informal,Informal,999,N,N,,Informal,89,-0.87
+VIC,210,Dunkley,3588,Frankston South West,38281,CONROY,Nathan,1,N,N,LP,Liberal,616,5.2
+VIC,210,Dunkley,3588,Frankston South West,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,36,0.16
+VIC,210,Dunkley,3588,Frankston South West,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,29,2.05
+VIC,210,Dunkley,3588,Frankston South West,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,15,1.06
+VIC,210,Dunkley,3588,Frankston South West,37460,BERGWERF,Darren,5,N,N,IND,Independent,60,1.26
+VIC,210,Dunkley,3588,Frankston South West,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,78,-8.37
+VIC,210,Dunkley,3588,Frankston South West,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,15,1.06
+VIC,210,Dunkley,3588,Frankston South West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,565,5.85
+VIC,210,Dunkley,3588,Frankston South West,999,Informal,Informal,999,N,N,,Informal,45,-0.33
+VIC,210,Dunkley,3602,Karingal,38281,CONROY,Nathan,1,N,N,LP,Liberal,469,7.1
+VIC,210,Dunkley,3602,Karingal,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,54,0.41
+VIC,210,Dunkley,3602,Karingal,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,35,2.25
+VIC,210,Dunkley,3602,Karingal,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,2
+VIC,210,Dunkley,3602,Karingal,37460,BERGWERF,Darren,5,N,N,IND,Independent,127,1.41
+VIC,210,Dunkley,3602,Karingal,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,157,-3.31
+VIC,210,Dunkley,3602,Karingal,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,25,1.61
+VIC,210,Dunkley,3602,Karingal,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,655,0.44
+VIC,210,Dunkley,3602,Karingal,999,Informal,Informal,999,N,N,,Informal,94,-0.37
+VIC,210,Dunkley,3589,Karingal Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,277,10.03
+VIC,210,Dunkley,3589,Karingal Central,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,31,0.14
+VIC,210,Dunkley,3589,Karingal Central,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,31,3.66
+VIC,210,Dunkley,3589,Karingal Central,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,19,2.24
+VIC,210,Dunkley,3589,Karingal Central,37460,BERGWERF,Darren,5,N,N,IND,Independent,39,0.64
+VIC,210,Dunkley,3589,Karingal Central,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,71,-4.11
+VIC,210,Dunkley,3589,Karingal Central,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,15,1.77
+VIC,210,Dunkley,3589,Karingal Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,365,-1.36
+VIC,210,Dunkley,3589,Karingal Central,999,Informal,Informal,999,N,N,,Informal,34,-2.1
+VIC,210,Dunkley,3603,Karingal Heights,38281,CONROY,Nathan,1,N,N,LP,Liberal,440,4.73
+VIC,210,Dunkley,3603,Karingal Heights,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,52,1.28
+VIC,210,Dunkley,3603,Karingal Heights,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,41,2.79
+VIC,210,Dunkley,3603,Karingal Heights,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,37,2.51
+VIC,210,Dunkley,3603,Karingal Heights,37460,BERGWERF,Darren,5,N,N,IND,Independent,90,0.33
+VIC,210,Dunkley,3603,Karingal Heights,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,97,-3.3
+VIC,210,Dunkley,3603,Karingal Heights,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,28,1.9
+VIC,210,Dunkley,3603,Karingal Heights,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,687,2.65
+VIC,210,Dunkley,3603,Karingal Heights,999,Informal,Informal,999,N,N,,Informal,89,-0.61
+VIC,210,Dunkley,3640,Langwarrin,38281,CONROY,Nathan,1,N,N,LP,Liberal,1037,7.57
+VIC,210,Dunkley,3640,Langwarrin,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,45,0.54
+VIC,210,Dunkley,3640,Langwarrin,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,75,3.06
+VIC,210,Dunkley,3640,Langwarrin,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,36,1.47
+VIC,210,Dunkley,3640,Langwarrin,37460,BERGWERF,Darren,5,N,N,IND,Independent,151,1.86
+VIC,210,Dunkley,3640,Langwarrin,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,149,-2.49
+VIC,210,Dunkley,3640,Langwarrin,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,38,1.55
+VIC,210,Dunkley,3640,Langwarrin,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,923,-2.72
+VIC,210,Dunkley,3640,Langwarrin,999,Informal,Informal,999,N,N,,Informal,121,0.3
+VIC,210,Dunkley,65123,Langwarrin Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,798,9.32
+VIC,210,Dunkley,65123,Langwarrin Central,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,67,1.66
+VIC,210,Dunkley,65123,Langwarrin Central,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,48,2.47
+VIC,210,Dunkley,65123,Langwarrin Central,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,41,2.11
+VIC,210,Dunkley,65123,Langwarrin Central,37460,BERGWERF,Darren,5,N,N,IND,Independent,102,-0.15
+VIC,210,Dunkley,65123,Langwarrin Central,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,108,-3.9
+VIC,210,Dunkley,65123,Langwarrin Central,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,23,1.19
+VIC,210,Dunkley,65123,Langwarrin Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,753,1.54
+VIC,210,Dunkley,65123,Langwarrin Central,999,Informal,Informal,999,N,N,,Informal,145,-0.18
+VIC,210,Dunkley,33071,Langwarrin North,38281,CONROY,Nathan,1,N,N,LP,Liberal,574,8.57
+VIC,210,Dunkley,33071,Langwarrin North,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,38,0.96
+VIC,210,Dunkley,33071,Langwarrin North,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,32,2.29
+VIC,210,Dunkley,33071,Langwarrin North,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,18,1.29
+VIC,210,Dunkley,33071,Langwarrin North,37460,BERGWERF,Darren,5,N,N,IND,Independent,83,2.52
+VIC,210,Dunkley,33071,Langwarrin North,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,80,-3.2
+VIC,210,Dunkley,33071,Langwarrin North,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,13,0.93
+VIC,210,Dunkley,33071,Langwarrin North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,558,-2.01
+VIC,210,Dunkley,33071,Langwarrin North,999,Informal,Informal,999,N,N,,Informal,64,-0.32
+VIC,210,Dunkley,11656,Langwarrin Park,38281,CONROY,Nathan,1,N,N,LP,Liberal,772,5.87
+VIC,210,Dunkley,11656,Langwarrin Park,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,61,1.19
+VIC,210,Dunkley,11656,Langwarrin Park,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,33,1.67
+VIC,210,Dunkley,11656,Langwarrin Park,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,29,1.47
+VIC,210,Dunkley,11656,Langwarrin Park,37460,BERGWERF,Darren,5,N,N,IND,Independent,108,1.09
+VIC,210,Dunkley,11656,Langwarrin Park,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,136,-3.56
+VIC,210,Dunkley,11656,Langwarrin Park,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,23,1.16
+VIC,210,Dunkley,11656,Langwarrin Park,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,817,2.76
+VIC,210,Dunkley,11656,Langwarrin Park,999,Informal,Informal,999,N,N,,Informal,112,0.09
+VIC,210,Dunkley,3607,Mount Eliza,38281,CONROY,Nathan,1,N,N,LP,Liberal,680,1.13
+VIC,210,Dunkley,3607,Mount Eliza,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,16,-0.21
+VIC,210,Dunkley,3607,Mount Eliza,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,39,2.86
+VIC,210,Dunkley,3607,Mount Eliza,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,7,0.51
+VIC,210,Dunkley,3607,Mount Eliza,37460,BERGWERF,Darren,5,N,N,IND,Independent,36,0.16
+VIC,210,Dunkley,3607,Mount Eliza,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,69,-3.54
+VIC,210,Dunkley,3607,Mount Eliza,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,17,1.25
+VIC,210,Dunkley,3607,Mount Eliza,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,501,3.71
+VIC,210,Dunkley,3607,Mount Eliza,999,Informal,Informal,999,N,N,,Informal,42,-1.26
+VIC,210,Dunkley,11652,Mount Eliza Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,343,0.7
+VIC,210,Dunkley,11652,Mount Eliza Central,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,9,0.2
+VIC,210,Dunkley,11652,Mount Eliza Central,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,13,2.09
+VIC,210,Dunkley,11652,Mount Eliza Central,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,2,0.32
+VIC,210,Dunkley,11652,Mount Eliza Central,37460,BERGWERF,Darren,5,N,N,IND,Independent,10,0.08
+VIC,210,Dunkley,11652,Mount Eliza Central,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,43,-1.5
+VIC,210,Dunkley,11652,Mount Eliza Central,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,1,0.16
+VIC,210,Dunkley,11652,Mount Eliza Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,200,4.03
+VIC,210,Dunkley,11652,Mount Eliza Central,999,Informal,Informal,999,N,N,,Informal,12,-1.81
+VIC,210,Dunkley,3608,Mount Eliza North,38281,CONROY,Nathan,1,N,N,LP,Liberal,290,13.23
+VIC,210,Dunkley,3608,Mount Eliza North,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,11,0.39
+VIC,210,Dunkley,3608,Mount Eliza North,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,14,2.42
+VIC,210,Dunkley,3608,Mount Eliza North,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,3,0.52
+VIC,210,Dunkley,3608,Mount Eliza North,37460,BERGWERF,Darren,5,N,N,IND,Independent,7,-0.68
+VIC,210,Dunkley,3608,Mount Eliza North,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,44,-4.88
+VIC,210,Dunkley,3608,Mount Eliza North,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,6,1.04
+VIC,210,Dunkley,3608,Mount Eliza North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,203,-6.27
+VIC,210,Dunkley,3608,Mount Eliza North,999,Informal,Informal,999,N,N,,Informal,16,-0.33
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,2220,7.48
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,68,0.13
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,102,2.34
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,32,0.73
+VIC,210,Dunkley,109499,Mount Eliza PPVC,37460,BERGWERF,Darren,5,N,N,IND,Independent,92,-0.31
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,213,-5.22
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,51,1.17
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1582,0.73
+VIC,210,Dunkley,109499,Mount Eliza PPVC,999,Informal,Informal,999,N,N,,Informal,143,-0.68
+VIC,210,Dunkley,65124,Mount Eliza South,38281,CONROY,Nathan,1,N,N,LP,Liberal,644,3.79
+VIC,210,Dunkley,65124,Mount Eliza South,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,28,0.47
+VIC,210,Dunkley,65124,Mount Eliza South,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,24,1.68
+VIC,210,Dunkley,65124,Mount Eliza South,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,16,1.12
+VIC,210,Dunkley,65124,Mount Eliza South,37460,BERGWERF,Darren,5,N,N,IND,Independent,27,-1.65
+VIC,210,Dunkley,65124,Mount Eliza South,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,109,-5.1
+VIC,210,Dunkley,65124,Mount Eliza South,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,28,1.96
+VIC,210,Dunkley,65124,Mount Eliza South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,549,3.59
+VIC,210,Dunkley,65124,Mount Eliza South,999,Informal,Informal,999,N,N,,Informal,34,-0.85
+VIC,210,Dunkley,3604,Mount Eliza West,38281,CONROY,Nathan,1,N,N,LP,Liberal,433,5.22
+VIC,210,Dunkley,3604,Mount Eliza West,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,15,0.92
+VIC,210,Dunkley,3604,Mount Eliza West,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,24,2.65
+VIC,210,Dunkley,3604,Mount Eliza West,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,10,1.1
+VIC,210,Dunkley,3604,Mount Eliza West,37460,BERGWERF,Darren,5,N,N,IND,Independent,19,-0.54
+VIC,210,Dunkley,3604,Mount Eliza West,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,54,-9.2
+VIC,210,Dunkley,3604,Mount Eliza West,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,3,0.33
+VIC,210,Dunkley,3604,Mount Eliza West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,348,6.18
+VIC,210,Dunkley,3604,Mount Eliza West,999,Informal,Informal,999,N,N,,Informal,22,-1.47
+VIC,210,Dunkley,109306,Other Mobile Team 1,38281,CONROY,Nathan,1,N,N,LP,Liberal,0,-36.66
+VIC,210,Dunkley,109306,Other Mobile Team 1,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,0,-2.68
+VIC,210,Dunkley,109306,Other Mobile Team 1,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,0,0
+VIC,210,Dunkley,109306,Other Mobile Team 1,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,0,0
+VIC,210,Dunkley,109306,Other Mobile Team 1,37460,BERGWERF,Darren,5,N,N,IND,Independent,0,-3.24
+VIC,210,Dunkley,109306,Other Mobile Team 1,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,0,-7.95
+VIC,210,Dunkley,109306,Other Mobile Team 1,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,0,0
+VIC,210,Dunkley,109306,Other Mobile Team 1,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,0,-39.81
+VIC,210,Dunkley,109306,Other Mobile Team 1,999,Informal,Informal,999,N,N,,Informal,0,-3.06
+VIC,210,Dunkley,4159,Seaford,38281,CONROY,Nathan,1,N,N,LP,Liberal,396,3.12
+VIC,210,Dunkley,4159,Seaford,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,53,0.97
+VIC,210,Dunkley,4159,Seaford,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,45,3.2
+VIC,210,Dunkley,4159,Seaford,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,31,2.21
+VIC,210,Dunkley,4159,Seaford,37460,BERGWERF,Darren,5,N,N,IND,Independent,59,0.22
+VIC,210,Dunkley,4159,Seaford,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,151,-3.29
+VIC,210,Dunkley,4159,Seaford,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,32,2.28
+VIC,210,Dunkley,4159,Seaford,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,638,1.38
+VIC,210,Dunkley,4159,Seaford,999,Informal,Informal,999,N,N,,Informal,59,-2.06
+VIC,210,Dunkley,31462,Seaford East,38281,CONROY,Nathan,1,N,N,LP,Liberal,507,5.92
+VIC,210,Dunkley,31462,Seaford East,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,66,2.02
+VIC,210,Dunkley,31462,Seaford East,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,57,3.53
+VIC,210,Dunkley,31462,Seaford East,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,53,3.29
+VIC,210,Dunkley,31462,Seaford East,37460,BERGWERF,Darren,5,N,N,IND,Independent,102,1.49
+VIC,210,Dunkley,31462,Seaford East,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,150,-3.53
+VIC,210,Dunkley,31462,Seaford East,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,34,2.11
+VIC,210,Dunkley,31462,Seaford East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,644,-1.15
+VIC,210,Dunkley,31462,Seaford East,999,Informal,Informal,999,N,N,,Informal,98,-0.86
+VIC,210,Dunkley,4160,Seaford North,38281,CONROY,Nathan,1,N,N,LP,Liberal,320,3.54
+VIC,210,Dunkley,4160,Seaford North,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,24,-0.06
+VIC,210,Dunkley,4160,Seaford North,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,44,4
+VIC,210,Dunkley,4160,Seaford North,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,21,1.91
+VIC,210,Dunkley,4160,Seaford North,37460,BERGWERF,Darren,5,N,N,IND,Independent,43,-1.02
+VIC,210,Dunkley,4160,Seaford North,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,69,-9.44
+VIC,210,Dunkley,4160,Seaford North,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,104,9.45
+VIC,210,Dunkley,4160,Seaford North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,476,0.77
+VIC,210,Dunkley,4160,Seaford North,999,Informal,Informal,999,N,N,,Informal,41,-1.68
+VIC,210,Dunkley,3601,Seaford South,38281,CONROY,Nathan,1,N,N,LP,Liberal,312,2.67
+VIC,210,Dunkley,3601,Seaford South,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,57,1.71
+VIC,210,Dunkley,3601,Seaford South,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,69,5.53
+VIC,210,Dunkley,3601,Seaford South,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,66,5.29
+VIC,210,Dunkley,3601,Seaford South,37460,BERGWERF,Darren,5,N,N,IND,Independent,50,-3.12
+VIC,210,Dunkley,3601,Seaford South,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,123,-4.25
+VIC,210,Dunkley,3601,Seaford South,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,16,1.28
+VIC,210,Dunkley,3601,Seaford South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,554,3
+VIC,210,Dunkley,3601,Seaford South,999,Informal,Informal,999,N,N,,Informal,56,-2.63
+VIC,210,Dunkley,3979,Skye,38281,CONROY,Nathan,1,N,N,LP,Liberal,364,6.69
+VIC,210,Dunkley,3979,Skye,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,24,0.35
+VIC,210,Dunkley,3979,Skye,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,39,3.56
+VIC,210,Dunkley,3979,Skye,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,30,2.73
+VIC,210,Dunkley,3979,Skye,37460,BERGWERF,Darren,5,N,N,IND,Independent,63,0.93
+VIC,210,Dunkley,3979,Skye,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,62,-2.66
+VIC,210,Dunkley,3979,Skye,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,7,0.64
+VIC,210,Dunkley,3979,Skye,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,508,2.67
+VIC,210,Dunkley,3979,Skye,999,Informal,Informal,999,N,N,,Informal,83,0.42
+VIC,210,Dunkley,108776,Special Hospital Team 1,38281,CONROY,Nathan,1,N,N,LP,Liberal,57,10.9
+VIC,210,Dunkley,108776,Special Hospital Team 1,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,5,1.49
+VIC,210,Dunkley,108776,Special Hospital Team 1,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,0,0
+VIC,210,Dunkley,108776,Special Hospital Team 1,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,2,1.67
+VIC,210,Dunkley,108776,Special Hospital Team 1,37460,BERGWERF,Darren,5,N,N,IND,Independent,0,-3.24
+VIC,210,Dunkley,108776,Special Hospital Team 1,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,3,-5.47
+VIC,210,Dunkley,108776,Special Hospital Team 1,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,0,0
+VIC,210,Dunkley,108776,Special Hospital Team 1,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,53,4.34
+VIC,210,Dunkley,108776,Special Hospital Team 1,999,Informal,Informal,999,N,N,,Informal,13,6.72
+VIC,210,Dunkley,109073,Special Hospital Team 2,38281,CONROY,Nathan,1,N,N,LP,Liberal,39,9.28
+VIC,210,Dunkley,109073,Special Hospital Team 2,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,0,-2.68
+VIC,210,Dunkley,109073,Special Hospital Team 2,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,1,1.18
+VIC,210,Dunkley,109073,Special Hospital Team 2,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,0,0
+VIC,210,Dunkley,109073,Special Hospital Team 2,37460,BERGWERF,Darren,5,N,N,IND,Independent,0,-3.24
+VIC,210,Dunkley,109073,Special Hospital Team 2,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,0,-7.97
+VIC,210,Dunkley,109073,Special Hospital Team 2,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,0,0
+VIC,210,Dunkley,109073,Special Hospital Team 2,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,45,13.11
+VIC,210,Dunkley,109073,Special Hospital Team 2,999,Informal,Informal,999,N,N,,Informal,13,10.22
+VIC,210,Dunkley,109122,Special Hospital Team 3,38281,CONROY,Nathan,1,N,N,LP,Liberal,57,9
+VIC,210,Dunkley,109122,Special Hospital Team 3,38283,CURRIE,Bronwyn,2,N,N,AJP,Animal Justice Party,1,-1.88
+VIC,210,Dunkley,109122,Special Hospital Team 3,38285,ABRAHAM,Chrysten,3,N,N,LTP,Libertarian,2,1.6
+VIC,210,Dunkley,109122,Special Hospital Team 3,38286,YUNIS,Reem,4,N,N,VNS,Victorian Socialists,0,0
+VIC,210,Dunkley,109122,Special Hospital Team 3,37460,BERGWERF,Darren,5,N,N,IND,Independent,3,-0.84
+VIC,210,Dunkley,109122,Special Hospital Team 3,38284,BRESKIN,Alex,6,N,N,GRN,The Greens,0,-7.97
+VIC,210,Dunkley,109122,Special Hospital Team 3,38282,McKENZIE,Heath,7,N,N,AUD,Australian Democrats,2,1.6
+VIC,210,Dunkley,109122,Special Hospital Team 3,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,60,8.17
+VIC,210,Dunkley,109122,Special Hospital Team 3,999,Informal,Informal,999,N,N,,Informal,6,1.53

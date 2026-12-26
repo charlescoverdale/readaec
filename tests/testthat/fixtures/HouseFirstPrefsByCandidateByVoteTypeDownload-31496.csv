@@ -1,0 +1,17 @@
+2025 Federal Election House of Representatives First Preferences By Candidate By Vote Type [Event:31496 Phase:FinalResults Generated:2025-06-16T10:38:40 Cycle:194a421d-c559-4a18-a78a-90c7cf2acb4e Created:2025-06-16T10:36:42 Environment:PROD Site:CANBERRA Server:Internal Version:10.11.386.0]
+StateAb,DivisionID,DivisionNm,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,AbsentVotes,ProvisionalVotes,PrePollVotes,PostalVotes,TotalVotes,Swing
+ACT,101,Canberra,41390,MUDFORD,Isabel,1,N,N,GRN,Australian Greens,15716,322,80,1251,1135,18504,-4.88
+ACT,101,Canberra,41742,LIDDICOAT,Mary-Jane,2,N,N,IMO,HEART Party,999,31,6,68,118,1222,1.31
+ACT,101,Canberra,41696,MILES,Claire,3,N,N,IND,Independent,8623,184,32,482,866,10187,10.91
+ACT,101,Canberra,41077,ROCHE,Will,4,N,N,LP,Liberal,13894,241,51,1034,1881,17101,-3.46
+ACT,101,Canberra,40677,PAYNE,Alicia,5,Y,Y,ALP,Australian Labor Party,37995,629,172,2885,3452,45133,3.44
+ACT,101,Canberra,41706,McTAGGART,Teresa,6,N,N,AJP,AJP,1028,41,1,62,126,1258,1.35
+ACT,101,Canberra,999,Informal,Informal,999,N,N,,Informal,1723,55,8,93,142,2021,0.35
+VIC,221,Kooyong,41311,PEPPARD,Richard,1,N,N,LTP,Libertarian,1051,104,3,70,247,1475,1.28
+VIC,221,Kooyong,40763,HAMER,Amelia,2,N,N,LP,Liberal,35198,1597,64,1809,10874,49542,-0.27
+VIC,221,Kooyong,41098,CARTER,Jackie,3,N,N,GRN,The Greens,6403,740,13,599,1145,8900,-2.1
+VIC,221,Kooyong,41611,BRACHE,Camille,4,N,N,ON,Pauline Hanson's One Nation,793,95,5,79,229,1201,0.52
+VIC,221,Kooyong,41384,VADER,David,5,N,N,CYA,Trumpet of Patriots,776,67,0,65,216,1124,0.87
+VIC,221,Kooyong,36081,RYAN,Monique,6,Y,Y,IND,Independent,30406,1269,86,1437,5757,38955,3.13
+VIC,221,Kooyong,40827,CROSBY,Clive,7,N,N,ALP,Australian Labor Party,9394,808,24,767,2678,13671,0.57
+VIC,221,Kooyong,999,Informal,Informal,999,N,N,,Informal,1858,134,5,93,312,2402,-0.78

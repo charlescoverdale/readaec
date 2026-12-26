@@ -7,25 +7,26 @@
 get_by_election_candidates(division, year = NULL, refresh = FALSE)
 }
 \arguments{
-\item{division}{Division name (e.g. "Farrer").}
+\item{division}{Division name, such as \code{"Dunkley"}.}
 
-\item{year}{By-election year. Only needed where a division has had more
-than one by-election (e.g. Mayo in 2008 and 2018).}
+\item{year}{Year of the by-election. Only needed for a division that has had
+more than one (Mayo, in 2008 and 2018).}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of candidates.
+A tibble with one row per candidate, with the columns of
+\code{\link[=get_candidates]{get_candidates()}} and \code{date}, the polling day, in place of \code{year}.
 }
 \description{
 Get by-election candidates
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_by_election_candidates("Farrer")
+  get_by_election_candidates("Dunkley")
 })
 options(op)
 }

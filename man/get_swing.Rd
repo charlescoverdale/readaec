@@ -2,65 +2,101 @@
 % Please edit documentation in R/swing.R
 \name{get_swing}
 \alias{get_swing}
-\title{Compare TPP results between two elections}
+\title{Compare two elections, division by division}
 \usage{
 get_swing(from, to, division = NULL, state = NULL, refresh = FALSE)
 }
 \arguments{
-\item{from}{Election year to compare from. Use \code{\link[=list_elections]{list_elections()}} to see
-available years.}
+\item{from, to}{The two election years, earlier first. See
+\code{\link[=list_elections]{list_elections()}}.}
 
-\item{to}{Election year to compare to.}
+\item{division}{One or more division names to keep, in any case. A renamed
+division can be given by either name.}
 
-\item{division}{Optionally filter to one or more division names.}
+\item{state}{One or more state abbreviations to keep, such as \code{"VIC"}.}
 
-\item{state}{Optionally filter to a state abbreviation (e.g. "VIC").}
-
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A data frame with one row per division containing:
-\item{division}{Division name (from the later election)}
-\item{division_id}{AEC division ID}
-\item{state}{State abbreviation}
-\item{alp_pct_from, alp_pct_to}{ALP TPP percentage in each election}
-\item{lnp_pct_from, lnp_pct_to}{LNP TPP percentage in each election}
-\item{alp_swing}{Change in ALP TPP (positive = swing to ALP)}
-\item{lnp_swing}{Change in LNP TPP (positive = swing to LNP)}
-\item{winner_from, winner_to}{Party that won the seat in each election}
-\item{tpp_leader_from, tpp_leader_to}{Which of ALP/LNP led the TPP count}
-\item{seat_changed}{TRUE if the seat changed hands}
-\item{redistribution_flag}{TRUE if the division only appears in one election}
+A tibble with one row per division, largest swing first:
+\item{division}{Name at the later election, or at the earlier one if the
+division has gone.}
+\item{division_from}{Name at the earlier election.}
+\item{division_id}{The AEC's number for it, from the same election as
+\code{division}.}
+\item{state}{State abbreviation.}
+\item{alp_pct_from, alp_pct_to, alp_swing}{Labor's two-party share at each
+election and the change, in percentage points.}
+\item{aec_alp_swing}{The AEC's swing to Labor, allowing for new boundaries.
+Missing unless the two elections were one after the other.}
+\item{lnp_pct_from, lnp_pct_to, lnp_swing}{The same for the Coalition.}
+\item{winner_from, winner_to}{Party that won the seat, as the AEC wrote it
+at the time.}
+\item{tpp_leader_from, tpp_leader_to}{Side ahead on the two-party count:
+\code{"ALP"}, or \code{"LNP"} for the Coalition. Not always the side that won.}
+\item{seat_changed}{\code{TRUE} if a different party won. Missing where the
+division did not exist at both elections.}
+\item{redistribution_flag}{\code{TRUE} if the division's boundaries changed
+enough to matter: see the section on boundary changes. Missing where the
+AEC's file has no swing to compare with.}
+\item{year_from, year_to}{The two years.}
 }
 \description{
-Calculates the change in two-party preferred vote share between any two
-federal elections. Joins on division ID (not name) to handle renamed
-divisions correctly. Divisions that don't appear in both elections are
-flagged rather than silently dropped.
+The change in the two-party preferred vote between any two federal elections,
+and whether each seat changed hands.
 }
-\details{
-The winner columns report the party that actually won the seat (from the
-AEC's members elected file), so crossbench seats are identified correctly.
-The TPP leader columns report which of ALP or the Coalition led the
-two-party preferred count, which is not the same thing in seats won by
-independents and minor parties.
+\section{Boundary changes}{
+
+Boundaries are redrawn between elections, so a division is not always the
+same place at both. \code{alp_swing} and \code{lnp_swing} are the plain change in the
+published shares and take no account of that. For two elections in a row,
+\code{aec_alp_swing} is the swing the AEC publishes, which it measures from the
+result it works out for the earlier election on the new boundaries. Prefer it
+where \code{redistribution_flag} is \code{TRUE}: the plain change can even have the
+wrong sign, as in Riverina from 2022 to 2025 (2.23 against the AEC's -2.91).
+
+\code{redistribution_flag} is \code{TRUE} where the division did not exist at one of the
+two elections, or where the AEC's swing differs from the plain change by more
+than 0.1 points at any election along the way. A redrawn boundary that made
+no more difference than that is not flagged.
 }
+
+\section{Renamed divisions}{
+
+A division that was given a new name is followed from the old name to the new
+one, for example Batman to Cooper in 2019. In 2010 the name Reid passed to the
+division that had been Lowe, and in 2016 the name Hunter passed to the one
+that had been Charlton. The divisions first called Reid and Hunter were
+abolished. They have rows of their own that end there.
+}
+
+\section{Seats that changed hands}{
+
+\code{winner_from} and \code{winner_to} are the parties that won on the two polling
+days, from \code{\link[=get_members_elected]{get_members_elected()}}, so seats won by independents and small
+parties are right. By-elections in between are not considered. \code{seat_changed}
+compares the two parties. Queensland's Liberals, Nationals and Liberal
+National Party count as one party throughout. Elsewhere a seat that passed
+from the Liberals to the Nationals counts as changed. So does a seat whose
+member changed party and won again, such as Kennedy in 2013 and Calare in
+2025. A seat passed from one independent to another counts as unchanged. For
+two elections in a row the result matches the AEC's own list of seats that
+changed hands, apart from Kennedy in 2013, which the AEC leaves out.
+}
+
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  # National swing 2019 to 2022
-  get_swing(2019, 2022)
+  # Every division, 2022 to 2025
+  get_swing(2022, 2025)
 
-  # Teal seats in Victoria
-  get_swing(2019, 2022, state = "VIC")
+  # Two states
+  get_swing(2022, 2025, state = c("VIC", "NSW"))
 
-  # A single seat
-  get_swing(2019, 2022, division = "Kooyong")
-
-  # Long-run comparison
-  get_swing(2013, 2025)
+  # One seat over a longer period
+  get_swing(2013, 2025, division = "Kooyong")
 })
 options(op)
 }

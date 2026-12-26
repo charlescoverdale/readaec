@@ -7,22 +7,26 @@
 get_members_elected(year, refresh = FALSE)
 }
 \arguments{
-\item{year}{Election year. Use \code{\link[=list_elections]{list_elections()}} to see available years.}
+\item{year}{Election year, from 2004. See \code{\link[=list_elections]{list_elections()}}.}
 
-\item{refresh}{If \code{TRUE}, re-download from the AEC even if a cached copy
-exists. Useful on election night when counts are still updating.}
+\item{refresh}{If \code{TRUE}, download the file again even if there is a recent
+copy on this computer. Useful while votes are being counted.}
 }
 \value{
-A tidy data frame of elected members.
+A tibble with one row per seat: \code{division_id}, \code{division}, \code{state},
+\code{candidateid}, \code{given_name}, \code{surname}, \code{party_name}, \code{party} and \code{year}.
+These are the members elected on polling day. Later by-elections are in
+\code{\link[=list_by_elections]{list_by_elections()}}.
 }
 \description{
 Get members elected to the House of Representatives
 }
 \examples{
 \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_members_elected(2022)
+  members <- get_members_elected(2022)
+  sort(table(members$party), decreasing = TRUE)
 })
 options(op)
 }

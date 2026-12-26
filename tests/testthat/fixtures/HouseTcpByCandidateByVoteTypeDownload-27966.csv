@@ -1,0 +1,4 @@
+2022 Federal Election House of Representatives Two Candidate Preferred By Candidate By Vote Type [Event:27966 Phase:FinalResults Generated:2022-07-19T10:29:59 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,AbsentVotes,ProvisionalVotes,PrePollVotes,PostalVotes,TotalVotes,Swing
+VIC,221,Kooyong,36081,RYAN,Monique,1,Y,N,IND,Independent,40979,1864,167,2355,8911,54276,52.94
+VIC,221,Kooyong,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,34119,1444,124,2188,10366,48241,47.06

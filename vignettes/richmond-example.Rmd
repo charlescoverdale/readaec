@@ -180,10 +180,8 @@ level <- (alp + grn) / 2
 c(shift_needed = (alp - grn) / 2,
   greens_and_labor_level_at = level,
   share_of_labor_prefs_greens_need = (50 - level) / level)
-#>                     shift_needed        greens_and_labor_level_at 
-#>                        1.6200000                       32.1400000 
-#> share_of_labor_prefs_greens_need 
-#>                        0.5556938
+#>                     shift_needed        greens_and_labor_level_at share_of_labor_prefs_greens_need 
+#>                           1.6200                          32.1400                           0.5557
 ```
 
 ## Twenty years of fragmentation
@@ -195,7 +193,7 @@ preference vote, so the whole history takes a few lines.
 
 ``` r
 fp_richmond <- map_dfr(years, \(y) {
-  get_fp(y) |> filter(division == "Richmond", surname != "Informal")
+  get_fp(y) |> filter(division == "Richmond", formal)
 })
 
 fp_share <- fp_richmond |>
@@ -230,30 +228,29 @@ Seat totals average over very different places. `get_fp_by_booth()` returns
 first preferences at every polling place, and `get_polling_places()` gives
 each one's coordinates, so the two together make a map.
 
-Early voting centres, mobile hospital teams and the divisional office are
-left off the map: they take votes from across the electorate, so their
-location says little about who voted there.
+Early voting centres and mobile hospital teams are left off the map: they
+take votes from across the electorate, so their location says little about who
+voted there.
 
 
 ``` r
 booth_fp <- get_fp_by_booth(2025, state = "NSW") |>
-  filter(divisionnm == "Richmond", surname != "Informal")
+  filter(division == "Richmond", formal)
 
 booth_share <- booth_fp |>
-  mutate(group = party_group(partyab)) |>
+  mutate(group = party_group(party)) |>
   group_by(pollingplaceid, pollingplace, group) |>
   summarise(votes = sum(ordinaryvotes), .groups = "drop_last") |>
   mutate(total = sum(votes), share = 100 * votes / total) |>
   ungroup()
 
-places <- get_polling_places(2025) |>
-  filter(divisionnm == "Richmond") |>
-  select(pollingplaceid, latitude, longitude)
+places <- get_polling_places(2025, division = "Richmond") |>
+  select(pollingplaceid, pollingplacetypeid, latitude, longitude)
 
+# Type 1 is a polling place open on the day
 booth_map <- booth_share |>
-  filter(!grepl("PPVC|Special Hospital|Divisional Office", pollingplace),
-         group %in% c("ALP", "GRN", "NAT")) |>
-  inner_join(places, by = "pollingplaceid")
+  inner_join(places, by = "pollingplaceid") |>
+  filter(pollingplacetypeid == 1, group %in% c("ALP", "GRN", "NAT"))
 
 booth_map |>
   group_by(group) |>
@@ -315,22 +312,27 @@ booth_council |>
 ## Half of Richmond votes before polling day
 
 Where people vote has changed as much as how. `get_fp()` splits each
-candidate's vote by type: ordinary (cast in the electorate, whether at a
-booth or an early voting centre), absent, provisional, declaration pre-poll
-and postal. Early voting centres appear in the booth file with "PPVC" in
-their name, so the two files together separate polling day from early
-voting.
+candidate's vote by type: ordinary (cast in person for the voter's own
+electorate, whether at a booth or an early voting centre), absent, provisional,
+declaration pre-poll and postal. `get_polling_places()` says which places are
+early voting centres, so the two together separate polling day from early
+voting. Before 2010 every early vote was a declaration vote.
 
 
 ``` r
 booth_all <- map_dfr(years, \(y) {
   get_fp_by_booth(y, state = "NSW") |>
-    filter(divisionnm == "Richmond", surname != "Informal")
+    filter(division == "Richmond", formal) |>
+    left_join(
+      get_polling_places(y) |> select(pollingplaceid, pollingplacetypeid),
+      by = "pollingplaceid"
+    )
 })
 
+# Type 5 is an early voting centre. Types 2 to 4 are mobile teams.
 booth_split <- booth_all |>
-  mutate(early  = grepl("PPVC|PREPOLL", pollingplace),
-         mobile = grepl("Special Hospital", pollingplace)) |>
+  mutate(early  = pollingplacetypeid == 5,
+         mobile = pollingplacetypeid %in% 2:4) |>
   group_by(year) |>
   summarise(early_ordinary  = sum(ordinaryvotes[early]),
             mobile_ordinary = sum(ordinaryvotes[mobile]))
@@ -445,7 +447,7 @@ seat_profile("Wills", 2025)
 #> # A tibble: 3 × 5
 #>   surname party first_prefs last_three final
 #>   <chr>   <chr>       <dbl>      <dbl> <dbl>
-#> 1 RATNAM  GVIC         35.4       44.6  48.6
+#> 1 RATNAM  GRN          35.4       44.6  48.6
 #> 2 KHALIL  ALP          35.6       38.9  51.4
 #> 3 KIDNEY  LP           12.9       16.6  NA
 ```

@@ -1,8 +1,8 @@
 # readaec: full API reference
 
-> Provides clean, tidy access to Australian Electoral Commission (AEC) federal election data.
+> Downloads Australian federal election results from the Australian Electoral Commission and returns them as tables with the same column names for every election.
 
-- Version: 0.2.1
+- Version: 0.2.1.9000
 - Install: `install.packages("readaec")`
 - CRAN: https://CRAN.R-project.org/package=readaec
 - GitHub: https://github.com/charlescoverdale/readaec
@@ -17,7 +17,7 @@ function with its signature, arguments, return value, and example.
 
 **Clear the local AEC data cache**
 
-Deletes all files downloaded and cached by readaec. The next function call will re-download fresh data from the AEC.
+Deletes the files that readaec has saved on this computer. The next call downloads them again.
 
 **Usage**
 
@@ -27,12 +27,12 @@ clear_cache()
 
 **Returns**
 
-Invisibly returns `NULL`. Called for its side effect of deleting cached files.
+Invisibly returns `NULL`. Called for its side effect of deleting saved files.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 clear_cache()
 options(op)
 ```
@@ -53,19 +53,21 @@ get_by_election_candidates(division, year = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `division`: Division name (e.g. "Farrer").
-- `year`: By-election year. Only needed where a division has had more than one by-election (e.g. Mayo in 2008 and 2018).
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `division`: Division name, such as `"Dunkley"`.
+- `year`: Year of the by-election. Only needed for a division that has had more than one (Mayo, in 2008 and 2018).
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of candidates.
+A tibble with one row per candidate, with the columns of `get_candidates()` and `date`, the polling day, in place of `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_by_election_candidates("Farrer")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_by_election_candidates("Dunkley")
+})
 options(op)
 ```
 
@@ -75,7 +77,7 @@ options(op)
 
 **Get by-election first preference votes by polling place**
 
-By-election results are published at polling place level. Use `list_by_elections()` to see which by-elections are available.
+Get by-election first preference votes by polling place
 
 **Usage**
 
@@ -85,20 +87,59 @@ get_by_election_fp(division, year = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `division`: Division name (e.g. "Farrer").
-- `year`: By-election year. Only needed where a division has had more than one by-election (e.g. Mayo in 2008 and 2018).
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `division`: Division name, such as `"Dunkley"`.
+- `year`: Year of the by-election. Only needed for a division that has had more than one (Mayo, in 2008 and 2018).
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of first preference votes by polling place.
+A tibble with one row per candidate at each polling place, and one for informal votes, with the columns of `get_fp_by_booth()` and `date`, the polling day, in place of `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_by_election_fp("Farrer")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_by_election_fp("Dunkley")
+})
 options(op)
+```
+
+---
+
+## `get_by_election_result()`
+
+**Get the final result of a by-election**
+
+Every candidate's votes with all types of vote included, and the count between the last two. The figures come with the package, so this works without a connection.
+
+**Usage**
+
+```r
+get_by_election_result(division, year = NULL)
+```
+
+**Arguments**
+
+- `division`: Division name, such as `"Dunkley"`.
+- `year`: Year of the by-election. Only needed for a division that has had more than one (Mayo, in 2008 and 2018).
+
+**Returns**
+
+A tibble with one row per candidate, in ballot paper order, and one for informal votes:
+
+- `division, state, date`: The by-election.
+- `surname, given_name, party_name`: The candidate, and their party as the AEC names it.
+- `elected`: `"Y"` for the winner, otherwise `"N"`.
+- `ordinaryvotes, absentvotes, provisionalvotes, prepollvotes, postalvotes, total_votes`: First preference votes by type, as in `get_fp()`.
+- `tcp_votes`: Votes on the two-candidate count, for the last two candidates. Missing for the others.
+- `formal`: `FALSE` on the row for informal votes.
+
+**Example**
+
+```r
+dunkley <- get_by_election_result("Dunkley")
+dunkley[c("surname", "party_name", "total_votes", "tcp_votes")]
 ```
 
 ---
@@ -117,19 +158,21 @@ get_by_election_tcp(division, year = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `division`: Division name (e.g. "Farrer").
-- `year`: By-election year. Only needed where a division has had more than one by-election (e.g. Mayo in 2008 and 2018).
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `division`: Division name, such as `"Dunkley"`.
+- `year`: Year of the by-election. Only needed for a division that has had more than one (Mayo, in 2008 and 2018).
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TCP votes by candidate by polling place.
+A tibble with two rows for each polling place, one for each of the last two candidates, with the columns of `get_tcp_by_booth()` and `date`, the polling day, in place of `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_by_election_tcp("Farrer")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_by_election_tcp("Mayo", year = 2018)
+})
 options(op)
 ```
 
@@ -139,7 +182,7 @@ options(op)
 
 **Get by-election two-party preferred votes by polling place**
 
-Note that TPP figures are only meaningful where the final two candidates were ALP and Coalition. In by-elections decided between other candidates (such as Farrer in 2026), use `get_by_election_tcp()` instead.
+Votes for Labor and for the Coalition at every polling place once preferences are passed on to one or the other. Where the last two candidates were not Labor and the Coalition this is not the count that decided the seat: use `get_by_election_tcp()`.
 
 **Usage**
 
@@ -149,19 +192,21 @@ get_by_election_tpp(division, year = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `division`: Division name (e.g. "Farrer").
-- `year`: By-election year. Only needed where a division has had more than one by-election (e.g. Mayo in 2008 and 2018).
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `division`: Division name, such as `"Dunkley"`.
+- `year`: Year of the by-election. Only needed for a division that has had more than one (Mayo, in 2008 and 2018).
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TPP votes by polling place.
+A tibble with one row per polling place, with the columns of `get_tpp_by_booth()` and `date`, the polling day, in place of `year`. `alp_swing` is the swing to Labor since the last general election.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_by_election_tpp("Dunkley")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_by_election_tpp("Dunkley")
+})
 options(op)
 ```
 
@@ -181,20 +226,22 @@ get_candidates(year, chamber = "house", refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `chamber`: "house" or "senate".
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `year`: Election year, from 2004. See `list_elections()`. With `chamber = "senate"`, 2014 gives the Western Australian Senate election.
+- `chamber`: `"house"` or `"senate"`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of candidates.
+A tibble with one row per candidate: `state`, `party`, `party_name`, `candidateid`, `surname`, `given_name`, `elected`, `historicelected` (both `"Y"` or `"N"`, as in `get_fp()`) and `year`, with `division_id` and `division` for the House. `party` has the codes of `get_fp()`, not the few this file has of its own, such as `"GVIC"` for the Greens in Victoria.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_candidates(2022)
-get_candidates(2022, chamber = "senate")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_candidates(2022)
+  get_candidates(2022, chamber = "senate")
+})
 options(op)
 ```
 
@@ -204,7 +251,7 @@ options(op)
 
 **Get the full distribution of preferences by division**
 
-Returns the count-by-count distribution of preferences for every division: each exclusion round, the candidate excluded, and where their preferences flowed. This is the dataset for analysing seats won from second or third place on preference flows, which division-level TPP and TCP figures cannot show.
+The count that decides each seat, step by step: who was excluded at each count and where their votes went.
 
 **Usage**
 
@@ -214,22 +261,29 @@ get_dop(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame with one row per candidate per count per division, including `countnumber`, `calculationtype` (preference count, transfer count, and percentages), and `calculationvalue`.
+A tibble with four rows per candidate for each count in each division. `calculationtype` says what `calculationvalue` is:
+
+- `Preference Count`: votes held after the count
+- `Preference Percent`: the same as a share of formal votes
+- `Transfer Count`: votes gained at the count, or lost if negative
+- `Transfer Percent`: the share of the excluded candidate's votes that went to this candidate The other columns are `state`, `division_id`, `division`, `countnumber`, `ballotposition`, `candidateid`, `surname`, `given_name`, `party`, `party_name`, `elected`, `historicelected` and `year`. `party` has the codes of `get_fp()`, not the few this file has of its own, such as `"GVIC"` for the Greens in Victoria.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-dop <- get_dop(2025)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  dop <- get_dop(2025)
 
-# Final count in a single seat
-mel <- subset(dop, division == "Melbourne")
-subset(mel, countnumber == max(countnumber))
+  # The last count in a single seat
+  mel <- subset(dop, division == "Melbourne" & calculationtype == "Preference Count")
+  subset(mel, countnumber == max(countnumber) & calculationvalue > 0)
+})
 options(op)
 ```
 
@@ -239,7 +293,7 @@ options(op)
 
 **Get enrolment by division**
 
-Get enrolment by division
+How many people were on the electoral roll in each division.
 
 **Usage**
 
@@ -249,18 +303,20 @@ get_enrolment(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of enrolment figures by division.
+A tibble with one row per division: `division_id`, `division`, `state`, `closeofrollsenrolment` (enrolled when the rolls closed), the additions and deletions made after that (`notebookrolladditions`, `notebookrolldeletions` and the four `reinstatements` columns), `enrolment` (the final figure, which turnout is measured against) and `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_enrolment(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_enrolment(2022)
+})
 options(op)
 ```
 
@@ -270,7 +326,7 @@ options(op)
 
 **Get first preference votes by division**
 
-Get first preference votes by division
+Every candidate's first preference votes in every division, split by how they were cast.
 
 **Usage**
 
@@ -280,18 +336,32 @@ get_fp(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of first preference votes by division.
+A tibble with one row per candidate and one for informal votes in each division:
+
+- `state, division_id, division`: The division, with the AEC's number for it.
+- `candidateid, surname, given_name, ballotposition`: The candidate. The AEC gives candidates new numbers at each election.
+- `elected, historicelected`: `"Y"` if the candidate won, and if they held the seat going into the election, otherwise `"N"`. The 2004 files do not say who held the seat, so `historicelected` is missing there.
+- `party, party_name`: Party code and name. Group by the code: the names vary, so that Labor (`"ALP"`) is Australian Labor Party in some states and Labor in others. The Coalition has several codes: `"LP"`, `"NP"`, `"LNP"` in Queensland (`"LNQ"` in 2010) and `"CLP"` in the Northern Territory. `"IND"` is an independent. `"NAFD"` is a candidate with no party shown, whose `party_name` is missing.
+- `ordinaryvotes, absentvotes, provisionalvotes, prepollvotes, postalvotes`: Votes by type. From 2010, ordinary votes include early votes cast in person for the voter's own division, and `prepollvotes` are the other early votes. Before 2010 `prepollvotes` are all of the early votes.
+- `total_votes`: All of the candidate's votes.
+- `swing`: Change in the party's share of the vote since the election before, in percentage points, as the AEC gives it. A party that did not stand last time counts as having had nought.
+- `formal`: `FALSE` on the rows for informal votes.
+- `year`: The election year.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_fp(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  fp <- subset(get_fp(2022), formal)
+  # Labor's share of the national vote
+  100 * sum(fp$total_votes[fp$party %in% "ALP"]) / sum(fp$total_votes)
+})
 options(op)
 ```
 
@@ -311,19 +381,21 @@ get_fp_by_booth(year, state = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `state`: Filter to a specific state (e.g. "VIC"). NULL returns all states.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `state`: One or more state abbreviations, such as `"VIC"`. `NULL`, the default, gives all of them, in one file per state.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of first preference votes by polling place.
+A tibble with one row per candidate at each polling place, and one for informal votes. `formal` is `FALSE` on the rows for informal votes. The other columns are as in `get_fp()`, with `pollingplaceid` and `pollingplace` added and `ordinaryvotes` the only count. `pollingplaceid` matches `get_polling_places()`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_fp_by_booth(2022, state = "VIC")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_fp_by_booth(2022, state = "TAS")
+})
 options(op)
 ```
 
@@ -343,18 +415,21 @@ get_members_elected(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of elected members.
+A tibble with one row per seat: `division_id`, `division`, `state`, `candidateid`, `given_name`, `surname`, `party_name`, `party` and `year`. These are the members elected on polling day. Later by-elections are in `list_by_elections()`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_members_elected(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  members <- get_members_elected(2022)
+  sort(table(members$party), decreasing = TRUE)
+})
 options(op)
 ```
 
@@ -364,7 +439,7 @@ options(op)
 
 **Get polling place locations**
 
-Returns all polling place addresses and coordinates for a given election.
+The address and coordinates of every polling place at an election.
 
 **Usage**
 
@@ -374,20 +449,21 @@ get_polling_places(year, division = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `division`: Filter to a specific division name. NULL returns all.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `division`: One or more division names, such as `"Kooyong"`. `NULL`, the default, gives every division.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of polling places with lat/lon coordinates.
+A tibble with one row per polling place: `state`, `division_id`, `division`, `pollingplaceid`, `pollingplacetypeid`, `pollingplace`, the premises' name and address (`premisesnm`, `premisesaddress1` to `premisesaddress3`, `premisessuburb`, `premisesstateab`, `premisespostcode`), `latitude`, `longitude` and `year`. A place that serves several divisions has a row for each.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_polling_places(2022)
-get_polling_places(2022, division = "Kooyong")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_polling_places(2022, division = c("Kooyong", "Higgins"))
+})
 options(op)
 ```
 
@@ -397,7 +473,7 @@ options(op)
 
 **Get referendum results by polling place**
 
-Returns Yes and No votes for every polling place, including formal and informal counts.
+Votes for Yes and No at every polling place.
 
 **Usage**
 
@@ -407,20 +483,50 @@ get_referendum_by_booth(year = 2023, state = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Referendum year. Use `list_referendums()` to see available years. Defaults to 2023 (the Voice referendum).
-- `state`: Filter to a specific state (e.g. "VIC"). NULL returns all states.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `year`: Referendum year. See `list_referendums()`.
+- `state`: One or more state abbreviations, such as `"VIC"`. `NULL`, the default, gives all of them, in one file per state.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of Yes/No votes by polling place.
+A tibble with one row per polling place: `state`, `division_id`, `division`, `pollingplaceid`, `pollingplace`, `questionno`, `yesvotes`, `yespercentage`, `novotes`, `nopercentage`, `formalvotes`, `formalpercentage`, `informalvotes`, `informalpercentage`, `total_votes` and `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_referendum_by_booth(2023, state = "TAS")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_referendum_by_booth(2023, state = "TAS")
+})
 options(op)
+```
+
+---
+
+## `get_referendum_result()`
+
+**Get the final result of a referendum**
+
+Votes for Yes and No in each state and territory and nationally, with every type of vote included. The figures come with the package, so this works without a connection.
+
+**Usage**
+
+```r
+get_referendum_result(year = 2023)
+```
+
+**Arguments**
+
+- `year`: Referendum year. See `list_referendums()`.
+
+**Returns**
+
+A tibble with one row for each state and territory and one, with `state` equal to `"National"`, for Australia: `yes_votes`, `yes_pct`, `no_votes`, `no_pct`, `informal_votes`, `total_votes` and `year`. The percentages are shares of the formal votes, which are Yes and No together.
+
+**Example**
+
+```r
+get_referendum_result(2023)
 ```
 
 ---
@@ -429,7 +535,7 @@ options(op)
 
 **Get referendum turnout**
 
-Get referendum turnout
+How many people were enrolled and how many voted, with every type of vote included.
 
 **Usage**
 
@@ -439,20 +545,21 @@ get_referendum_turnout(year = 2023, by = "division", refresh = FALSE)
 
 **Arguments**
 
-- `year`: Referendum year. Use `list_referendums()` to see available years. Defaults to 2023 (the Voice referendum).
-- `by`: Aggregation level: "division" (default) or "state".
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `year`: Referendum year. See `list_referendums()`.
+- `by`: `"division"` (the default) or `"state"`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of enrolment and turnout.
+A tibble with one row per division, or per state and territory: `enrolment`, `turnout` (people who voted), `turnoutpercentage` and `year`, after `division_id`, `division` and `state`, or `state` and its full name, `statenm`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_referendum_turnout(2023)
-get_referendum_turnout(2023, by = "state")
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_referendum_turnout(2023, by = "state")
+})
 options(op)
 ```
 
@@ -460,9 +567,9 @@ options(op)
 
 ## `get_senate()`
 
-**Get Senate first preference votes by state**
+**Get Senate first preference votes**
 
-Get Senate first preference votes by state
+First preference votes for every Senate candidate and party in every state and territory.
 
 **Usage**
 
@@ -472,18 +579,23 @@ get_senate(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`. 2014 gives the Western Australian Senate election.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of Senate first preference votes by state.
+A tibble with the columns `state`, `group` (the letter above the party's column on the ballot paper), `candidateid`, `ballotposition` (within the group), `candidatedetails`, `party_name`, the votes by type as in `get_fp()`, `total_votes` and `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_senate(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  sen <- get_senate(2022)
+  nsw <- subset(sen, state == "NSW")
+  votes <- sort(tapply(nsw$total_votes, nsw$group, sum), decreasing = TRUE)
+  round(100 * head(votes) / sum(votes), 2)
+})
 options(op)
 ```
 
@@ -493,7 +605,7 @@ options(op)
 
 **Get senators elected**
 
-Returns the senators elected at each election, in the order they were elected within each state or territory.
+The senators elected at each election, in the order they were elected within each state or territory.
 
 **Usage**
 
@@ -503,18 +615,20 @@ get_senators_elected(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`. 2014 gives the Western Australian Senate election.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame with one row per senator elected, including `state`, `given_name`, `surname`, `party`, `party_name`, and `elected_order`.
+A tibble with one row per senator: `state`, `given_name`, `surname`, `party_name`, `party`, `elected_order` and `year`. Most elections fill 40 of the 76 seats. The double dissolution of 2016 filled them all.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_senators_elected(2025)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_senators_elected(2025)
+})
 options(op)
 ```
 
@@ -522,9 +636,9 @@ options(op)
 
 ## `get_swing()`
 
-**Compare TPP results between two elections**
+**Compare two elections, division by division**
 
-Calculates the change in two-party preferred vote share between any two federal elections. Joins on division ID (not name) to handle renamed divisions correctly. Divisions that don't appear in both elections are flagged rather than silently dropped.
+The change in the two-party preferred vote between any two federal elections, and whether each seat changed hands.
 
 **Usage**
 
@@ -534,43 +648,42 @@ get_swing(from, to, division = NULL, state = NULL, refresh = FALSE)
 
 **Arguments**
 
-- `from`: Election year to compare from. Use `list_elections()` to see available years.
-- `to`: Election year to compare to.
-- `division`: Optionally filter to one or more division names.
-- `state`: Optionally filter to a state abbreviation (e.g. "VIC").
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists.
+- `from, to`: The two election years, earlier first. See `list_elections()`.
+- `division`: One or more division names to keep, in any case. A renamed division can be given by either name.
+- `state`: One or more state abbreviations to keep, such as `"VIC"`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A data frame with one row per division containing:
+A tibble with one row per division, largest swing first:
 
-- `division`: Division name (from the later election)
-- `division_id`: AEC division ID
-- `state`: State abbreviation
-- `alp_pct_from, alp_pct_to`: ALP TPP percentage in each election
-- `lnp_pct_from, lnp_pct_to`: LNP TPP percentage in each election
-- `alp_swing`: Change in ALP TPP (positive = swing to ALP)
-- `lnp_swing`: Change in LNP TPP (positive = swing to LNP)
-- `winner_from, winner_to`: Party that won the seat in each election
-- `tpp_leader_from, tpp_leader_to`: Which of ALP/LNP led the TPP count
-- `seat_changed`: TRUE if the seat changed hands
-- `redistribution_flag`: TRUE if the division only appears in one election
+- `division`: Name at the later election, or at the earlier one if the division has gone.
+- `division_from`: Name at the earlier election.
+- `division_id`: The AEC's number for it, from the same election as `division`.
+- `state`: State abbreviation.
+- `alp_pct_from, alp_pct_to, alp_swing`: Labor's two-party share at each election and the change, in percentage points.
+- `aec_alp_swing`: The AEC's swing to Labor, allowing for new boundaries. Missing unless the two elections were one after the other.
+- `lnp_pct_from, lnp_pct_to, lnp_swing`: The same for the Coalition.
+- `winner_from, winner_to`: Party that won the seat, as the AEC wrote it at the time.
+- `tpp_leader_from, tpp_leader_to`: Side ahead on the two-party count: `"ALP"`, or `"LNP"` for the Coalition. Not always the side that won.
+- `seat_changed`: `TRUE` if a different party won. Missing where the division did not exist at both elections.
+- `redistribution_flag`: `TRUE` if the division's boundaries changed enough to matter: see the section on boundary changes. Missing where the AEC's file has no swing to compare with.
+- `year_from, year_to`: The two years.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-# National swing 2019 to 2022
-get_swing(2019, 2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  # Every division, 2022 to 2025
+  get_swing(2022, 2025)
 
-# Teal seats in Victoria
-get_swing(2019, 2022, state = "VIC")
+  # Two states
+  get_swing(2022, 2025, state = c("VIC", "NSW"))
 
-# A single seat
-get_swing(2019, 2022, division = "Kooyong")
-
-# Long-run comparison
-get_swing(2013, 2025)
+  # One seat over a longer period
+  get_swing(2013, 2025, division = "Kooyong")
+})
 options(op)
 ```
 
@@ -580,7 +693,7 @@ options(op)
 
 **Get two-candidate preferred votes by division**
 
-Get two-candidate preferred votes by division
+Votes for the last two candidates in every division, once the preferences of all the others are passed on. The one with more votes wins the seat.
 
 **Usage**
 
@@ -590,18 +703,20 @@ get_tcp(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TCP votes by division.
+A tibble with two rows per division and the columns of `get_fp()`, except `formal`. `swing` is as the AEC gives it: where the last two candidates came from different parties last time, a candidate's whole share can appear as the swing.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_tcp(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  subset(get_tcp(2022), division == "Kooyong")
+})
 options(op)
 ```
 
@@ -621,18 +736,20 @@ get_tcp_by_booth(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TCP votes by candidate by polling place.
+A tibble with two rows for each polling place, one for each of the division's last two candidates. The columns are as in `get_fp_by_booth()`, except `formal`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_tcp_by_booth(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_tcp_by_booth(2022)
+})
 options(op)
 ```
 
@@ -642,7 +759,7 @@ options(op)
 
 **Get two-party preferred votes by division**
 
-Get two-party preferred votes by division
+Votes for Labor and for the Coalition in every division once preferences are passed on to one or the other, whoever the last two candidates were.
 
 **Usage**
 
@@ -652,18 +769,30 @@ get_tpp(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TPP votes by division.
+A tibble with one row per division:
+
+- `division, division_id, state`: The division.
+- `party`: Code of the party that leads the two-party count. This is not always the party that won the seat: see `get_members_elected()`.
+- `alp_votes, alp_pct`: Labor's two-party votes and share.
+- `lnp_votes, lnp_pct`: The Coalition's. Here `lnp` stands for the Liberal and National parties together, not only Queensland's Liberal National Party.
+- `total_votes`: Formal votes.
+- `alp_swing`: Swing to Labor in percentage points. Negative is a swing to the Coalition.
+- `year`: The election year.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_tpp(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  tpp <- get_tpp(2022)
+  # The national result
+  100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+})
 options(op)
 ```
 
@@ -673,7 +802,7 @@ options(op)
 
 **Get two-party preferred votes by polling place**
 
-Get two-party preferred votes by polling place
+Votes for Labor and for the Coalition at every polling place once preferences are passed on to one or the other.
 
 **Usage**
 
@@ -683,18 +812,25 @@ get_tpp_by_booth(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of TPP votes by polling place.
+A tibble with one row per polling place:
+
+- `state, division_id, division, pollingplaceid, pollingplace`: Where the votes were cast.
+- `alp_votes, alp_pct, lnp_votes, lnp_pct, total_votes`: Votes and shares for Labor and for the Coalition, as in `get_tpp()`. The shares are missing where nobody voted.
+- `alp_swing`: Swing to Labor in percentage points since the last election. Missing where the AEC has no earlier result for the polling place, such as a new one.
+- `year`: The election year.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_tpp_by_booth(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_tpp_by_booth(2022)
+})
 options(op)
 ```
 
@@ -704,7 +840,7 @@ options(op)
 
 **Get turnout by division**
 
-Get turnout by division
+How many people voted for the House of Representatives in each division, including those whose votes were informal.
 
 **Usage**
 
@@ -714,18 +850,20 @@ get_turnout(year, refresh = FALSE)
 
 **Arguments**
 
-- `year`: Election year. Use `list_elections()` to see available years.
-- `refresh`: If `TRUE`, re-download from the AEC even if a cached copy exists. Useful on election night when counts are still updating.
+- `year`: Election year, from 2004. See `list_elections()`.
+- `refresh`: If `TRUE`, download the file again even if there is a recent copy on this computer. Useful while votes are being counted.
 
 **Returns**
 
-A tidy data frame of turnout figures by division.
+A tibble with one row per division: `division_id`, `division`, `state`, `enrolment`, `turnout` (people who voted), `turnoutpercentage`, `turnoutswing` (change in turnout since the election before, in percentage points) and `year`.
 
 **Example**
 
 ```r
-op <- options(readaec.cache_dir = tempdir())
-get_turnout(2022)
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
+try({
+  get_turnout(2022)
+})
 options(op)
 ```
 
@@ -733,9 +871,9 @@ options(op)
 
 ## `list_by_elections()`
 
-**List all federal by-elections**
+**List federal by-elections**
 
-Lists House of Representatives by-elections with results published on the AEC tally room, from 2005 onwards. The 2014 WA Senate special election is not included as it was not a House by-election.
+House of Representatives by-elections since 2005 that are on the AEC's results site.
 
 **Usage**
 
@@ -745,7 +883,7 @@ list_by_elections()
 
 **Returns**
 
-A data frame with one row per by-election, including columns `division`, `state`, `date`, `year`, `event_id`, and `has_downloads`. The `has_downloads` column is `TRUE` where AEC CSV downloads are available (2008 onwards).
+A data frame with one row for each of 25 by-elections, latest first: `division`, `state`, `date`, `year`, `event_id` (the AEC's number) and `has_downloads`, which is `TRUE` for the 24 this package has results for. There are none for Werriwa in 2005.
 
 **Example**
 
@@ -757,9 +895,9 @@ list_by_elections()
 
 ## `list_elections()`
 
-**List all available federal elections**
+**List federal elections**
 
-List all available federal elections
+List federal elections
 
 **Usage**
 
@@ -769,7 +907,13 @@ list_elections()
 
 **Returns**
 
-A data frame with one row per election, including columns `year`, `date`, `event_id`, `type`, and `has_downloads`. The `has_downloads` column is `TRUE` for years where AEC CSV downloads are available (2007 onwards). The 2001 and 2004 elections are listed for reference but their data cannot be fetched.
+A data frame with one row per general election since 2001 and the columns:
+
+- `year`: Election year, as the other functions take it.
+- `event_id`: The AEC's number for the election.
+- `date`: Polling day.
+- `type`: `"double_dissolution"` for 2016, when every senator was up for election, and `"general"` otherwise.
+- `has_downloads`: `TRUE` for the elections this package can download (2004 onwards). 2001 is listed for reference. The 2014 Western Australian Senate election is not listed, because it did not elect a House. `get_senate()` and `get_senators_elected()` take `year = 2014` for it.
 
 **Example**
 
@@ -777,7 +921,7 @@ A data frame with one row per election, including columns `year`, `date`, `event
 list_elections()
 
 # Only years with downloadable data
-list_elections()[list_elections()$has_downloads, ]
+subset(list_elections(), has_downloads)
 ```
 
 ---
@@ -796,7 +940,7 @@ list_referendums()
 
 **Returns**
 
-A data frame with one row per referendum with results published on the AEC tally room, including columns `year`, `date`, `event_id`, and `description`.
+A data frame with one row per referendum with results on the AEC's results site, and the columns `year`, `date`, `event_id` and `description`.
 
 **Example**
 

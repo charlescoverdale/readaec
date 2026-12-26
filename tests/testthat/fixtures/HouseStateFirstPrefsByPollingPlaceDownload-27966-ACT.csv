@@ -1,0 +1,16 @@
+2022 Federal Election House of Representatives First Preferences By Candidate By Polling Place for ACT [Event:27966 Phase:FinalResults Generated:2022-07-19T10:30:00 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,Swing
+ACT,101,Canberra,8829,Barton,36238,SMITH,Catherine,1,N,N,UAPP,United Australia Party,35,0.58
+ACT,101,Canberra,8829,Barton,37456,MILES,James,2,N,N,ON,Pauline Hanson's One Nation,26,1.23
+ACT,101,Canberra,8829,Barton,32830,BOHM,Tim,3,N,N,IND,Independent,99,0.57
+ACT,101,Canberra,8829,Barton,37211,MINSON,Slade,4,N,N,LP,Liberal,518,-3.41
+ACT,101,Canberra,8829,Barton,36241,HOLLO,Tim,5,N,N,GRN,The Greens,467,1.98
+ACT,101,Canberra,8829,Barton,36228,PAYNE,Alicia,6,Y,Y,ALP,Australian Labor Party,969,0.9
+ACT,101,Canberra,8829,Barton,999,Informal,Informal,999,N,N,,Informal,34,-0.19
+ACT,101,Canberra,8802,Braddon,36238,SMITH,Catherine,1,N,N,UAPP,United Australia Party,28,0.6
+ACT,101,Canberra,8802,Braddon,37456,MILES,James,2,N,N,ON,Pauline Hanson's One Nation,23,1.23
+ACT,101,Canberra,8802,Braddon,32830,BOHM,Tim,3,N,N,IND,Independent,96,0.77
+ACT,101,Canberra,8802,Braddon,37211,MINSON,Slade,4,N,N,LP,Liberal,264,-2.79
+ACT,101,Canberra,8802,Braddon,36241,HOLLO,Tim,5,N,N,GRN,The Greens,587,0.49
+ACT,101,Canberra,8802,Braddon,36228,PAYNE,Alicia,6,Y,Y,ALP,Australian Labor Party,871,2.36
+ACT,101,Canberra,8802,Braddon,999,Informal,Informal,999,N,N,,Informal,26,-0.06

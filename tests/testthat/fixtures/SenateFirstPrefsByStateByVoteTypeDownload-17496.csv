@@ -1,0 +1,38 @@
+2013 Federal Election Senate First Preferences By State By Vote Type  [Event:17496 Phase:FinalResults Generated:2014-10-28T11:23:17 Cycle:570ee0da-3d7a-4f7e-8aa1-3c32a4f287ed Created:2014-05-16T14:24:09 Environment:PROD Site:PARKES Server:ACT01 Version:9.1.17.21449]
+StateAb,Ticket,CandidateID,BallotPosition,CandidateDetails,PartyName,OrdinaryVotes,AbsentVotes,ProvisionalVotes,PrePollVotes,PostalVotes,TotalVotes
+NT,A,25162,0,A Ticket Votes,Palmer United Party,6023,131,44,289,168,6655
+NT,A,24499,1,"TE WAKE, Douglas",Palmer United Party,543,13,4,28,16,604
+NT,A,24500,2,"McCABE, John Brian Douglas",Palmer United Party,104,6,2,7,8,127
+NT,B,25160,0,B Ticket Votes,Uniting Australia Party,555,17,7,12,6,597
+NT,B,23793,1,"BELL, Gary",Uniting Australia Party,45,3,0,2,2,52
+NT,B,23797,2,"WATT, Kathryn",Uniting Australia Party,6,0,0,0,1,7
+NT,C,25156,0,C Ticket Votes,Stable Population Party,337,8,1,8,9,363
+NT,C,23375,1,"MILES, Jim",Stable Population Party,66,3,0,4,8,81
+NT,C,23423,2,"RUSSELL, Mark",Stable Population Party,10,1,0,0,0,11
+NT,D,25161,0,D Ticket Votes,A.F.N.P.P.,1153,16,9,17,12,1207
+NT,D,24015,1,"KUNOTH-MONKS, Rosalie",A.F.N.P.P.,237,3,2,15,4,261
+NT,D,24020,2,"GADAMBUA, Jeannie",A.F.N.P.P.,22,4,0,1,0,27
+NT,E,25158,0,E Ticket Votes,Country Liberals (NT),36146,669,144,1846,1909,40714
+NT,E,23513,1,"SCULLION, Nigel",Country Liberals (NT),1525,27,3,91,127,1773
+NT,E,23514,2,"FAZLDEEN, Linda",Country Liberals (NT),263,4,0,9,18,294
+NT,F,25157,0,F Ticket Votes,Australian Labor Party (Northern Territory) Branch,28776,642,199,1339,842,31798
+NT,F,23498,1,"PERIS, Nova",Australian Labor Party (Northern Territory) Branch,1272,27,7,56,54,1416
+NT,F,23503,2,"FOLEY, Rowan",Australian Labor Party (Northern Territory) Branch,608,4,2,24,37,675
+NT,G,25165,0,G Ticket Votes,Sex Party,1654,47,9,95,58,1863
+NT,G,24958,1,"EDWARDS, Joanne Louise",Sex Party,241,5,2,14,17,279
+NT,G,24962,2,"RANDALL, Tracey Lee",Sex Party,56,0,1,3,1,61
+NT,H,25155,0,H Ticket Votes,Citizens Electoral Council,240,10,1,10,4,265
+NT,H,23300,1,"WORK, Vernon",Citizens Electoral Council,29,1,1,1,4,36
+NT,H,23353,2,"STANKOVIC, Mile",Citizens Electoral Council,5,0,0,1,0,6
+NT,I,25154,0,I Ticket Votes,Shooters and Fishers,2196,87,23,136,99,2541
+NT,I,23588,1,"GRAHAM, Matt",Shooters and Fishers,218,7,1,19,16,261
+NT,I,23589,2,"RIGHTON, Christopher James",Shooters and Fishers,10,0,0,2,0,12
+NT,J,25163,0,J Ticket Votes,Rise Up Australia Party,694,22,8,38,35,797
+NT,J,24726,1,"PILE, Jan",Rise Up Australia Party,122,3,0,5,8,138
+NT,J,24731,2,"COX, Michael",Rise Up Australia Party,34,0,0,3,3,40
+NT,K,25164,0,K Ticket Votes,Australian Greens,6083,165,43,438,313,7042
+NT,K,24888,1,"WILLIAMS, Warren H",Australian Greens,1494,41,4,79,57,1675
+NT,K,24892,2,"BRAND, Michael",Australian Greens,228,2,1,15,11,257
+NT,L,25159,0,L Ticket Votes,Australian Independents,1099,36,7,44,57,1243
+NT,L,23959,1,"WALCOTT, Phil",Australian Independents,229,3,0,17,11,260
+NT,L,23962,2,"FUTCHER, Lisa",Australian Independents,36,0,0,3,2,41

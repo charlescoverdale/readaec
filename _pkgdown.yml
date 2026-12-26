@@ -7,3 +7,47 @@ navbar:
   structure:
     left:  [intro, reference, articles, news]
     right: [search, github]
+
+reference:
+- title: House of Representatives
+  contents:
+  - get_fp
+  - get_tcp
+  - get_tpp
+  - get_dop
+  - get_members_elected
+  - get_swing
+- title: Polling places
+  contents:
+  - get_fp_by_booth
+  - get_tcp_by_booth
+  - get_tpp_by_booth
+  - get_polling_places
+- title: Senate
+  contents:
+  - get_senate
+  - get_senators_elected
+- title: Candidates and voters
+  contents:
+  - get_candidates
+  - get_enrolment
+  - get_turnout
+- title: By-elections
+  contents:
+  - get_by_election_result
+  - get_by_election_fp
+  - get_by_election_tcp
+  - get_by_election_tpp
+  - get_by_election_candidates
+- title: Referendum
+  contents:
+  - get_referendum_result
+  - get_referendum_by_booth
+  - get_referendum_turnout
+- title: What is covered, and saved files
+  contents:
+  - list_elections
+  - list_by_elections
+  - list_referendums
+  - clear_cache
+  - readaec-package

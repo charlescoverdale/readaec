@@ -1,0 +1,92 @@
+2022 Federal Election House of Representatives Two Candidate Preferred By Candidate By Polling Place [Event:27966 Phase:FinalResults Generated:2022-07-19T10:30:07 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,Swing
+VIC,221,Kooyong,104871,Ashburton (Kooyong),36081,RYAN,Monique,1,Y,N,IND,Independent,247,51.89
+VIC,221,Kooyong,104871,Ashburton (Kooyong),36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,229,48.11
+VIC,221,Kooyong,4200,Balwyn,36081,RYAN,Monique,1,Y,N,IND,Independent,684,50.82
+VIC,221,Kooyong,4200,Balwyn,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,662,49.18
+VIC,221,Kooyong,4201,Balwyn Central,36081,RYAN,Monique,1,Y,N,IND,Independent,293,51.31
+VIC,221,Kooyong,4201,Balwyn Central,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,278,48.69
+VIC,221,Kooyong,4203,Balwyn North,36081,RYAN,Monique,1,Y,N,IND,Independent,897,48.41
+VIC,221,Kooyong,4203,Balwyn North,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,956,51.59
+VIC,221,Kooyong,4208,Balwyn North Central,36081,RYAN,Monique,1,Y,N,IND,Independent,812,49.03
+VIC,221,Kooyong,4208,Balwyn North Central,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,844,50.97
+VIC,221,Kooyong,4204,Bellevue,36081,RYAN,Monique,1,Y,N,IND,Independent,570,44.81
+VIC,221,Kooyong,4204,Bellevue,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,702,55.19
+VIC,221,Kooyong,58743,Box Hill KOOYONG PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,3646,53.92
+VIC,221,Kooyong,58743,Box Hill KOOYONG PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,3116,46.08
+VIC,221,Kooyong,3920,Camberwell,36081,RYAN,Monique,1,Y,N,IND,Independent,944,61.3
+VIC,221,Kooyong,3920,Camberwell,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,596,38.7
+VIC,221,Kooyong,3921,Camberwell Middle,36081,RYAN,Monique,1,Y,N,IND,Independent,560,51.52
+VIC,221,Kooyong,3921,Camberwell Middle,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,527,48.48
+VIC,221,Kooyong,64001,Camberwell South (Kooyong),36081,RYAN,Monique,1,Y,N,IND,Independent,399,51.48
+VIC,221,Kooyong,64001,Camberwell South (Kooyong),36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,376,48.52
+VIC,221,Kooyong,3432,Camberwell West,36081,RYAN,Monique,1,Y,N,IND,Independent,831,53.65
+VIC,221,Kooyong,3432,Camberwell West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,718,46.35
+VIC,221,Kooyong,4209,Canterbury,36081,RYAN,Monique,1,Y,N,IND,Independent,293,44.94
+VIC,221,Kooyong,4209,Canterbury,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,359,55.06
+VIC,221,Kooyong,4213,Canterbury South,36081,RYAN,Monique,1,Y,N,IND,Independent,884,54.84
+VIC,221,Kooyong,4213,Canterbury South,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,728,45.16
+VIC,221,Kooyong,4210,Canterbury West,36081,RYAN,Monique,1,Y,N,IND,Independent,259,48.14
+VIC,221,Kooyong,4210,Canterbury West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,279,51.86
+VIC,221,Kooyong,3427,Chatham,36081,RYAN,Monique,1,Y,N,IND,Independent,785,55.59
+VIC,221,Kooyong,3427,Chatham,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,627,44.41
+VIC,221,Kooyong,4215,Deepdene,36081,RYAN,Monique,1,Y,N,IND,Independent,656,47.26
+VIC,221,Kooyong,4215,Deepdene,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,732,52.74
+VIC,221,Kooyong,108642,EAV COVID19 Kooyong PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,299,60.53
+VIC,221,Kooyong,108642,EAV COVID19 Kooyong PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,195,39.47
+VIC,221,Kooyong,65528,EAV Kooyong PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,14,51.85
+VIC,221,Kooyong,65528,EAV Kooyong PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,13,48.15
+VIC,221,Kooyong,3425,Glen Iris East (Kooyong),36081,RYAN,Monique,1,Y,N,IND,Independent,503,59.04
+VIC,221,Kooyong,3425,Glen Iris East (Kooyong),36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,349,40.96
+VIC,221,Kooyong,4217,Glenferrie,36081,RYAN,Monique,1,Y,N,IND,Independent,418,60.76
+VIC,221,Kooyong,4217,Glenferrie,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,270,39.24
+VIC,221,Kooyong,4205,Greythorn,36081,RYAN,Monique,1,Y,N,IND,Independent,1025,49.64
+VIC,221,Kooyong,4205,Greythorn,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,1040,50.36
+VIC,221,Kooyong,3431,Hartwell,36081,RYAN,Monique,1,Y,N,IND,Independent,907,56.23
+VIC,221,Kooyong,3431,Hartwell,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,706,43.77
+VIC,221,Kooyong,4222,Hawthorn,36081,RYAN,Monique,1,Y,N,IND,Independent,1064,63.75
+VIC,221,Kooyong,4222,Hawthorn,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,605,36.25
+VIC,221,Kooyong,4218,Hawthorn Central,36081,RYAN,Monique,1,Y,N,IND,Independent,1330,66.94
+VIC,221,Kooyong,4218,Hawthorn Central,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,657,33.06
+VIC,221,Kooyong,4199,Hawthorn East Central,36081,RYAN,Monique,1,Y,N,IND,Independent,1159,63.4
+VIC,221,Kooyong,4199,Hawthorn East Central,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,669,36.6
+VIC,221,Kooyong,3918,Hawthorn East South,36081,RYAN,Monique,1,Y,N,IND,Independent,716,50.64
+VIC,221,Kooyong,3918,Hawthorn East South,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,698,49.36
+VIC,221,Kooyong,38306,Hawthorn KOOYONG PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,10058,55.31
+VIC,221,Kooyong,38306,Hawthorn KOOYONG PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,8127,44.69
+VIC,221,Kooyong,4220,Hawthorn South,36081,RYAN,Monique,1,Y,N,IND,Independent,275,41.86
+VIC,221,Kooyong,4220,Hawthorn South,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,382,58.14
+VIC,221,Kooyong,4198,Hawthorn West,36081,RYAN,Monique,1,Y,N,IND,Independent,672,61.94
+VIC,221,Kooyong,4198,Hawthorn West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,413,38.06
+VIC,221,Kooyong,4224,Kew,36081,RYAN,Monique,1,Y,N,IND,Independent,1450,58.82
+VIC,221,Kooyong,4224,Kew,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,1015,41.18
+VIC,221,Kooyong,4225,Kew East,36081,RYAN,Monique,1,Y,N,IND,Independent,525,50.34
+VIC,221,Kooyong,4225,Kew East,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,518,49.66
+VIC,221,Kooyong,4226,Kew East Central,36081,RYAN,Monique,1,Y,N,IND,Independent,962,56.19
+VIC,221,Kooyong,4226,Kew East Central,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,750,43.81
+VIC,221,Kooyong,4223,Kew North,36081,RYAN,Monique,1,Y,N,IND,Independent,677,56.28
+VIC,221,Kooyong,4223,Kew North,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,526,43.72
+VIC,221,Kooyong,4229,Kew North West,36081,RYAN,Monique,1,Y,N,IND,Independent,428,54.8
+VIC,221,Kooyong,4229,Kew North West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,353,45.2
+VIC,221,Kooyong,4228,Kew South,36081,RYAN,Monique,1,Y,N,IND,Independent,688,57.38
+VIC,221,Kooyong,4228,Kew South,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,511,42.62
+VIC,221,Kooyong,4214,Kew West,36081,RYAN,Monique,1,Y,N,IND,Independent,555,43.74
+VIC,221,Kooyong,4214,Kew West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,714,56.26
+VIC,221,Kooyong,65214,Malvern KOOYONG PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,610,49.67
+VIC,221,Kooyong,65214,Malvern KOOYONG PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,618,50.33
+VIC,221,Kooyong,83914,Melbourne KOOYONG PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,279,54.28
+VIC,221,Kooyong,83914,Melbourne KOOYONG PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,235,45.72
+VIC,221,Kooyong,3438,Mont Albert,36081,RYAN,Monique,1,Y,N,IND,Independent,609,56.49
+VIC,221,Kooyong,3438,Mont Albert,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,469,43.51
+VIC,221,Kooyong,63986,Mont Albert North (Kooyong),36081,RYAN,Monique,1,Y,N,IND,Independent,387,56.09
+VIC,221,Kooyong,63986,Mont Albert North (Kooyong),36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,303,43.91
+VIC,221,Kooyong,105507,Richmond KOOYONG PPVC,36081,RYAN,Monique,1,Y,N,IND,Independent,0,0
+VIC,221,Kooyong,105507,Richmond KOOYONG PPVC,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,0,0
+VIC,221,Kooyong,3440,Surrey Hills,36081,RYAN,Monique,1,Y,N,IND,Independent,565,54.02
+VIC,221,Kooyong,3440,Surrey Hills,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,481,45.98
+VIC,221,Kooyong,3429,Surrey Hills East (Kooyong),36081,RYAN,Monique,1,Y,N,IND,Independent,446,52.22
+VIC,221,Kooyong,3429,Surrey Hills East (Kooyong),36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,408,47.78
+VIC,221,Kooyong,4212,Surrey Hills North,36081,RYAN,Monique,1,Y,N,IND,Independent,773,53.35
+VIC,221,Kooyong,4212,Surrey Hills North,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,676,46.65
+VIC,221,Kooyong,4230,Surrey Hills West,36081,RYAN,Monique,1,Y,N,IND,Independent,825,54.49
+VIC,221,Kooyong,4230,Surrey Hills West,36729,FRYDENBERG,Josh,7,N,Y,LP,Liberal,689,45.51

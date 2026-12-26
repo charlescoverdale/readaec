@@ -1,0 +1,82 @@
+2024 Dunkley By-election House of Representatives Two Candidate Preferred By Candidate By Polling Place [Event:29778 Phase:FinalResults Generated:2024-04-02T12:16:57 Cycle:6706f2c9-40ec-4c08-addb-9b5d1e7fcb9a Created:2024-04-02T12:16:56 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.11.272.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,Swing
+VIC,210,Dunkley,3956,Carrum Downs,38281,CONROY,Nathan,1,N,N,LP,Liberal,691,6.91
+VIC,210,Dunkley,3956,Carrum Downs,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,854,-6.91
+VIC,210,Dunkley,31974,Carrum Downs Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,767,1.71
+VIC,210,Dunkley,31974,Carrum Downs Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1149,-1.71
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,5859,4.02
+VIC,210,Dunkley,97535,Carrum Downs DUNKLEY PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,6504,-4.02
+VIC,210,Dunkley,64692,Carrum Downs North,38281,CONROY,Nathan,1,N,N,LP,Liberal,1028,3.44
+VIC,210,Dunkley,64692,Carrum Downs North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1132,-3.44
+VIC,210,Dunkley,31051,Carrum Downs South,38281,CONROY,Nathan,1,N,N,LP,Liberal,401,6.58
+VIC,210,Dunkley,31051,Carrum Downs South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,512,-6.58
+VIC,210,Dunkley,97548,Carrum Downs West,38281,CONROY,Nathan,1,N,N,LP,Liberal,157,1.1
+VIC,210,Dunkley,97548,Carrum Downs West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,190,-1.1
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,4,0
+VIC,210,Dunkley,65547,EAV Dunkley PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,4,0
+VIC,210,Dunkley,3600,Frankston,38281,CONROY,Nathan,1,N,N,LP,Liberal,717,0.15
+VIC,210,Dunkley,3600,Frankston,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,978,-0.15
+VIC,210,Dunkley,3594,Frankston Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,611,3.08
+VIC,210,Dunkley,3594,Frankston Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,809,-3.08
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,5589,4.44
+VIC,210,Dunkley,36414,Frankston DUNKLEY PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,6390,-4.44
+VIC,210,Dunkley,3596,Frankston East,38281,CONROY,Nathan,1,N,N,LP,Liberal,606,2.39
+VIC,210,Dunkley,3596,Frankston East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,786,-2.39
+VIC,210,Dunkley,3598,Frankston Heights,38281,CONROY,Nathan,1,N,N,LP,Liberal,559,2.7
+VIC,210,Dunkley,3598,Frankston Heights,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,767,-2.7
+VIC,210,Dunkley,11886,Frankston Heights East,38281,CONROY,Nathan,1,N,N,LP,Liberal,615,5.05
+VIC,210,Dunkley,11886,Frankston Heights East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,713,-5.05
+VIC,210,Dunkley,3587,Frankston North,38281,CONROY,Nathan,1,N,N,LP,Liberal,496,5.18
+VIC,210,Dunkley,3587,Frankston North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,721,-5.18
+VIC,210,Dunkley,3599,Frankston Rail,38281,CONROY,Nathan,1,N,N,LP,Liberal,417,4.04
+VIC,210,Dunkley,3599,Frankston Rail,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,713,-4.04
+VIC,210,Dunkley,3593,Frankston South,38281,CONROY,Nathan,1,N,N,LP,Liberal,611,-0.31
+VIC,210,Dunkley,3593,Frankston South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,719,0.31
+VIC,210,Dunkley,3590,Frankston South East,38281,CONROY,Nathan,1,N,N,LP,Liberal,1025,2.87
+VIC,210,Dunkley,3590,Frankston South East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,964,-2.87
+VIC,210,Dunkley,3588,Frankston South West,38281,CONROY,Nathan,1,N,N,LP,Liberal,724,1.77
+VIC,210,Dunkley,3588,Frankston South West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,690,-1.77
+VIC,210,Dunkley,3602,Karingal,38281,CONROY,Nathan,1,N,N,LP,Liberal,641,5.76
+VIC,210,Dunkley,3602,Karingal,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,912,-5.76
+VIC,210,Dunkley,3589,Karingal Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,361,7.59
+VIC,210,Dunkley,3589,Karingal Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,487,-7.59
+VIC,210,Dunkley,3603,Karingal Heights,38281,CONROY,Nathan,1,N,N,LP,Liberal,582,1.58
+VIC,210,Dunkley,3603,Karingal Heights,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,890,-1.58
+VIC,210,Dunkley,3640,Langwarrin,38281,CONROY,Nathan,1,N,N,LP,Liberal,1254,4.98
+VIC,210,Dunkley,3640,Langwarrin,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1200,-4.98
+VIC,210,Dunkley,65123,Langwarrin Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,977,4.42
+VIC,210,Dunkley,65123,Langwarrin Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,963,-4.42
+VIC,210,Dunkley,33071,Langwarrin North,38281,CONROY,Nathan,1,N,N,LP,Liberal,694,5.57
+VIC,210,Dunkley,33071,Langwarrin North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,702,-5.57
+VIC,210,Dunkley,11656,Langwarrin Park,38281,CONROY,Nathan,1,N,N,LP,Liberal,924,1.03
+VIC,210,Dunkley,11656,Langwarrin Park,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1055,-1.03
+VIC,210,Dunkley,3607,Mount Eliza,38281,CONROY,Nathan,1,N,N,LP,Liberal,768,0.63
+VIC,210,Dunkley,3607,Mount Eliza,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,597,-0.63
+VIC,210,Dunkley,11652,Mount Eliza Central,38281,CONROY,Nathan,1,N,N,LP,Liberal,381,-0.7
+VIC,210,Dunkley,11652,Mount Eliza Central,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,240,0.7
+VIC,210,Dunkley,3608,Mount Eliza North,38281,CONROY,Nathan,1,N,N,LP,Liberal,312,10.25
+VIC,210,Dunkley,3608,Mount Eliza North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,266,-10.25
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38281,CONROY,Nathan,1,N,N,LP,Liberal,2448,4.77
+VIC,210,Dunkley,109499,Mount Eliza PPVC,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,1912,-4.77
+VIC,210,Dunkley,65124,Mount Eliza South,38281,CONROY,Nathan,1,N,N,LP,Liberal,733,1.07
+VIC,210,Dunkley,65124,Mount Eliza South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,692,-1.07
+VIC,210,Dunkley,3604,Mount Eliza West,38281,CONROY,Nathan,1,N,N,LP,Liberal,483,1.64
+VIC,210,Dunkley,3604,Mount Eliza West,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,423,-1.64
+VIC,210,Dunkley,109306,Other Mobile Team 1,38281,CONROY,Nathan,1,N,N,LP,Liberal,0,-46.94
+VIC,210,Dunkley,109306,Other Mobile Team 1,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,0,-53.06
+VIC,210,Dunkley,4159,Seaford,38281,CONROY,Nathan,1,N,N,LP,Liberal,521,0.38
+VIC,210,Dunkley,4159,Seaford,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,884,-0.38
+VIC,210,Dunkley,31462,Seaford East,38281,CONROY,Nathan,1,N,N,LP,Liberal,660,2.7
+VIC,210,Dunkley,31462,Seaford East,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,953,-2.7
+VIC,210,Dunkley,4160,Seaford North,38281,CONROY,Nathan,1,N,N,LP,Liberal,458,3.6
+VIC,210,Dunkley,4160,Seaford North,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,643,-3.6
+VIC,210,Dunkley,3601,Seaford South,38281,CONROY,Nathan,1,N,N,LP,Liberal,435,-1.9
+VIC,210,Dunkley,3601,Seaford South,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,812,1.9
+VIC,210,Dunkley,3979,Skye,38281,CONROY,Nathan,1,N,N,LP,Liberal,460,0.52
+VIC,210,Dunkley,3979,Skye,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,637,-0.52
+VIC,210,Dunkley,108776,Special Hospital Team 1,38281,CONROY,Nathan,1,N,N,LP,Liberal,60,3.54
+VIC,210,Dunkley,108776,Special Hospital Team 1,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,60,-3.54
+VIC,210,Dunkley,109073,Special Hospital Team 2,38281,CONROY,Nathan,1,N,N,LP,Liberal,40,0.68
+VIC,210,Dunkley,109073,Special Hospital Team 2,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,45,-0.68
+VIC,210,Dunkley,109122,Special Hospital Team 3,38281,CONROY,Nathan,1,N,N,LP,Liberal,60,1.27
+VIC,210,Dunkley,109122,Special Hospital Team 3,38280,BELYEA,Jodie,8,Y,N,ALP,Australian Labor Party,65,-1.27

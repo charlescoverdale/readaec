@@ -1,0 +1,9 @@
+2022 Federal Election House of Representatives First Preferences By Candidate By Polling Place for NT [Event:27966 Phase:FinalResults Generated:2022-07-19T10:30:00 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+StateAb,DivisionID,DivisionNm,PollingPlaceID,PollingPlace,CandidateID,Surname,GivenNm,BallotPosition,Elected,HistoricElected,PartyAb,PartyNm,OrdinaryVotes,Swing
+NT,307,Solomon,33137,Bakewell,37426,BONANNI,Kylie,1,N,N,LDP,Liberal Democrats,111,10.11
+NT,307,Solomon,33137,Bakewell,36459,GOODRICH CARTTLING,Aiya,2,N,N,GRN,The Greens,127,2.36
+NT,307,Solomon,33137,Bakewell,37280,GOSLING,Luke,3,Y,Y,ALP,A.L.P.,406,-5.22
+NT,307,Solomon,33137,Bakewell,36937,MACFARLANE,Tina,4,N,N,CLP,NT CLP,272,-12.13
+NT,307,Solomon,33137,Bakewell,37437,LOHSE,Emily,5,N,N,ON,Pauline Hanson's One Nation,77,7.01
+NT,307,Solomon,33137,Bakewell,37146,SELFE,Tayla Elise,6,N,N,UAPP,United Australia Party,105,6.13
+NT,307,Solomon,33137,Bakewell,999,Informal,Informal,999,N,N,,Informal,62,-0.6

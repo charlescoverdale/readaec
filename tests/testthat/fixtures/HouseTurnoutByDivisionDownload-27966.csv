@@ -1,0 +1,4 @@
+2022 Federal Election House of Representatives Turnout By Division [Event:27966 Phase:FinalResults Generated:2022-07-19T10:29:59 Cycle:06578790-03c6-4cf4-b786-103cfb915abd Created:2022-07-19T10:24:10 Environment:PROD Site:CANBERRA Server:TALLYROOM Version:10.9.9.0]
+DivisionID,DivisionNm,StateAb,Enrolment,Turnout,TurnoutPercentage,TurnoutSwing
+101,Canberra,ACT,102078,93990,92.08,-0.54
+221,Kooyong,VIC,112972,105563,93.44,-2.39

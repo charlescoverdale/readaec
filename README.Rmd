@@ -1,0 +1,116 @@
+---
+output: github_document
+---
+
+<!-- README.md is built from this file by vignettes/precompute.R. Edit this one. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+options(width = 100, pillar.width = 100, digits = 4)
+```
+
+# readaec
+
+[![CRAN status](https://www.r-pkg.org/badges/version/readaec)](https://CRAN.R-project.org/package=readaec) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.org/package=readaec) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+Australian federal election results in R, from the [Australian Electoral Commission](https://results.aec.gov.au) (AEC).
+
+* **House of Representatives and Senate**, 2004 to 2025: first preferences, two-candidate and two-party votes, every count of preferences, members elected, candidates, enrolment and turnout.
+* **Polling places**: votes at each one, with coordinates.
+* **By-elections** from 2008 and the **2023 referendum**, with the official totals.
+
+The AEC publishes good, detailed files for each election, under an address built from an internal number. They are not quite alike, though: the published two-party swing is to Labor in some years and to the Coalition in others, some parties have two codes, and rows for informal votes sit among the candidates. `readaec` finds the files, saves them on your computer, and returns tables that mean the same thing in every year.
+
+## Installation
+
+```r
+install.packages("readaec")
+
+# Development version
+# install.packages("pak")
+pak::pak("charlescoverdale/readaec")
+```
+
+This page describes the development version. The version on CRAN has other names for some columns: see the [news](https://charlescoverdale.github.io/readaec/news/).
+
+## Examples
+
+```{r}
+library(readaec)
+
+# The national two-party result
+tpp <- get_tpp(2025)
+100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+
+# How each party's candidates did in one seat
+fp <- subset(get_fp(2025), division == "Bradfield" & formal)
+fp$share <- 100 * fp$total_votes / sum(fp$total_votes)
+fp[order(-fp$share), c("surname", "party", "total_votes", "share")]
+
+# The last two, once preferences were passed on
+subset(get_tcp(2025), division == "Bradfield", c(surname, party, total_votes, elected))
+```
+
+`get_swing()` compares any two elections. It follows divisions through changes of name, and shows where new boundaries make the plain change in votes misleading.
+
+```{r}
+swing <- get_swing(2022, 2025, division = c("Riverina", "Bullwinkel", "Kooyong"))
+swing[c("division", "alp_swing", "aec_alp_swing", "winner_from", "winner_to", "redistribution_flag")]
+```
+
+The AEC's files for by-elections and the referendum leave out postal votes. The official totals come with the package.
+
+```{r}
+get_by_election_result("Farrer")[c("surname", "party_name", "total_votes", "tcp_votes")]
+
+get_referendum_result(2023)[c("state", "yes_pct", "no_pct")]
+```
+
+## Functions
+
+| Function | Returns |
+|---|---|
+| `get_fp()`, `get_tcp()`, `get_tpp()` | First preference, two-candidate and two-party votes by division |
+| `get_dop()` | Every count of the distribution of preferences |
+| `get_swing()` | Change between any two elections, and seats that changed hands |
+| `get_members_elected()`, `get_candidates()` | Who won and who stood |
+| `get_fp_by_booth()`, `get_tcp_by_booth()`, `get_tpp_by_booth()` | Votes by polling place |
+| `get_polling_places()` | Address and coordinates of each polling place |
+| `get_enrolment()`, `get_turnout()` | Voters by division |
+| `get_senate()`, `get_senators_elected()` | Senate votes and winners |
+| `get_by_election_result()` | Official result of a by-election |
+| `get_by_election_fp()`, `get_by_election_tcp()`, `get_by_election_tpp()`, `get_by_election_candidates()` | By-election votes by polling place, and candidates |
+| `get_referendum_result()` | Official result of the referendum |
+| `get_referendum_by_booth()`, `get_referendum_turnout()` | Referendum votes by polling place, and turnout |
+| `list_elections()`, `list_by_elections()`, `list_referendums()` | What is covered |
+
+The [Richmond article](https://charlescoverdale.github.io/readaec/articles/richmond-example.html) works through one seat from its first preferences to a map of its polling places.
+
+## Before you use the numbers
+
+* **Polling places hold about four votes in five.** Postal, absent and other declaration votes belong to no polling place. Use the division tables for totals.
+* **Leave out informal votes** before working out a share: `subset(get_fp(2025), formal)`.
+* **Two-party is not two-candidate.** `get_tpp()` is Labor against the Coalition everywhere. The seat goes to whoever leads `get_tcp()`.
+* **Boundaries move.** A division can keep its name while many of its voters change. See `?get_swing`.
+* **Western Australia's 2013 Senate result was void.** Use `get_senate(2014)` for the election that replaced it.
+
+## Saved files
+
+Files are saved on your computer on first use and downloaded again after 30 days. Pass `refresh = TRUE` for a new copy during a count. `clear_cache()` deletes them.
+
+The AEC sometimes takes its results site offline, as it did in late December 2026. `?readaec` explains how to read from the Internet Archive's copies in the meantime.
+
+## Related projects
+
+* [eechidna](https://github.com/jforbes14/eechidna): House results from 2001 to 2022 with census data for each division. It was archived from CRAN in October 2023 and can be installed from GitHub.
+* [AEC statistics files](https://www.aec.gov.au/elections/federal_elections/Stats_CDRom.htm): results for 1993, 1996, 1998 and 2001.
+* [Psephos](http://psephos.adam-carr.net/): Adam Carr's archive of federal results since 1901, as text pages.
+* [David Barry's dataset](https://pappubahry.com/pseph/aus_stats/data/): House results from 1901 to 2019 in one format, with estimates of two-party votes for early elections.
+* [The Tally Room](https://www.tallyroom.com.au/data): Ben Raue's datasets for state, territory, council and New Zealand elections. The latest are free and older ones are for subscribers.
+* [scrutineer](https://github.com/charlescoverdale/scrutineer): works out preference flows and margins from `get_dop()`.
+
+## Data
+
+Results are © Commonwealth of Australia (Australian Electoral Commission), published under the [Creative Commons Attribution 4.0 International Licence](https://www.aec.gov.au/footer/Copyright.htm). This package is not connected with the AEC or endorsed by it.
+
+Please report problems at <https://github.com/charlescoverdale/readaec/issues>.
