@@ -19,8 +19,8 @@ sections before updating code that uses the package.
   compared with a different division of the same name. Divisions are now followed
   through every change of name since 2004.
 
-* `get_swing()` said that too many seats had changed hands: 31 in 2010, when it was
-  18, and 43 in 2013, when it was 23. Most were in Queensland, where the AEC's
+* `get_swing()` said that too many seats had changed hands: 31 in 2010, when the AEC
+  lists 18, and 43 in 2013, when it lists 22. Most were in Queensland, where the AEC's
   code for the merged Liberal National Party was new in 2010 and changed in 2013.
   For elections in a row, the seats now match the AEC's own list at every election
   since 2007, apart from Kennedy in 2013.
