@@ -2,6 +2,144 @@
 
 ## readaec (development version)
 
+This version changes results and the names of some columns. Read the
+first two sections before updating code that uses the package.
+
+### Results that were wrong
+
+- The two-party swing had the wrong sign in some years. The AEC gives
+  the swing to whichever side was in government, and
+  [`get_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_tpp.md),
+  [`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md)
+  and
+  [`get_by_election_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_tpp.md)
+  passed it on as if it always meant the same thing. The column is now
+  `alp_swing`, the swing to Labor, in every year. `swing` was the swing
+  to the Coalition in 2007, 2016, 2019 and 2022 and to Labor in 2010,
+  2013 and 2025.
+
+- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md)
+  matched divisions by the AEC’s number for them, which can change when
+  the name does. Prospect and McMahon in 2010, six renamed divisions in
+  2019 (such as Batman and Cooper) and Corangamite in 2022 came back as
+  two rows with no swing, one of them without a name. In 2010 Reid, and
+  in 2016 Hunter, were compared with a different division of the same
+  name. Divisions are now followed through every change of name since
+  2004.
+
+- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md)
+  said that too many seats had changed hands: 31 in 2010, when the AEC
+  lists 18, and 43 in 2013, when it lists 22. Most were in Queensland,
+  where the AEC’s code for the merged Liberal National Party was new in
+  2010 and changed in 2013. For elections in a row, the seats now match
+  the AEC’s own list at every election since 2007, apart from Kennedy in
+  2013.
+
+- [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md)
+  compared votes across new boundaries without saying so. It now returns
+  the AEC’s own swing, which allows for them, as `aec_alp_swing`, and
+  `redistribution_flag` is `TRUE` wherever the two differ by more than
+  0.1 points. Before, it marked only divisions that were new or
+  abolished.
+
+- A new polling place, or a division with no earlier result, had its
+  whole vote as its swing, such as 57 points in Whitlam in 2019. Those
+  are missing now, as are the shares of polling places where nobody
+  voted, which were 0.
+
+- Giving a filter two values, such as `state = c("VIC", "NSW")` in
+  [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md),
+  dropped about half of the rows that should have been kept.
+
+- The Greens in Victoria had the code `GVIC` in
+  [`get_candidates()`](https://charlescoverdale.github.io/readaec/reference/get_candidates.md),
+  [`get_dop()`](https://charlescoverdale.github.io/readaec/reference/get_dop.md)
+  and
+  [`get_senators_elected()`](https://charlescoverdale.github.io/readaec/reference/get_senators_elected.md)
+  and `GRN` in the tables of votes. Country Labor and three small
+  parties also had two codes. Each party has one code now.
+
+- `get_senate(2013)` and `get_senators_elected(2013)` return the result
+  for Western Australia that was declared void in February 2014. They
+  still do, because the AEC’s files do, but they now say so. Use
+  `year = 2014` for the election that replaced it.
+
+- A few polling places had the coordinates 0, 0, which is in the
+  Atlantic. They are missing now.
+
+### Columns that have new names
+
+Every table now uses the same names for the same things. The division
+tables, such as
+[`get_fp()`](https://charlescoverdale.github.io/readaec/reference/get_fp.md)
+and
+[`get_tpp()`](https://charlescoverdale.github.io/readaec/reference/get_tpp.md),
+already used most of these. The polling place, by-election, candidate,
+member, Senate, enrolment and turnout tables used the AEC’s own.
+
+| Before | Now |
+|----|----|
+| `divisionnm` | `division` |
+| `divisionid` | `division_id` |
+| `stateab` | `state` |
+| `partyab` | `party` |
+| `partynm`, `partyname` | `party_name` |
+| `givennm` | `given_name` |
+| `pollingplacenm` | `pollingplace` |
+| `ticket` (Senate, up to 2019) | `group` |
+| `totalvotes` | `total_votes` |
+| `australian labor party votes` and `percentage` | `alp_votes`, `alp_pct` |
+| `liberal/national coalition votes` and `percentage` | `lnp_votes`, `lnp_pct` |
+| `swing` (two-party tables only) | `alp_swing` |
+
+Tables of first preferences have a new column, `formal`, which is
+`FALSE` on the rows for informal votes. Those rows were always there,
+and counting them as a candidate gives the wrong shares.
+
+### New
+
+- [`get_by_election_result()`](https://charlescoverdale.github.io/readaec/reference/get_by_election_result.md)
+  gives the official result of all 24 by-elections since 2008, with
+  every type of vote. The AEC’s files, and so the other by-election
+  functions, leave out postal and other declaration votes: more than a
+  quarter of the vote in Gippsland in 2008. The help pages did not say
+  so.
+
+- [`get_referendum_result()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_result.md)
+  gives the official result of the 2023 referendum by state.
+  [`get_referendum_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.md)
+  holds only the votes cast at polling places.
+
+- The 2004 election. The package said that the AEC had no files for it.
+  It does, in another folder.
+
+- The 2014 Western Australian Senate election, with `year = 2014` in
+  [`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.md),
+  [`get_senators_elected()`](https://charlescoverdale.github.io/readaec/reference/get_senators_elected.md)
+  and `get_candidates(chamber = "senate")`.
+
+- `options(readaec.base_url = )` reads from a copy of the AEC’s site.
+  When its own is offline, the Internet Archive has most of the files.
+  See
+  [`?readaec`](https://charlescoverdale.github.io/readaec/reference/readaec-package.md).
+
+- [`get_fp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_fp_by_booth.md),
+  [`get_referendum_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.md)
+  and
+  [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md)
+  take several states, and
+  [`get_polling_places()`](https://charlescoverdale.github.io/readaec/reference/get_polling_places.md)
+  and
+  [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md)
+  several divisions, in capitals or not.
+
+### Other fixes
+
+- When the AEC cannot be reached, a saved copy that is past its time
+  limit is used and its date is given. Before, it was an error. Error
+  messages now say whether there is no such file, the AEC refused, its
+  site is offline, or the connection failed.
+
 - Downloads now stop with a clear message when the AEC sends a web page
   in place of a results file. When its results site is offline the AEC
   redirects every file to its home page, and readaec saved that page as
@@ -10,8 +148,32 @@
   to 30 days after the site came back. Web pages are no longer cached,
   and any already in the cache are downloaded again.
 
+- A download that is interrupted no longer replaces a good saved copy.
+
+- A column that the AEC removes or renames is an error that names it,
+  not a table without it.
+
+- [`clear_cache()`](https://charlescoverdale.github.io/readaec/reference/clear_cache.md)
+  deletes only files that readaec downloaded. If you had pointed
+  `options(readaec.cache_dir = )` at a folder that held your own work,
+  it deleted every file in it. The default cache folder was never
+  affected.
+
+- A year or division that is missing, is text, or is several values at
+  once is refused with a message that says what is wanted.
+
 - Examples that download data no longer raise an error when the AEC is
   unreachable.
+
+- The help for
+  [`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.md)
+  now says how to add up a group’s votes, and that a joint ticket’s rows
+  have more than one party name.
+
+- The README said that eechidna is on CRAN and that The Tally Room is a
+  source of federal results. Neither was right. It is corrected.
+
+- The package no longer needs dplyr or glue.
 
 ## readaec 0.2.1
 

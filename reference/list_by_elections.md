@@ -1,8 +1,7 @@
-# List all federal by-elections
+# List federal by-elections
 
-Lists House of Representatives by-elections with results published on
-the AEC tally room, from 2005 onwards. The 2014 WA Senate special
-election is not included as it was not a House by-election.
+House of Representatives by-elections since 2005 that are on the AEC's
+results site.
 
 ## Usage
 
@@ -10,12 +9,17 @@ election is not included as it was not a House by-election.
 list_by_elections()
 ```
 
+## Source
+
+Australian Electoral Commission,
+<https://www.aec.gov.au/elections/supplementary_by_elections/>.
+
 ## Value
 
-A data frame with one row per by-election, including columns `division`,
-`state`, `date`, `year`, `event_id`, and `has_downloads`. The
-`has_downloads` column is `TRUE` where AEC CSV downloads are available
-(2008 onwards).
+A data frame with one row for each of 25 by-elections, latest first:
+`division`, `state`, `date`, `year`, `event_id` (the AEC's number) and
+`has_downloads`, which is `TRUE` for the 24 this package has results
+for. There are none for Werriwa in 2005.
 
 ## Examples
 

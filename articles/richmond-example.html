@@ -232,10 +232,8 @@ voters would have numbered their ballots: the AEC never counted it.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>shift_needed <span class="op">=</span> <span class="op">(</span><span class="va">alp</span> <span class="op">-</span> <span class="va">grn</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2</span>,</span>
 <span>  greens_and_labor_level_at <span class="op">=</span> <span class="va">level</span>,</span>
 <span>  share_of_labor_prefs_greens_need <span class="op">=</span> <span class="op">(</span><span class="fl">50</span> <span class="op">-</span> <span class="va">level</span><span class="op">)</span> <span class="op">/</span> <span class="va">level</span><span class="op">)</span></span>
-<span><span class="co">#&gt;                     shift_needed        greens_and_labor_level_at </span></span>
-<span><span class="co">#&gt;                        1.6200000                       32.1400000 </span></span>
-<span><span class="co">#&gt; share_of_labor_prefs_greens_need </span></span>
-<span><span class="co">#&gt;                        0.5556938</span></span></code></pre></div>
+<span><span class="co">#&gt;                     shift_needed        greens_and_labor_level_at share_of_labor_prefs_greens_need </span></span>
+<span><span class="co">#&gt;                           1.6200                          32.1400                           0.5557</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="twenty-years-of-fragmentation">Twenty years of fragmentation<a class="anchor" aria-label="anchor" href="#twenty-years-of-fragmentation"></a>
@@ -246,7 +244,7 @@ candidate’s first preference vote, so the whole history takes a few
 lines.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fp_richmond</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="../reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">formal</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fp_share</span> <span class="op">&lt;-</span> <span class="va">fp_richmond</span> <span class="op">|&gt;</span></span>
@@ -279,28 +277,27 @@ lines.</p>
 <code><a href="../reference/get_fp_by_booth.html">get_fp_by_booth()</a></code> returns first preferences at every
 polling place, and <code><a href="../reference/get_polling_places.html">get_polling_places()</a></code> gives each one’s
 coordinates, so the two together make a map.</p>
-<p>Early voting centres, mobile hospital teams and the divisional office
-are left off the map: they take votes from across the electorate, so
-their location says little about who voted there.</p>
+<p>Early voting centres and mobile hospital teams are left off the map:
+they take votes from across the electorate, so their location says
+little about who voted there.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">booth_fp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_fp_by_booth.html">get_fp_by_booth</a></span><span class="op">(</span><span class="fl">2025</span>, state <span class="op">=</span> <span class="st">"NSW"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">formal</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">booth_share</span> <span class="op">&lt;-</span> <span class="va">booth_fp</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu">party_group</span><span class="op">(</span><span class="va">partyab</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu">party_group</span><span class="op">(</span><span class="va">party</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">pollingplace</span>, <span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>votes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop_last"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>total <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">)</span>, share <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">votes</span> <span class="op">/</span> <span class="va">total</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_polling_places.html">get_polling_places</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">latitude</span>, <span class="va">longitude</span><span class="op">)</span></span>
+<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_polling_places.html">get_polling_places</a></span><span class="op">(</span><span class="fl">2025</span>, division <span class="op">=</span> <span class="st">"Richmond"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">pollingplacetypeid</span>, <span class="va">latitude</span>, <span class="va">longitude</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># Type 1 is a polling place open on the day</span></span>
 <span><span class="va">booth_map</span> <span class="op">&lt;-</span> <span class="va">booth_share</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"PPVC|Special Hospital|Divisional Office"</span>, <span class="va">pollingplace</span><span class="op">)</span>,</span>
-<span>         <span class="va">group</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALP"</span>, <span class="st">"GRN"</span>, <span class="st">"NAT"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">places</span>, by <span class="op">=</span> <span class="st">"pollingplaceid"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">places</span>, by <span class="op">=</span> <span class="st">"pollingplaceid"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">pollingplacetypeid</span> <span class="op">==</span> <span class="fl">1</span>, <span class="va">group</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALP"</span>, <span class="st">"GRN"</span>, <span class="st">"NAT"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">booth_map</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">group</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -353,20 +350,26 @@ turns the map into a table of the three places Richmond is made of.</p>
 <h2 id="half-of-richmond-votes-before-polling-day">Half of Richmond votes before polling day<a class="anchor" aria-label="anchor" href="#half-of-richmond-votes-before-polling-day"></a>
 </h2>
 <p>Where people vote has changed as much as how. <code><a href="../reference/get_fp.html">get_fp()</a></code>
-splits each candidate’s vote by type: ordinary (cast in the electorate,
-whether at a booth or an early voting centre), absent, provisional,
-declaration pre-poll and postal. Early voting centres appear in the
-booth file with “PPVC” in their name, so the two files together separate
-polling day from early voting.</p>
+splits each candidate’s vote by type: ordinary (cast in person for the
+voter’s own electorate, whether at a booth or an early voting centre),
+absent, provisional, declaration pre-poll and postal.
+<code><a href="../reference/get_polling_places.html">get_polling_places()</a></code> says which places are early voting
+centres, so the two together separate polling day from early voting.
+Before 2010 every early vote was a declaration vote.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">booth_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">map_dfr</a></span><span class="op">(</span><span class="va">years</span>, \<span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/get_fp_by_booth.html">get_fp_by_booth</a></span><span class="op">(</span><span class="va">y</span>, state <span class="op">=</span> <span class="st">"NSW"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">divisionnm</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">surname</span> <span class="op">!=</span> <span class="st">"Informal"</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">division</span> <span class="op">==</span> <span class="st">"Richmond"</span>, <span class="va">formal</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span></span>
+<span>      <span class="fu"><a href="../reference/get_polling_places.html">get_polling_places</a></span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">pollingplaceid</span>, <span class="va">pollingplacetypeid</span><span class="op">)</span>,</span>
+<span>      by <span class="op">=</span> <span class="st">"pollingplaceid"</span></span>
+<span>    <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># Type 5 is an early voting centre. Types 2 to 4 are mobile teams.</span></span>
 <span><span class="va">booth_split</span> <span class="op">&lt;-</span> <span class="va">booth_all</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>early  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"PPVC|PREPOLL"</span>, <span class="va">pollingplace</span><span class="op">)</span>,</span>
-<span>         mobile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"Special Hospital"</span>, <span class="va">pollingplace</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>early  <span class="op">=</span> <span class="va">pollingplacetypeid</span> <span class="op">==</span> <span class="fl">5</span>,</span>
+<span>         mobile <span class="op">=</span> <span class="va">pollingplacetypeid</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fl">2</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>early_ordinary  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">[</span><span class="va">early</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>            mobile_ordinary <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">ordinaryvotes</span><span class="op">[</span><span class="va">mobile</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
@@ -472,7 +475,7 @@ Greens contest.</p>
 <span><span class="co">#&gt; # A tibble: 3 × 5</span></span>
 <span><span class="co">#&gt;   surname party first_prefs last_three final</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;       &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 RATNAM  GVIC         35.4       44.6  48.6</span></span>
+<span><span class="co">#&gt; 1 RATNAM  GRN          35.4       44.6  48.6</span></span>
 <span><span class="co">#&gt; 2 KHALIL  ALP          35.6       38.9  51.4</span></span>
 <span><span class="co">#&gt; 3 KIDNEY  LP           12.9       16.6  NA</span></span></code></pre></div>
 </div>

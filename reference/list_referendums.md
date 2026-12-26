@@ -10,8 +10,8 @@ list_referendums()
 
 ## Value
 
-A data frame with one row per referendum with results published on the
-AEC tally room, including columns `year`, `date`, `event_id`, and
+A data frame with one row per referendum with results on the AEC's
+results site, and the columns `year`, `date`, `event_id` and
 `description`.
 
 ## Examples

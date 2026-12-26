@@ -12,30 +12,38 @@ get_members_elected(year, refresh = FALSE)
 
 - year:
 
-  Election year. Use
-  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md)
-  to see available years.
+  Election year, from 2004. See
+  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md).
 
 - refresh:
 
-  If `TRUE`, re-download from the AEC even if a cached copy exists.
-  Useful on election night when counts are still updating.
+  If `TRUE`, download the file again even if there is a recent copy on
+  this computer. Useful while votes are being counted.
 
 ## Value
 
-A tidy data frame of elected members.
+A tibble with one row per seat: `division_id`, `division`, `state`,
+`candidateid`, `given_name`, `surname`, `party_name`, `party` and
+`year`. These are the members elected on polling day. Later by-elections
+are in
+[`list_by_elections()`](https://charlescoverdale.github.io/readaec/reference/list_by_elections.md).
 
 ## Examples
 
 ``` r
 # \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_members_elected(2022)
+  members <- get_members_elected(2022)
+  sort(table(members$party), decreasing = TRUE)
 })
-#> Downloading from AEC: HouseMembersElectedDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
-#>   Failed to download HouseMembersElectedDownload-27966.csv (HTTP 403).
+#> Downloading HouseMembersElectedDownload-27966.csv from the AEC.
+#> Error : Could not download HouseMembersElectedDownload-27966.csv from the AEC.
+#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
+#>   including GitHub's servers.
+#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
+#> ℹ Address:
+#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseMembersElectedDownload-27966.csv>
 options(op)
 # }
 ```

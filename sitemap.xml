@@ -6,11 +6,10 @@
 <url><loc>https://charlescoverdale.github.io/readaec/authors.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/index.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/news/index.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/aec_download.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/aec_request.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/clear_cache.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_candidates.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_fp.html</loc></url>
+<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_result.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_tcp.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_tpp.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_candidates.html</loc></url>
@@ -21,6 +20,7 @@
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_members_elected.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_polling_places.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.html</loc></url>
+<url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_result.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_turnout.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_senate.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_senators_elected.html</loc></url>
@@ -34,5 +34,6 @@
 <url><loc>https://charlescoverdale.github.io/readaec/reference/list_by_elections.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/list_elections.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/list_referendums.html</loc></url>
+<url><loc>https://charlescoverdale.github.io/readaec/reference/readaec-package.html</loc></url>
 </urlset>
 

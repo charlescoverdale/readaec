@@ -1,7 +1,7 @@
 # Clear the local AEC data cache
 
-Deletes all files downloaded and cached by readaec. The next function
-call will re-download fresh data from the AEC.
+Deletes the files that readaec has saved on this computer. The next call
+downloads them again.
 
 ## Usage
 
@@ -11,26 +11,27 @@ clear_cache()
 
 ## Value
 
-Invisibly returns `NULL`. Called for its side effect of deleting cached
+Invisibly returns `NULL`. Called for its side effect of deleting saved
 files.
 
 ## Details
 
-Cached files are reused for 30 days and then downloaded again. Set
+A saved file is used for 30 days and then downloaded again. Set
 `options(readaec.cache_ttl = )` to a different number of hours to change
 this, or pass `refresh = TRUE` to any download function to force a fresh
-copy. The cache location can be changed with
-`options(readaec.cache_dir = )`.
+copy. The folder can be changed with `options(readaec.cache_dir = )`.
+
+In a folder set with `options(readaec.cache_dir = )`, only files that
+readaec downloaded are deleted. Anything else there is left alone.
+
+Think before clearing the cache while the AEC's results site is offline:
+the saved copies are what the package falls back on.
 
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 clear_cache()
-#> Warning: cannot remove file '/tmp/RtmpO1qc5B/bslib-212b6d9daf40e18d5f9f1b3279be9899', reason 'Directory not empty'
-#> Warning: cannot remove file '/tmp/RtmpO1qc5B/downlit', reason 'Directory not empty'
-#> Cleared 3 cached files.
+#> Cleared 0 cached files.
 options(op)
-# }
 ```

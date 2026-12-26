@@ -1,6 +1,7 @@
 # Get turnout by division
 
-Get turnout by division
+How many people voted for the House of Representatives in each division,
+including those whose votes were informal.
 
 ## Usage
 
@@ -12,30 +13,37 @@ get_turnout(year, refresh = FALSE)
 
 - year:
 
-  Election year. Use
-  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md)
-  to see available years.
+  Election year, from 2004. See
+  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md).
 
 - refresh:
 
-  If `TRUE`, re-download from the AEC even if a cached copy exists.
-  Useful on election night when counts are still updating.
+  If `TRUE`, download the file again even if there is a recent copy on
+  this computer. Useful while votes are being counted.
 
 ## Value
 
-A tidy data frame of turnout figures by division.
+A tibble with one row per division: `division_id`, `division`, `state`,
+`enrolment`, `turnout` (people who voted), `turnoutpercentage`,
+`turnoutswing` (change in turnout since the election before, in
+percentage points) and `year`.
 
 ## Examples
 
 ``` r
 # \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
   get_turnout(2022)
 })
-#> Downloading from AEC: HouseTurnoutByDivisionDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
-#>   Failed to download HouseTurnoutByDivisionDownload-27966.csv (HTTP 403).
+#> Downloading HouseTurnoutByDivisionDownload-27966.csv from the AEC.
+#> Error : Could not download HouseTurnoutByDivisionDownload-27966.csv from the
+#> AEC.
+#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
+#>   including GitHub's servers.
+#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
+#> ℹ Address:
+#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTurnoutByDivisionDownload-27966.csv>
 options(op)
 # }
 ```

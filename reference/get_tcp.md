@@ -1,6 +1,8 @@
 # Get two-candidate preferred votes by division
 
-Get two-candidate preferred votes by division
+Votes for the last two candidates in every division, once the
+preferences of all the others are passed on. The one with more votes
+wins the seat.
 
 ## Usage
 
@@ -12,31 +14,38 @@ get_tcp(year, refresh = FALSE)
 
 - year:
 
-  Election year. Use
-  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md)
-  to see available years.
+  Election year, from 2004. See
+  [`list_elections()`](https://charlescoverdale.github.io/readaec/reference/list_elections.md).
 
 - refresh:
 
-  If `TRUE`, re-download from the AEC even if a cached copy exists.
-  Useful on election night when counts are still updating.
+  If `TRUE`, download the file again even if there is a recent copy on
+  this computer. Useful while votes are being counted.
 
 ## Value
 
-A tidy data frame of TCP votes by division.
+A tibble with two rows per division and the columns of
+[`get_fp()`](https://charlescoverdale.github.io/readaec/reference/get_fp.md),
+except `formal`. `swing` is as the AEC gives it: where the last two
+candidates came from different parties last time, a candidate's whole
+share can appear as the swing.
 
 ## Examples
 
 ``` r
 # \donttest{
-op <- options(readaec.cache_dir = tempdir())
+op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
 try({
-  get_tcp(2022)
+  subset(get_tcp(2022), division == "Kooyong")
 })
-#> Downloading from AEC: HouseTcpByCandidateByVoteTypeDownload-27966.csv
-#> Error in aec_download(url = aec_url(event_id, filename), basename = paste0(filename,  : 
-#>   Failed to download HouseTcpByCandidateByVoteTypeDownload-27966.csv (HTTP
-#> 403).
+#> Downloading HouseTcpByCandidateByVoteTypeDownload-27966.csv from the AEC.
+#> Error : Could not download HouseTcpByCandidateByVoteTypeDownload-27966.csv from
+#> the AEC.
+#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
+#>   including GitHub's servers.
+#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
+#> ℹ Address:
+#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTcpByCandidateByVoteTypeDownload-27966.csv>
 options(op)
 # }
 ```
