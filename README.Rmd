@@ -1,116 +1,302 @@
 ---
-output: github_document
+output:
+  github_document:
+    html_preview: false
+    md_extensions: -implicit_figures
 ---
 
-<!-- README.md is built from this file by vignettes/precompute.R. Edit this one. -->
+<!-- README.md is made from README.Rmd by data-raw/readme.R. Edit README.Rmd. -->
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
-options(width = 100, pillar.width = 100, digits = 4)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, fig.path = "man/figures/README-",
+                      dev.args = list(type = "cairo"), error = FALSE)
+options(width = 90, pillar.width = 90)
+library(readaec)
+fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
 ```
 
 # readaec
 
-[![CRAN status](https://www.r-pkg.org/badges/version/readaec)](https://CRAN.R-project.org/package=readaec) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.org/package=readaec) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![CRAN status](https://www.r-pkg.org/badges/version/readaec)](https://CRAN.R-project.org/package=readaec) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.org/package=readaec) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/MIT)
 
-Australian federal election results in R, from the [Australian Electoral Commission](https://results.aec.gov.au) (AEC).
+Australian federal election results in R, from the Australian Electoral Commission (AEC): every seat and every polling place, `r min(subset(list_elections(), has_downloads)$year)` to `r max(list_elections()$year)`.
 
-* **House of Representatives and Senate**, 2004 to 2025: first preferences, two-candidate and two-party votes, every count of preferences, members elected, candidates, enrolment and turnout.
-* **Polling places**: votes at each one, with coordinates.
-* **By-elections** from 2008 and the **2023 referendum**, with the official totals.
+## Australia publishes every vote. The files do not quite match.
 
-The AEC publishes good, detailed files for each election, under an address built from an internal number. They are not quite alike, though: the published two-party swing is to Labor in some years and to the Coalition in others, some parties have two codes, and rows for informal votes sit among the candidates. `readaec` finds the files, saves them on your computer, and returns tables that mean the same thing in every year.
+```{r story, include = FALSE}
+years <- subset(list_elections(), has_downloads)$year
+places <- get_polling_places(2025)
+turnout <- get_turnout(2025)
+raw <- function(file, event) {
+  f <- file.path(getOption("readaec.cache_dir", tools::R_user_dir("readaec", "cache")), paste0(file, "Download-", event, ".csv"))
+  utils::read.csv(f, skip = 1, check.names = FALSE)
+}
+# The facts the list below states
+invisible(get_tpp(2022)); invisible(get_tpp(2025)); invisible(get_candidates(2025)); invisible(get_fp(2025))
+labor_first <- function(event) {
+  n <- names(raw("HouseTppByDivision", event))
+  grep("^Australian Labor Party", n)[1] < grep("^Liberal/National", n)[1]
+}
+stopifnot(
+  labor_first(31496), !labor_first(27966),
+  "GVIC" %in% raw("HouseCandidates", 31496)$PartyAb,
+  !"GVIC" %in% raw("HouseFirstPrefsByCandidateByVoteType", 31496)$PartyAb,
+  "Informal" %in% raw("HouseFirstPrefsByCandidateByVoteType", 31496)$Surname,
+  get_swing(2016, 2019, division = "Cooper")$division_from == "Batman"
+)
+```
+
+Voting is compulsory in Australia, so an election is close to a census of political opinion: in 2025, `r fmt(sum(turnout$turnout) / 1e6, 1)` million people voted, `r fmt(100 * sum(turnout$turnout) / sum(turnout$enrolment))` per cent of those enrolled. The AEC publishes how they voted in every seat, and at each of about `r fmt(round(sum(places$pollingplacetypeid == 1), -2))` polling places down to the local school hall, with its address and coordinates.
+
+Voters number the candidates in order of preference, so there are three results to tell apart:
+
+- **First preferences**: who each voter put first
+- **Two-candidate**: the last two candidates standing, once everyone else's votes have passed to the next preference marked. This decides the seat
+- **Two-party**: the same, but always between Labor and the Coalition (the Liberal and National parties), so that every seat can be compared
+
+The AEC gives each of these as a CSV file. The trouble starts when you put two of them together:
+
+- **The address does not say which election it is.** Each sits under an internal number: 31496 is 2025
+- **The swing changes sides.** The two-party file gives the swing to Labor in 2025 and the swing to the Coalition in 2022, under the same column name
+- **Parties change code.** The Greens in Victoria are `GRN` in the file of votes and `GVIC` in the file of candidates
+- **Seats change name and shape.** Batman became Cooper in 2019. Boundaries move too, and the plain change in votes can then mislead
+- **Spoiled ballots look like a candidate.** They have a row of their own, with the surname "Informal"
+
+`readaec` finds the files, saves them on your computer, and returns tables that mean the same thing in every year.
+
+## How is this different from what already exists?
+
+You can download the files yourself. For one table that looks like this:
+
+```{r, eval = FALSE}
+# Without readaec
+site <- "https://results.aec.gov.au/31496/Website/Downloads/"            # 31496 means 2025
+tpp <- read.csv(paste0(site, "HouseTppByDivisionDownload-31496.csv"), skip = 1)
+# ... shorten the names, work out whose swing it is, find the number of the
+# next election, repeat ...
+
+# With readaec
+tpp <- get_tpp(2025)
+```
+
+Two other packages cover federal elections, and each is the better choice for its own question:
+
+- [ausPH](https://CRAN.R-project.org/package=ausPH), by Pat Leslie, reads the Parliamentary Handbook. It has the two-candidate result in every seat since 1919, and the careers of everyone who has sat in parliament. It has no first preferences, two-party votes or polling places
+- [eechidna](https://github.com/jforbes14/eechidna), by Jeremy Forbes and co-authors, bundles results from 2001 to 2022 with census data for each seat. It left CRAN in October 2023 and can be installed from GitHub
+
+`readaec` reads the AEC's own files, so it has every type of count, every polling place, and the latest election.
 
 ## Installation
 
 ```r
 install.packages("readaec")
 
-# Development version
+# Or install the development version from GitHub
 # install.packages("pak")
 pak::pak("charlescoverdale/readaec")
 ```
 
-This page describes the development version. The version on CRAN has other names for some columns: see the [news](https://charlescoverdale.github.io/readaec/news/).
+This page describes the development version. Some results and column names differ from version 0.2.1 on CRAN: see the [change log](https://charlescoverdale.github.io/readaec/news/).
 
 ## Examples
+
+Each example adds a piece to one question: how did Australia vote in 2025?
+
+### Who won?
 
 ```{r}
 library(readaec)
 
-# The national two-party result
+members <- get_members_elected(2025)
+sort(table(members$party), decreasing = TRUE)
+
+# Labor's share of the national two-party vote
 tpp <- get_tpp(2025)
 100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+```
 
-# How each party's candidates did in one seat
+```{r, include = FALSE}
+coalition <- c("LP", "NP", "LNP", "LNQ", "CLP")
+others <- members$party != "ALP" & !members$party %in% coalition
+stopifnot(sum(members$party == "ALP") > 75)
+```
+
+Labor won `r sum(members$party == "ALP")` of the `r nrow(members)` seats. The Coalition won `r sum(members$party %in% coalition)`: Liberals (`LP`), Nationals (`NP`) and Queensland's Liberal National Party (`LNP`). The other `r sum(others)` went to independents and small parties.
+
+### Are the major parties losing their hold?
+
+```{r parties, fig.width = 8, fig.height = 4.2, dpi = 150, fig.cap = "", fig.alt = "Line chart of the share of first preference votes at each federal election from 2004 to 2025. The Coalition and Labor both fall over the period, while the share for everyone else more than doubles and passes the Coalition in 2025."}
+shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
+  votes <- subset(get_fp(year), formal)        # leave out spoiled ballots
+  side <- ifelse(votes$party == "ALP", "Labor",
+                 ifelse(votes$party %in% c("LP", "NP", "LNP", "LNQ", "CLP"), "Coalition", "Everyone else"))
+  c(year = year, 100 * tapply(votes$total_votes, side, sum) / sum(votes$total_votes))
+})
+shares <- as.data.frame(t(shares))
+
+colours <- c(Labor = "#c8322b", Coalition = "#1f4e79", `Everyone else` = "#8a7a1f")
+par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
+matplot(shares$year, shares[names(colours)], type = "o", pch = 16, lty = 1, lwd = 2, col = colours,
+        ylim = c(0, 50), yaxs = "i", xaxt = "n", xlab = "", ylab = "Per cent")
+axis(1, shares$year)
+text(2005.6, c(37.5, 48.5, 11.5), names(colours), col = colours, font = 2)
+title("Share of first preference votes", adj = 0, font.main = 1)
+```
+
+```{r, include = FALSE}
+first <- shares[1, ]; last <- shares[nrow(shares), ]
+stopifnot(first$year == 2004, last$year == 2025, last$`Everyone else` > last$Coalition,
+          all(head(shares$`Everyone else`, -1) < head(shares$Coalition, -1)),
+          last$`Everyone else` > 2 * first$`Everyone else`)
+```
+
+In `r first$year`, `r fmt(first[["Everyone else"]])` per cent of formal votes put someone other than Labor or the Coalition first. In `r last$year` it was `r fmt(last[["Everyone else"]])` per cent, and for the first time in these files that was more than the Coalition's share.
+
+### Which seats moved, and which only got new boundaries?
+
+```{r}
+swing <- get_swing(2022, 2025)
+table(swing$seat_changed)
+
+columns <- c("division", "state", "alp_swing", "aec_alp_swing", "winner_from", "winner_to")
+swing[swing$division %in% c("Braddon", "Riverina", "Melbourne"), columns]
+```
+
+```{r, include = FALSE}
+row <- function(d) swing[swing$division == d, ]
+wrong <- sum(sign(swing$alp_swing) != sign(swing$aec_alp_swing), na.rm = TRUE)
+stopifnot(row("Braddon")$alp_swing == max(abs(swing$alp_swing), na.rm = TRUE), row("Braddon")$seat_changed,
+          !row("Braddon")$redistribution_flag, row("Riverina")$alp_swing > 0, row("Riverina")$aec_alp_swing < 0,
+          row("Melbourne")$alp_swing < 0, row("Melbourne")$aec_alp_swing > 0)
+```
+
+`alp_swing` is the plain change in Labor's two-party share. `aec_alp_swing` is the AEC's figure, which allows for new boundaries. Braddon, in Tasmania, moved the most, and both agree. In Riverina the plain change says that Labor gained `r fmt(row("Riverina")$alp_swing, 1)` points, when on the same boundaries it lost `r fmt(-row("Riverina")$aec_alp_swing, 1)`. The two disagree about the direction in `r wrong` seats.
+
+### How can the runner-up win?
+
+```{r}
 fp <- subset(get_fp(2025), division == "Bradfield" & formal)
 fp$share <- 100 * fp$total_votes / sum(fp$total_votes)
-fp[order(-fp$share), c("surname", "party", "total_votes", "share")]
+head(fp[order(-fp$share), c("surname", "party", "total_votes", "share")], 3)
 
-# The last two, once preferences were passed on
-subset(get_tcp(2025), division == "Bradfield", c(surname, party, total_votes, elected))
+final <- subset(get_tcp(2025), division == "Bradfield")
+final[c("surname", "party", "ordinaryvotes", "postalvotes", "total_votes", "elected")]
 ```
 
-`get_swing()` compares any two elections. It follows divisions through changes of name, and shows where new boundaries make the plain change in votes misleading.
-
-```{r}
-swing <- get_swing(2022, 2025, division = c("Riverina", "Bullwinkel", "Kooyong"))
-swing[c("division", "alp_swing", "aec_alp_swing", "winner_from", "winner_to", "redistribution_flag")]
+```{r, include = FALSE}
+b <- final[final$surname == "BOELE", ]; k <- final[final$surname == "KAPTERIAN", ]
+lead <- fp$total_votes[fp$surname == "KAPTERIAN"] - fp$total_votes[fp$surname == "BOELE"]
+all_fp <- subset(get_fp(2025), formal)
+top <- unlist(lapply(split(all_fp, all_fp$division), function(d) d$elected[which.max(d$total_votes)]))
+stopifnot(b$elected == "Y", lead > 0, b$ordinaryvotes > k$ordinaryvotes, k$postalvotes > b$postalvotes,
+          length(top) == 150, b$given_name == "Nicolette", b$party == "IND", k$given_name == "Gisele", k$party == "LP")
+margins <- tapply(get_tcp(2025)$total_votes, get_tcp(2025)$division, function(x) abs(diff(x)))
+stopifnot(names(which.min(margins)) == "Bradfield")
 ```
 
-The AEC's files for by-elections and the referendum leave out postal votes. The official totals come with the package.
+On preferences. In Bradfield, on Sydney's north shore, the Liberal Gisele Kapterian was `r fmt(lead)` votes ahead on first preferences. Once the votes for the other `r nrow(fp) - 2` candidates had passed to the voters' next choices, the independent Nicolette Boele won by `r b$total_votes - k$total_votes`, the closest result in the country. Boele led by `r fmt(b$ordinaryvotes - k$ordinaryvotes)` among votes cast in person at polling places, and Kapterian by `r fmt(k$postalvotes - b$postalvotes)` among postal votes. In `r sum(top == "N")` of the `r length(top)` seats the winner was not the candidate with the most first preferences.
 
-```{r}
-get_by_election_result("Farrer")[c("surname", "party_name", "total_votes", "tcp_votes")]
+### Where did those votes come from?
 
-get_referendum_result(2023)[c("state", "yes_pct", "no_pct")]
+```{r map, fig.width = 7, fig.height = 7, dpi = 150, fig.cap = "", fig.alt = "Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."}
+booths <- subset(get_tcp_by_booth(2025), division == "Bradfield")
+votes <- tapply(booths$ordinaryvotes, list(booths$pollingplaceid, booths$surname), sum)
+
+places <- get_polling_places(2025, division = "Bradfield")
+places <- cbind(places, votes[as.character(places$pollingplaceid), ])
+# Leave out hospital teams, which have no coordinates, and early voting centres in the city
+places <- subset(places, latitude > -33.83 & latitude < -33.69)
+
+ahead <- ifelse(places$BOELE > places$KAPTERIAN, "Boele", "Kapterian")
+colours <- c(Boele = "#1b8a83", Kapterian = "#1f4e79")
+par(mar = c(4, 5, 2.5, 1), las = 1, bty = "l")
+plot(places$longitude, places$latitude, asp = 1.2, pch = 21, col = "white", bg = colours[ahead],
+     cex = sqrt(places$BOELE + places$KAPTERIAN) / 14, xlab = "Longitude", ylab = "")
+mtext("Latitude", side = 2, line = 4, las = 0)
+text(c(151.135, 151.169, 151.165, 151.212), c(-33.704, -33.7305, -33.7495, -33.796),
+     c("Turramurra", "St Ives", "Gordon", "Willoughby"), adj = 0)
+legend("topright", names(colours), pch = 21, pt.bg = colours, col = "white", pt.cex = 2, bty = "n")
+title("Who led at each polling place in Bradfield, 2025", adj = 0, font.main = 1)
 ```
+
+```{r, include = FALSE}
+north <- places$latitude > -33.745
+stopifnot(sum(ahead[north] == "Kapterian") > sum(ahead[north] == "Boele"),
+          sum(ahead[!north] == "Boele") > 3 * sum(ahead[!north] == "Kapterian"),
+          !any(is.na(ahead)))
+```
+
+Each circle is a polling place, sized by its votes. The largest are early voting centres. Boele led at `r sum(ahead[!north] == "Boele")` of the `r sum(!north)` places from Gordon southwards, and Kapterian at `r sum(ahead[north] == "Kapterian")` of the `r sum(north)` to the north. Postal votes are not on the map: they belong to the seat as a whole, not to any polling place.
 
 ## Functions
 
-| Function | Returns |
+### Results by seat
+
+| Function | Description |
 |---|---|
-| `get_fp()`, `get_tcp()`, `get_tpp()` | First preference, two-candidate and two-party votes by division |
-| `get_dop()` | Every count of the distribution of preferences |
-| `get_swing()` | Change between any two elections, and seats that changed hands |
-| `get_members_elected()`, `get_candidates()` | Who won and who stood |
-| `get_fp_by_booth()`, `get_tcp_by_booth()`, `get_tpp_by_booth()` | Votes by polling place |
-| `get_polling_places()` | Address and coordinates of each polling place |
-| `get_enrolment()`, `get_turnout()` | Voters by division |
-| `get_senate()`, `get_senators_elected()` | Senate votes and winners |
-| `get_by_election_result()` | Official result of a by-election |
-| `get_by_election_fp()`, `get_by_election_tcp()`, `get_by_election_tpp()`, `get_by_election_candidates()` | By-election votes by polling place, and candidates |
-| `get_referendum_result()` | Official result of the referendum |
-| `get_referendum_by_booth()`, `get_referendum_turnout()` | Referendum votes by polling place, and turnout |
-| `list_elections()`, `list_by_elections()`, `list_referendums()` | What is covered |
+| `get_fp()` | First preference votes for every candidate, by type of vote |
+| `get_tcp()` | Votes for the last two candidates, which decide the seat |
+| `get_tpp()` | Votes for Labor and for the Coalition, with the swing |
+| `get_swing()` | The change between any two elections, and the seats that changed hands |
+| `get_members_elected()` | Who won |
+| `get_candidates()` | Who stood, for the House or the Senate |
+| `get_turnout()` | How many were enrolled and how many voted |
 
-The [Richmond article](https://charlescoverdale.github.io/readaec/articles/richmond-example.html) works through one seat from its first preferences to a map of its polling places.
+### Results by polling place
 
-## Before you use the numbers
+| Function | Description |
+|---|---|
+| `get_fp_by_booth()` | First preference votes, for all states or some |
+| `get_tcp_by_booth()` | Votes for the last two candidates |
+| `get_tpp_by_booth()` | Votes for Labor and for the Coalition, with the swing |
+| `get_polling_places()` | Name, address and coordinates |
 
-* **Polling places hold about four votes in five.** Postal, absent and other declaration votes belong to no polling place. Use the division tables for totals.
-* **Leave out informal votes** before working out a share: `subset(get_fp(2025), formal)`.
-* **Two-party is not two-candidate.** `get_tpp()` is Labor against the Coalition everywhere. The seat goes to whoever leads `get_tcp()`.
-* **Boundaries move.** A division can keep its name while many of its voters change. See `?get_swing`.
-* **Western Australia's 2013 Senate result was void.** Use `get_senate(2014)` for the election that replaced it.
+### Elections covered and saved files
 
-## Saved files
+| Function | Description |
+|---|---|
+| `list_elections()` | The elections, their dates and the AEC's numbers for them |
+| `clear_cache()` | Delete the saved files |
 
-Files are saved on your computer on first use and downloaded again after 30 days. Pass `refresh = TRUE` for a new copy during a count. `clear_cache()` deletes them.
+### Good to know
 
-The AEC sometimes takes its results site offline, as it did in late December 2026. `?readaec` explains how to read from the Internet Archive's copies in the meantime.
+```{r, include = FALSE}
+fp25 <- subset(get_fp(2025), formal)
+stopifnot(all(is.na(get_polling_places(2004)$latitude)), all(is.na(get_fp(2004)$historicelected)))
+```
 
-## Related projects
+- **When the AEC's results site is down**, as it was in late December 2026, every file turns into the AEC's home page. `readaec` notices, and never saves that page. If you have a saved copy of the file, it is used, however old, with a warning that gives its date. If not, you get an error that says what could not be downloaded. The Internet Archive has copies of most files, and this line reads them instead: `options(readaec.base_url = "https://web.archive.org/web/2026id_/https://results.aec.gov.au")`
+- **Files are saved** in `tools::R_user_dir("readaec", "cache")` and downloaded again after 30 days. During a count, `refresh = TRUE` gets the latest. `?readaec` has the settings
+- **Polling places hold about `r fmt(100 * sum(fp25$ordinaryvotes) / sum(fp25$total_votes))` per cent of the vote** in 2025. Postal, absent and other declaration votes are counted for the whole seat, so use `get_fp()`, `get_tcp()` and `get_tpp()` for totals
+- **Leave out informal votes** before working out a share: `subset(get_fp(2025), formal)`
+- **A two-party lead is not a win.** `get_tpp()` sets Labor against the Coalition even in seats that an independent or the Greens won. The winner is in `get_members_elected()`
+- **By-elections are not included.** Members elected are those chosen on the day of the general election
+- **2004 has less.** Polling places have no coordinates, and the files do not say who held each seat before
 
-* [eechidna](https://github.com/jforbes14/eechidna): House results from 2001 to 2022 with census data for each division. It was archived from CRAN in October 2023 and can be installed from GitHub.
-* [AEC statistics files](https://www.aec.gov.au/elections/federal_elections/Stats_CDRom.htm): results for 1993, 1996, 1998 and 2001.
-* [Psephos](http://psephos.adam-carr.net/): Adam Carr's archive of federal results since 1901, as text pages.
-* [David Barry's dataset](https://pappubahry.com/pseph/aus_stats/data/): House results from 1901 to 2019 in one format, with estimates of two-party votes for early elections.
-* [The Tally Room](https://www.tallyroom.com.au/data): Ben Raue's datasets for state, territory, council and New Zealand elections. The latest are free and older ones are for subscribers.
-* [scrutineer](https://github.com/charlescoverdale/scrutineer): works out preference flows and margins from `get_dop()`.
+## Academic references
 
-## Data
+- Goot, M. (2016). The transformation of Australian electoral analysis: the two-party preferred vote, origins, impacts, and critics. *Australian Journal of Politics & History*, 62(1), 59-86. [doi:10.1111/ajph.12208](https://doi.org/10.1111/ajph.12208). Where the two-party vote comes from, how it changed the way elections are read, and the criticisms made of it.
+- Hayman, P. and Sheppard, J. (2026). Independents and minor parties. In *Landslide: The 2025 Australian Federal Election*, 321-339. ANU Press. [doi:10.22459/l.2026.15](https://doi.org/10.22459/l.2026.15). How candidates outside the major parties fared in 2025, and how they shaped the campaign.
+- Forbes, J., Cook, D. and Hyndman, R. J. (2020). Spatial modelling of the two-party preferred vote in Australian federal elections: 2001-2016. *Australian & New Zealand Journal of Statistics*, 62(2), 168-185. [doi:10.1111/anzs.12292](https://doi.org/10.1111/anzs.12292). Which features of a seat's population go with its two-party vote, allowing for neighbouring seats being alike.
+- Fowler, A. (2013). Electoral and policy consequences of voter turnout: evidence from compulsory voting in Australia. *Quarterly Journal of Political Science*, 8(2), 159-182. [doi:10.1561/100.00012055](https://doi.org/10.1561/100.00012055). Finds that making voting compulsory raised turnout and Labor's share of the vote.
 
-Results are © Commonwealth of Australia (Australian Electoral Commission), published under the [Creative Commons Attribution 4.0 International Licence](https://www.aec.gov.au/footer/Copyright.htm). This package is not connected with the AEC or endorsed by it.
+## Related packages
 
-Please report problems at <https://github.com/charlescoverdale/readaec/issues>.
+| Package | What it adds |
+|---|---|
+| [ausPH](https://CRAN.R-project.org/package=ausPH) | Members, ministers, parties and two-candidate results from the Parliamentary Handbook |
+| [eechidna](https://github.com/jforbes14/eechidna) | Results from 2001 to 2022 with census data for each seat |
+| [strayr](https://github.com/runapp-aus/strayr) | Boundaries of electoral divisions, from the Australian Bureau of Statistics, for maps |
+| [ozmaps](https://CRAN.R-project.org/package=ozmaps) | Simplified maps of Australia, including electoral divisions |
+| [scrutineer](https://github.com/charlescoverdale/scrutineer) | Contests between three or four candidates, and margins that allow for them |
+| [ausbudget](https://github.com/charlescoverdale/ausbudget) | Australian Government budget papers as tables |
+
+## Licence
+
+The package is under the MIT licence. The results are the AEC's, published under the [Creative Commons Attribution 4.0 International Licence](https://www.aec.gov.au/footer/Copyright.htm). The AEC asks to be credited as "© Commonwealth of Australia" with the year. This package is not connected with the AEC or endorsed by it.
+
+Please report problems at [GitHub Issues](https://github.com/charlescoverdale/readaec/issues).
+
+## Keywords
+
+Australia, federal election, Australian Electoral Commission, AEC, House of Representatives, first preferences, two-party preferred, two-candidate preferred, polling places, swing, turnout
