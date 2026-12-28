@@ -18,12 +18,14 @@ get_swing(from, to, division = NULL, state = NULL, refresh = FALSE)
 
 - division:
 
-  One or more division names to keep, in any case. A renamed division
-  can be given by either name.
+  One or more division names to keep, in capitals or not. A renamed
+  division can be given by either name. `NULL`, the default, keeps them
+  all.
 
 - state:
 
-  One or more state abbreviations to keep, such as `"VIC"`.
+  One or more state abbreviations to keep, such as `"VIC"`. `NULL`, the
+  default, keeps them all.
 
 - refresh:
 
@@ -132,25 +134,14 @@ hands, apart from Kennedy in 2013, which the AEC leaves out.
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  # Every division, 2022 to 2025
-  get_swing(2022, 2025)
+if (FALSE) { # interactive()
+# Every division, 2022 to 2025
+get_swing(2022, 2025)
 
-  # Two states
-  get_swing(2022, 2025, state = c("VIC", "NSW"))
+# Two states
+get_swing(2022, 2025, state = c("VIC", "NSW"))
 
-  # One seat over a longer period
-  get_swing(2013, 2025, division = "Kooyong")
-})
-#> Downloading HouseTppByDivisionDownload-27966.csv from the AEC.
-#> Error : Could not download HouseTppByDivisionDownload-27966.csv from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTppByDivisionDownload-27966.csv>
-options(op)
-# }
+# One seat over a longer period
+get_swing(2013, 2025, division = "Kooyong")
+}
 ```

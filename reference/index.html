@@ -16,10 +16,6 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/richmond-example.html">Richmond: a safe seat in a three-horse race</a></li>
-  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -36,7 +32,7 @@
     </div>
 
     <div class="section level2">
-      <h2 id="house-of-representatives">House of Representatives<a class="anchor" aria-label="anchor" href="#house-of-representatives"></a></h2>
+      <h2 id="results-by-seat">Results by seat<a class="anchor" aria-label="anchor" href="#results-by-seat"></a></h2>
 
 
 
@@ -68,10 +64,10 @@
 
         <dt>
 
-          <code><a href="get_dop.html">get_dop()</a></code>
+          <code><a href="get_swing.html">get_swing()</a></code>
 
         </dt>
-        <dd>Get the full distribution of preferences by division</dd>
+        <dd>Compare two elections, division by division</dd>
 
         <dt>
 
@@ -82,12 +78,19 @@
 
         <dt>
 
-          <code><a href="get_swing.html">get_swing()</a></code>
+          <code><a href="get_candidates.html">get_candidates()</a></code>
 
         </dt>
-        <dd>Compare two elections, division by division</dd>
+        <dd>Get everyone who stood at an election</dd>
+
+        <dt>
+
+          <code><a href="get_turnout.html">get_turnout()</a></code>
+
+        </dt>
+        <dd>Get turnout by division</dd>
       </dl></div><div class="section level2">
-      <h2 id="polling-places">Polling places<a class="anchor" aria-label="anchor" href="#polling-places"></a></h2>
+      <h2 id="results-by-polling-place">Results by polling place<a class="anchor" aria-label="anchor" href="#results-by-polling-place"></a></h2>
 
 
 
@@ -124,134 +127,7 @@
         </dt>
         <dd>Get polling place locations</dd>
       </dl></div><div class="section level2">
-      <h2 id="senate">Senate<a class="anchor" aria-label="anchor" href="#senate"></a></h2>
-
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="get_senate.html">get_senate()</a></code>
-
-        </dt>
-        <dd>Get Senate first preference votes</dd>
-
-        <dt>
-
-          <code><a href="get_senators_elected.html">get_senators_elected()</a></code>
-
-        </dt>
-        <dd>Get senators elected</dd>
-      </dl></div><div class="section level2">
-      <h2 id="candidates-and-voters">Candidates and voters<a class="anchor" aria-label="anchor" href="#candidates-and-voters"></a></h2>
-
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="get_candidates.html">get_candidates()</a></code>
-
-        </dt>
-        <dd>Get all candidates for an election</dd>
-
-        <dt>
-
-          <code><a href="get_enrolment.html">get_enrolment()</a></code>
-
-        </dt>
-        <dd>Get enrolment by division</dd>
-
-        <dt>
-
-          <code><a href="get_turnout.html">get_turnout()</a></code>
-
-        </dt>
-        <dd>Get turnout by division</dd>
-      </dl></div><div class="section level2">
-      <h2 id="by-elections">By-elections<a class="anchor" aria-label="anchor" href="#by-elections"></a></h2>
-
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="get_by_election_result.html">get_by_election_result()</a></code>
-
-        </dt>
-        <dd>Get the final result of a by-election</dd>
-
-        <dt>
-
-          <code><a href="get_by_election_fp.html">get_by_election_fp()</a></code>
-
-        </dt>
-        <dd>Get by-election first preference votes by polling place</dd>
-
-        <dt>
-
-          <code><a href="get_by_election_tcp.html">get_by_election_tcp()</a></code>
-
-        </dt>
-        <dd>Get by-election two-candidate preferred votes by polling place</dd>
-
-        <dt>
-
-          <code><a href="get_by_election_tpp.html">get_by_election_tpp()</a></code>
-
-        </dt>
-        <dd>Get by-election two-party preferred votes by polling place</dd>
-
-        <dt>
-
-          <code><a href="get_by_election_candidates.html">get_by_election_candidates()</a></code>
-
-        </dt>
-        <dd>Get by-election candidates</dd>
-      </dl></div><div class="section level2">
-      <h2 id="referendum">Referendum<a class="anchor" aria-label="anchor" href="#referendum"></a></h2>
-
-
-
-      <dl></dl></div><div class="section level2">
-
-
-
-
-      <dl><dt>
-
-          <code><a href="get_referendum_result.html">get_referendum_result()</a></code>
-
-        </dt>
-        <dd>Get the final result of a referendum</dd>
-
-        <dt>
-
-          <code><a href="get_referendum_by_booth.html">get_referendum_by_booth()</a></code>
-
-        </dt>
-        <dd>Get referendum results by polling place</dd>
-
-        <dt>
-
-          <code><a href="get_referendum_turnout.html">get_referendum_turnout()</a></code>
-
-        </dt>
-        <dd>Get referendum turnout</dd>
-      </dl></div><div class="section level2">
-      <h2 id="what-is-covered-and-saved-files">What is covered, and saved files<a class="anchor" aria-label="anchor" href="#what-is-covered-and-saved-files"></a></h2>
+      <h2 id="elections-covered-and-saved-files">Elections covered and saved files<a class="anchor" aria-label="anchor" href="#elections-covered-and-saved-files"></a></h2>
 
 
 
@@ -269,24 +145,10 @@
 
         <dt>
 
-          <code><a href="list_by_elections.html">list_by_elections()</a></code>
-
-        </dt>
-        <dd>List federal by-elections</dd>
-
-        <dt>
-
-          <code><a href="list_referendums.html">list_referendums()</a></code>
-
-        </dt>
-        <dd>List available referendums</dd>
-
-        <dt>
-
           <code><a href="clear_cache.html">clear_cache()</a></code>
 
         </dt>
-        <dd>Clear the local AEC data cache</dd>
+        <dd>Delete the saved AEC files</dd>
 
         <dt>
 

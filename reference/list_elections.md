@@ -35,13 +35,6 @@ columns:
   `TRUE` for the elections this package can download (2004 onwards).
   2001 is listed for reference.
 
-The 2014 Western Australian Senate election is not listed, because it
-did not elect a House.
-[`get_senate()`](https://charlescoverdale.github.io/readaec/reference/get_senate.md)
-and
-[`get_senators_elected()`](https://charlescoverdale.github.io/readaec/reference/get_senators_elected.md)
-take `year = 2014` for it.
-
 ## Examples
 
 ``` r

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Access Australian Electoral Commission Data • readaec</title>
+<title>Download Australian Federal Election Results • readaec</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Access Australian Electoral Commission Data">
-<meta name="description" content="Downloads Australian federal election results from the Australian Electoral Commission &lt;https://results.aec.gov.au&gt; and returns them as tables with the same column names for every election. Covers the House of Representatives and Senate from 2004 onwards, by division and by polling place, with the distribution of preferences, plus by-elections from 2008 onwards and the 2023 referendum. Files are saved on first use, so later calls do not need a connection.">
-<meta property="og:description" content="Downloads Australian federal election results from the Australian Electoral Commission &lt;https://results.aec.gov.au&gt; and returns them as tables with the same column names for every election. Covers the House of Representatives and Senate from 2004 onwards, by division and by polling place, with the distribution of preferences, plus by-elections from 2008 onwards and the 2023 referendum. Files are saved on first use, so later calls do not need a connection.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Download Australian Federal Election Results">
+<meta name="description" content="Downloads House of Representatives results from the Australian Electoral Commission &lt;https://results.aec.gov.au&gt; and returns them as tables with the same columns for every election since 2004. Covers first preference, two-candidate and two-party votes by division and by polling place, members elected, candidates, turnout, and polling place locations. Compares any two elections, following divisions that changed their name. Files are saved on first use, so later calls do not need a connection.">
+<meta property="og:description" content="Downloads House of Representatives results from the Australian Electoral Commission &lt;https://results.aec.gov.au&gt; and returns them as tables with the same columns for every election since 2004. Covers first preference, two-candidate and two-party votes by division and by polling place, members elected, candidates, turnout, and polling place locations. Compares any two elections, following divisions that changed their name. Files are saved on first use, so later calls do not need a connection.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -31,12 +31,6 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/richmond-example.html">Richmond: a safe seat in a three-horse race</a></li>
-  </ul>
-</li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -54,109 +48,190 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="readaec">readaec<a class="anchor" aria-label="anchor" href="#readaec"></a>
 </h1></div>
-<p><a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://www.r-pkg.org/badges/version/readaec" alt="CRAN status"></a> <a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/readaec" alt="CRAN downloads"></a> <a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/readaec" alt="Total Downloads"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://opensource.org/licenses/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a></p>
-<p>Australian federal election results in R, from the <a href="https://results.aec.gov.au" class="external-link">Australian Electoral Commission</a> (AEC).</p>
+<p><a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://www.r-pkg.org/badges/version/readaec" alt="CRAN status"></a> <a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/readaec" alt="CRAN downloads"></a> <a href="https://CRAN.R-project.org/package=readaec" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/grand-total/readaec" alt="Total Downloads"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://opensource.org/license/MIT" class="external-link"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a></p>
+<p>Australian federal election results in R, from the Australian Electoral Commission (AEC): every seat and every polling place, 2004 to 2025.</p>
+<div class="section level2">
+<h2 id="australia-publishes-every-vote-the-files-do-not-quite-match">Australia publishes every vote. The files do not quite match.<a class="anchor" aria-label="anchor" href="#australia-publishes-every-vote-the-files-do-not-quite-match"></a>
+</h2>
+<p>Voting is compulsory in Australia, so an election is close to a census of political opinion: in 2025, 16.4 million people voted, 91 per cent of those enrolled. The AEC publishes how they voted in every seat, and at each of about 7,000 polling places down to the local school hall, with its address and coordinates.</p>
+<p>Voters number the candidates in order of preference, so there are three results to tell apart:</p>
 <ul>
 <li>
-<strong>House of Representatives and Senate</strong>, 2004 to 2025: first preferences, two-candidate and two-party votes, every count of preferences, members elected, candidates, enrolment and turnout.</li>
+<strong>First preferences</strong>: who each voter put first</li>
 <li>
-<strong>Polling places</strong>: votes at each one, with coordinates.</li>
+<strong>Two-candidate</strong>: the last two candidates standing, once everyone else’s votes have passed to the next preference marked. This decides the seat</li>
 <li>
-<strong>By-elections</strong> from 2008 and the <strong>2023 referendum</strong>, with the official totals.</li>
+<strong>Two-party</strong>: the same, but always between Labor and the Coalition (the Liberal and National parties), so that every seat can be compared</li>
 </ul>
-<p>The AEC publishes good, detailed files for each election, under an address built from an internal number. They are not quite alike, though: the published two-party swing is to Labor in some years and to the Coalition in others, some parties have two codes, and rows for informal votes sit among the candidates. <code>readaec</code> finds the files, saves them on your computer, and returns tables that mean the same thing in every year.</p>
+<p>The AEC gives each of these as a CSV file. The trouble starts when you put two of them together:</p>
+<ul>
+<li>
+<strong>The address does not say which election it is.</strong> Each sits under an internal number: 31496 is 2025</li>
+<li>
+<strong>The swing changes sides.</strong> The two-party file gives the swing to Labor in 2025 and the swing to the Coalition in 2022, under the same column name</li>
+<li>
+<strong>Parties change code.</strong> The Greens in Victoria are <code>GRN</code> in the file of votes and <code>GVIC</code> in the file of candidates</li>
+<li>
+<strong>Seats change name and shape.</strong> Batman became Cooper in 2019. Boundaries move too, and the plain change in votes can then mislead</li>
+<li>
+<strong>Spoiled ballots look like a candidate.</strong> They have a row of their own, with the surname “Informal”</li>
+</ul>
+<p><code>readaec</code> finds the files, saves them on your computer, and returns tables that mean the same thing in every year.</p>
+</div>
+<div class="section level2">
+<h2 id="how-is-this-different-from-what-already-exists">How is this different from what already exists?<a class="anchor" aria-label="anchor" href="#how-is-this-different-from-what-already-exists"></a>
+</h2>
+<p>You can download the files yourself. For one table that looks like this:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Without readaec</span></span>
+<span><span class="va">site</span> <span class="op">&lt;-</span> <span class="st">"https://results.aec.gov.au/31496/Website/Downloads/"</span>            <span class="co"># 31496 means 2025</span></span>
+<span><span class="va">tpp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">site</span>, <span class="st">"HouseTppByDivisionDownload-31496.csv"</span><span class="op">)</span>, skip <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="co"># ... shorten the names, work out whose swing it is, find the number of the</span></span>
+<span><span class="co"># next election, repeat ...</span></span>
+<span></span>
+<span><span class="co"># With readaec</span></span>
+<span><span class="va">tpp</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_tpp.html">get_tpp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span></code></pre></div>
+<p>Other packages cover federal elections too, and each of these is the better choice for its own question:</p>
+<ul>
+<li>
+<a href="https://CRAN.R-project.org/package=ausPH" class="external-link">ausPH</a>, by Pat Leslie, reads the Parliamentary Handbook. It has the two-candidate result in every seat since 1919, and the careers of everyone who has sat in parliament. It has no first preferences, two-party votes or polling places</li>
+<li>
+<a href="https://github.com/politica-ai/scgElectionsAU" class="external-link">scgElectionsAU</a>, by Sarah Gall, downloads many more of the AEC’s files: the Senate, by-elections, the 2023 referendum, flows of preferences and political donations. It is on GitHub, not on CRAN, and leaves the direction of the swing and the codes for parties as they are in the files</li>
+<li>
+<a href="https://github.com/jforbes14/eechidna" class="external-link">eechidna</a>, by Jeremy Forbes and co-authors, bundles results from 2001 to 2022 with census data for each seat. It left CRAN in October 2023 and can be installed from GitHub</li>
+</ul>
+<p><code>readaec</code> covers the House of Representatives, plus the list of candidates for the Senate. For the House it has every type of count and every polling place, and does the matching up: one direction for the swing, one code for each party, and seats followed through changes of name.</p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"readaec"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Development version</span></span>
+<span><span class="co"># Or install the development version from GitHub</span></span>
 <span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"charlescoverdale/readaec"</span><span class="op">)</span></span></code></pre></div>
-<p>This page describes the development version. The version on CRAN has other names for some columns: see the <a href="https://charlescoverdale.github.io/readaec/news/">news</a>.</p>
+<p>This page describes the development version. Some results and column names differ from version 0.2.1 on CRAN: see the <a href="https://charlescoverdale.github.io/readaec/news/">change log</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Each example adds a piece to one question: how did Australia vote in 2025?</p>
+<div class="section level3">
+<h3 id="id_1-who-won">1. Who won?<a class="anchor" aria-label="anchor" href="#id_1-who-won"></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://charlescoverdale.github.io/readaec/">readaec</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># The national two-party result</span></span>
+<span><span class="va">members</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_members_elected.html">get_members_elected</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">members</span><span class="op">$</span><span class="va">party</span><span class="op">)</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ALP  LP LNP IND  NP GRN KAP XEN </span></span>
+<span><span class="co">#&gt;  94  18  16  10   9   1   1   1</span></span>
+<span></span>
+<span><span class="co"># Labor's share of the national two-party vote</span></span>
 <span><span class="va">tpp</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_tpp.html">get_tpp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span></span>
 <span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">tpp</span><span class="op">$</span><span class="va">alp_votes</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">tpp</span><span class="op">$</span><span class="va">total_votes</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 55.22</span></span>
+<span><span class="co">#&gt; [1] 55.21692</span></span></code></pre></div>
+<p>Labor won 94 of the 150 seats. The Coalition won 43: Liberals (<code>LP</code>), Nationals (<code>NP</code>) and Queensland’s Liberal National Party (<code>LNP</code>). The other 13 went to independents and small parties.</p>
+</div>
+<div class="section level3">
+<h3 id="id_2-are-the-major-parties-losing-their-hold">2. Are the major parties losing their hold?<a class="anchor" aria-label="anchor" href="#id_2-are-the-major-parties-losing-their-hold"></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">shares</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/list_elections.html">list_elections</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">has_downloads</span><span class="op">)</span><span class="op">$</span><span class="va">year</span>, <span class="kw">function</span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">votes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span>, <span class="va">formal</span><span class="op">)</span>        <span class="co"># leave out spoiled ballots</span></span>
+<span>  <span class="va">side</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">votes</span><span class="op">$</span><span class="va">party</span> <span class="op">==</span> <span class="st">"ALP"</span>, <span class="st">"Labor"</span>,</span>
+<span>                 <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">votes</span><span class="op">$</span><span class="va">party</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LP"</span>, <span class="st">"NP"</span>, <span class="st">"LNP"</span>, <span class="st">"LNQ"</span>, <span class="st">"CLP"</span><span class="op">)</span>, <span class="st">"Coalition"</span>, <span class="st">"Everyone else"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">year</span>, <span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">votes</span><span class="op">$</span><span class="va">total_votes</span>, <span class="va">side</span>, <span class="va">sum</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">votes</span><span class="op">$</span><span class="va">total_votes</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">shares</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">shares</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># How each party's candidates did in one seat</span></span>
-<span><span class="va">fp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Bradfield"</span> <span class="op">&amp;</span> <span class="va">formal</span><span class="op">)</span></span>
+<span><span class="va">colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Labor <span class="op">=</span> <span class="st">"#c8322b"</span>, Coalition <span class="op">=</span> <span class="st">"#1f4e79"</span>, `Everyone else` <span class="op">=</span> <span class="st">"#8a7a1f"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.5</span>, <span class="fl">4</span>, <span class="fl">2.5</span>, <span class="fl">1</span><span class="op">)</span>, las <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">shares</span><span class="op">$</span><span class="va">year</span>, <span class="va">shares</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">colours</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"o"</span>, pch <span class="op">=</span> <span class="fl">16</span>, lty <span class="op">=</span> <span class="fl">1</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="va">colours</span>,</span>
+<span>        ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">50</span><span class="op">)</span>, yaxs <span class="op">=</span> <span class="st">"i"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">""</span>, ylab <span class="op">=</span> <span class="st">"Per cent"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">shares</span><span class="op">$</span><span class="va">year</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="fl">2005.6</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">37.5</span>, <span class="fl">48.5</span>, <span class="fl">11.5</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">colours</span><span class="op">)</span>, col <span class="op">=</span> <span class="va">colours</span>, font <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/title.html" class="external-link">title</a></span><span class="op">(</span><span class="st">"Share of first preference votes"</span>, adj <span class="op">=</span> <span class="fl">0</span>, font.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-parties-1.png" alt="Line chart of the share of first preference votes at each federal election from 2004 to 2025. The Coalition and Labor both fall over the period, while the share for everyone else more than doubles and passes the Coalition in 2025."></p>
+<p>In 2004, 16 per cent of formal votes put someone other than Labor or the Coalition first. In 2025 it was 34 per cent, and for the first time in these files that was more than the Coalition’s share.</p>
+</div>
+<div class="section level3">
+<h3 id="id_3-which-seats-moved-and-which-only-got-new-boundaries">3. Which seats moved, and which only got new boundaries?<a class="anchor" aria-label="anchor" href="#id_3-which-seats-moved-and-which-only-got-new-boundaries"></a>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">swing</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_swing.html">get_swing</a></span><span class="op">(</span><span class="fl">2022</span>, <span class="fl">2025</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">swing</span><span class="op">$</span><span class="va">seat_changed</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; FALSE  TRUE </span></span>
+<span><span class="co">#&gt;   129    20</span></span>
+<span></span>
+<span><span class="va">columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"division"</span>, <span class="st">"state"</span>, <span class="st">"alp_swing"</span>, <span class="st">"aec_alp_swing"</span>, <span class="st">"winner_from"</span>, <span class="st">"winner_to"</span><span class="op">)</span></span>
+<span><span class="va">swing</span><span class="op">[</span><span class="va">swing</span><span class="op">$</span><span class="va">division</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Braddon"</span>, <span class="st">"Riverina"</span>, <span class="st">"Melbourne"</span><span class="op">)</span>, <span class="va">columns</span><span class="op">]</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
+<span><span class="co">#&gt;   division  state alp_swing aec_alp_swing winner_from winner_to</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;     &lt;dbl&gt;         &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;    </span></span>
+<span><span class="co">#&gt; 1 Braddon   TAS       15.2          15.2  LP          ALP      </span></span>
+<span><span class="co">#&gt; 2 Melbourne VIC       -3.94          0.88 GRN         ALP      </span></span>
+<span><span class="co">#&gt; 3 Riverina  NSW        2.23         -2.91 NP          NP</span></span></code></pre></div>
+<p><code>alp_swing</code> is the plain change in Labor’s two-party share. <code>aec_alp_swing</code> is the AEC’s figure, which allows for new boundaries. Braddon, in Tasmania, moved the most, and both agree. In Riverina the plain change says that Labor gained 2.2 points, when on the same boundaries it lost 2.9. The two disagree about the direction in 8 seats.</p>
+</div>
+<div class="section level3">
+<h3 id="id_4-how-can-the-runner-up-win">4. How can the runner-up win?<a class="anchor" aria-label="anchor" href="#id_4-how-can-the-runner-up-win"></a>
+</h3>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_fp.html">get_fp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Bradfield"</span> <span class="op">&amp;</span> <span class="va">formal</span><span class="op">)</span></span>
 <span><span class="va">fp</span><span class="op">$</span><span class="va">share</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">fp</span><span class="op">$</span><span class="va">total_votes</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">fp</span><span class="op">$</span><span class="va">total_votes</span><span class="op">)</span></span>
-<span><span class="va">fp</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">fp</span><span class="op">$</span><span class="va">share</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"surname"</span>, <span class="st">"party"</span>, <span class="st">"total_votes"</span>, <span class="st">"share"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 8 × 4</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fp</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">fp</span><span class="op">$</span><span class="va">share</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"surname"</span>, <span class="st">"party"</span>, <span class="st">"total_votes"</span>, <span class="st">"share"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 3 × 4</span></span>
 <span><span class="co">#&gt;   surname   party total_votes share</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;       &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 KAPTERIAN LP          42676 38.0 </span></span>
-<span><span class="co">#&gt; 2 BOELE     IND         30309 27.0 </span></span>
-<span><span class="co">#&gt; 3 McCALLUM  ALP         22768 20.3 </span></span>
-<span><span class="co">#&gt; 4 SINGH     GRN          7551  6.73</span></span>
-<span><span class="co">#&gt; 5 YIN       IND          4635  4.13</span></span>
-<span><span class="co">#&gt; 6 MANTON    ON           1725  1.54</span></span>
-<span><span class="co">#&gt; 7 GUNNING   LTP          1376  1.23</span></span>
-<span><span class="co">#&gt; 8 MULLIGAN  CYA          1162  1.04</span></span>
+<span><span class="co">#&gt; 1 KAPTERIAN LP          42676  38.0</span></span>
+<span><span class="co">#&gt; 2 BOELE     IND         30309  27.0</span></span>
+<span><span class="co">#&gt; 3 McCALLUM  ALP         22768  20.3</span></span>
 <span></span>
-<span><span class="co"># The last two, once preferences were passed on</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_tcp.html">get_tcp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Bradfield"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">surname</span>, <span class="va">party</span>, <span class="va">total_votes</span>, <span class="va">elected</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
-<span><span class="co">#&gt;   surname   party total_votes elected</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;  </span></span>
-<span><span class="co">#&gt; 1 KAPTERIAN LP          56088 N      </span></span>
-<span><span class="co">#&gt; 2 BOELE     IND         56114 Y</span></span></code></pre></div>
-<p><code><a href="reference/get_swing.html">get_swing()</a></code> compares any two elections. It follows divisions through changes of name, and shows where new boundaries make the plain change in votes misleading.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">swing</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_swing.html">get_swing</a></span><span class="op">(</span><span class="fl">2022</span>, <span class="fl">2025</span>, division <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Riverina"</span>, <span class="st">"Bullwinkel"</span>, <span class="st">"Kooyong"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">swing</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"division"</span>, <span class="st">"alp_swing"</span>, <span class="st">"aec_alp_swing"</span>, <span class="st">"winner_from"</span>, <span class="st">"winner_to"</span>, <span class="st">"redistribution_flag"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 3 × 6</span></span>
-<span><span class="co">#&gt;   division   alp_swing aec_alp_swing winner_from winner_to redistribution_flag</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;         &lt;dbl&gt; &lt;chr&gt;       &lt;chr&gt;     &lt;lgl&gt;              </span></span>
-<span><span class="co">#&gt; 1 Riverina        2.23         -2.91 NP          NP        TRUE               </span></span>
-<span><span class="co">#&gt; 2 Kooyong         1.81          1.37 IND         IND       TRUE               </span></span>
-<span><span class="co">#&gt; 3 Bullwinkel     NA            -2.84 &lt;NA&gt;        ALP       TRUE</span></span></code></pre></div>
-<p>The AEC’s files for by-elections and the referendum leave out postal votes. The official totals come with the package.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/get_by_election_result.html">get_by_election_result</a></span><span class="op">(</span><span class="st">"Farrer"</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"surname"</span>, <span class="st">"party_name"</span>, <span class="st">"total_votes"</span>, <span class="st">"tcp_votes"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 13 × 4</span></span>
-<span><span class="co">#&gt;    surname   party_name                                           total_votes tcp_votes</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;     &lt;chr&gt;                                                      &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 BUTKOWSKI Liberal                                                    12572        NA</span></span>
-<span><span class="co">#&gt;  2 MILTHORPE Independent                                                28442     42992</span></span>
-<span><span class="co">#&gt;  3 BONNEFIN  Gerard Rennick People First                                  705        NA</span></span>
-<span><span class="co">#&gt;  4 ROBERTSON The Nationals                                               9901        NA</span></span>
-<span><span class="co">#&gt;  5 PEARSON   Legalise Cannabis Party                                     2357        NA</span></span>
-<span><span class="co">#&gt;  6 HENDRIE   The Greens                                                  2346        NA</span></span>
-<span><span class="co">#&gt;  7 WOODWARD  Independent                                                  321        NA</span></span>
-<span><span class="co">#&gt;  8 FARLEY    One Nation                                                 40042     58294</span></span>
-<span><span class="co">#&gt;  9 SCRIVEN   Family First                                                1234        NA</span></span>
-<span><span class="co">#&gt; 10 ELLIS     Affordable Housing Now - Sustainable Australia Party         595        NA</span></span>
-<span><span class="co">#&gt; 11 PAPPIN    Independent                                                  790        NA</span></span>
-<span><span class="co">#&gt; 12 SINCLAIR  Shooters, Fishers and Farmers                               1981        NA</span></span>
-<span><span class="co">#&gt; 13 Informal  &lt;NA&gt;                                                        7599        NA</span></span>
+<span><span class="va">final</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_tcp.html">get_tcp</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Bradfield"</span><span class="op">)</span></span>
+<span><span class="va">final</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"surname"</span>, <span class="st">"party"</span>, <span class="st">"ordinaryvotes"</span>, <span class="st">"postalvotes"</span>, <span class="st">"total_votes"</span>, <span class="st">"elected"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt; # A tibble: 2 × 6</span></span>
+<span><span class="co">#&gt;   surname   party ordinaryvotes postalvotes total_votes elected</span></span>
+<span><span class="co">#&gt;   &lt;chr&gt;     &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt; &lt;chr&gt;  </span></span>
+<span><span class="co">#&gt; 1 KAPTERIAN LP            45043        7931       56088 N      </span></span>
+<span><span class="co">#&gt; 2 BOELE     IND           46815        6142       56114 Y</span></span></code></pre></div>
+<p>On preferences. In Bradfield, on Sydney’s north shore, the Liberal Gisele Kapterian was 12,367 votes ahead on first preferences. Once the votes for the other 6 candidates had passed to the voters’ next choices, the independent Nicolette Boele won by 26, the closest result in the country. Boele led by 1,772 among votes cast in person at polling places, and Kapterian by 1,789 among postal votes. In 15 of the 150 seats the winner was not the candidate with the most first preferences.</p>
+</div>
+<div class="section level3">
+<h3 id="id_5-where-did-those-votes-come-from">5. Where did those votes come from?<a class="anchor" aria-label="anchor" href="#id_5-where-did-those-votes-come-from"></a>
+</h3>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">booths</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="reference/get_tcp_by_booth.html">get_tcp_by_booth</a></span><span class="op">(</span><span class="fl">2025</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Bradfield"</span><span class="op">)</span></span>
+<span><span class="va">votes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">booths</span><span class="op">$</span><span class="va">ordinaryvotes</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">booths</span><span class="op">$</span><span class="va">pollingplaceid</span>, <span class="va">booths</span><span class="op">$</span><span class="va">surname</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="reference/get_referendum_result.html">get_referendum_result</a></span><span class="op">(</span><span class="fl">2023</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"state"</span>, <span class="st">"yes_pct"</span>, <span class="st">"no_pct"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; # A tibble: 9 × 3</span></span>
-<span><span class="co">#&gt;   state    yes_pct no_pct</span></span>
-<span><span class="co">#&gt;   &lt;chr&gt;      &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 NSW         41.0   59.0</span></span>
-<span><span class="co">#&gt; 2 VIC         45.8   54.2</span></span>
-<span><span class="co">#&gt; 3 QLD         31.8   68.2</span></span>
-<span><span class="co">#&gt; 4 SA          35.8   64.2</span></span>
-<span><span class="co">#&gt; 5 WA          36.7   63.3</span></span>
-<span><span class="co">#&gt; 6 TAS         41.1   58.9</span></span>
-<span><span class="co">#&gt; 7 NT          39.7   60.3</span></span>
-<span><span class="co">#&gt; 8 ACT         61.3   38.7</span></span>
-<span><span class="co">#&gt; 9 National    39.9   60.1</span></span></code></pre></div>
+<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_polling_places.html">get_polling_places</a></span><span class="op">(</span><span class="fl">2025</span>, division <span class="op">=</span> <span class="st">"Bradfield"</span><span class="op">)</span></span>
+<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">places</span>, <span class="va">votes</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">places</span><span class="op">$</span><span class="va">pollingplaceid</span><span class="op">)</span>, <span class="op">]</span><span class="op">)</span></span>
+<span><span class="co"># Leave out hospital teams, which have no coordinates, and places south of the seat</span></span>
+<span><span class="va">places</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">places</span>, <span class="va">latitude</span> <span class="op">&gt;</span> <span class="op">-</span><span class="fl">33.83</span> <span class="op">&amp;</span> <span class="va">latitude</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">33.69</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ahead</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Kapterian"</span>, <span class="st">"Tied"</span>, <span class="st">"Boele"</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sign.html" class="external-link">sign</a></span><span class="op">(</span><span class="va">places</span><span class="op">$</span><span class="va">BOELE</span> <span class="op">-</span> <span class="va">places</span><span class="op">$</span><span class="va">KAPTERIAN</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Boele <span class="op">=</span> <span class="st">"#1b8a83"</span>, Kapterian <span class="op">=</span> <span class="st">"#1f4e79"</span>, Tied <span class="op">=</span> <span class="st">"grey60"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">2.5</span>, <span class="fl">1</span><span class="op">)</span>, las <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"l"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">places</span><span class="op">$</span><span class="va">longitude</span>, <span class="va">places</span><span class="op">$</span><span class="va">latitude</span>, asp <span class="op">=</span> <span class="fl">1.2</span>, pch <span class="op">=</span> <span class="fl">21</span>, col <span class="op">=</span> <span class="st">"white"</span>, bg <span class="op">=</span> <span class="va">colours</span><span class="op">[</span><span class="va">ahead</span><span class="op">]</span>,</span>
+<span>     cex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">places</span><span class="op">$</span><span class="va">BOELE</span> <span class="op">+</span> <span class="va">places</span><span class="op">$</span><span class="va">KAPTERIAN</span><span class="op">)</span> <span class="op">/</span> <span class="fl">14</span>, xlab <span class="op">=</span> <span class="st">"Longitude"</span>, ylab <span class="op">=</span> <span class="st">""</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/mtext.html" class="external-link">mtext</a></span><span class="op">(</span><span class="st">"Latitude"</span>, side <span class="op">=</span> <span class="fl">2</span>, line <span class="op">=</span> <span class="fl">4</span>, las <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">151.095</span>, <span class="fl">151.169</span>, <span class="fl">151.165</span>, <span class="fl">151.212</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">33.7105</span>, <span class="op">-</span><span class="fl">33.7305</span>, <span class="op">-</span><span class="fl">33.7495</span>, <span class="op">-</span><span class="fl">33.796</span><span class="op">)</span>,</span>
+<span>     <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Wahroonga"</span>, <span class="st">"St Ives"</span>, <span class="st">"Gordon"</span>, <span class="st">"Willoughby"</span><span class="op">)</span>, adj <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">colours</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">21</span>, pt.bg <span class="op">=</span> <span class="va">colours</span>, col <span class="op">=</span> <span class="st">"white"</span>, pt.cex <span class="op">=</span> <span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/title.html" class="external-link">title</a></span><span class="op">(</span><span class="st">"Who led at each polling place in Bradfield, 2025"</span>, adj <span class="op">=</span> <span class="fl">0</span>, font.main <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-map-1.png" alt="Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there, with one tie. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."></p>
+<p>Each circle is a polling place, sized by its votes. The largest are early voting centres. Boele led at 30 of the 34 places from Gordon southwards, and Kapterian at 13 of the 21 to the north, where one more was a tie. Postal votes are not on the map: they belong to the seat as a whole, not to any polling place.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="functions">Functions<a class="anchor" aria-label="anchor" href="#functions"></a>
 </h2>
+<div class="section level3">
+<h3 id="results-by-seat">Results by seat<a class="anchor" aria-label="anchor" href="#results-by-seat"></a>
+</h3>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -164,126 +239,184 @@
 </colgroup>
 <thead><tr>
 <th>Function</th>
-<th>Returns</th>
+<th>Description</th>
 </tr></thead>
 <tbody>
 <tr>
-<td>
-<code><a href="reference/get_fp.html">get_fp()</a></code>, <code><a href="reference/get_tcp.html">get_tcp()</a></code>, <code><a href="reference/get_tpp.html">get_tpp()</a></code>
-</td>
-<td>First preference, two-candidate and two-party votes by division</td>
+<td><code><a href="reference/get_fp.html">get_fp()</a></code></td>
+<td>First preference votes for every candidate, by type of vote</td>
 </tr>
 <tr>
-<td><code><a href="reference/get_dop.html">get_dop()</a></code></td>
-<td>Every count of the distribution of preferences</td>
+<td><code><a href="reference/get_tcp.html">get_tcp()</a></code></td>
+<td>Votes for the last two candidates, which decide the seat</td>
+</tr>
+<tr>
+<td><code><a href="reference/get_tpp.html">get_tpp()</a></code></td>
+<td>Votes for Labor and for the Coalition, with the swing</td>
 </tr>
 <tr>
 <td><code><a href="reference/get_swing.html">get_swing()</a></code></td>
-<td>Change between any two elections, and seats that changed hands</td>
+<td>The change between any two elections, and the seats that changed hands</td>
 </tr>
 <tr>
-<td>
-<code><a href="reference/get_members_elected.html">get_members_elected()</a></code>, <code><a href="reference/get_candidates.html">get_candidates()</a></code>
-</td>
-<td>Who won and who stood</td>
+<td><code><a href="reference/get_members_elected.html">get_members_elected()</a></code></td>
+<td>Who won</td>
 </tr>
 <tr>
-<td>
-<code><a href="reference/get_fp_by_booth.html">get_fp_by_booth()</a></code>, <code><a href="reference/get_tcp_by_booth.html">get_tcp_by_booth()</a></code>, <code><a href="reference/get_tpp_by_booth.html">get_tpp_by_booth()</a></code>
-</td>
-<td>Votes by polling place</td>
+<td><code><a href="reference/get_candidates.html">get_candidates()</a></code></td>
+<td>Who stood, for the House or the Senate</td>
 </tr>
 <tr>
-<td><code><a href="reference/get_polling_places.html">get_polling_places()</a></code></td>
-<td>Address and coordinates of each polling place</td>
-</tr>
-<tr>
-<td>
-<code><a href="reference/get_enrolment.html">get_enrolment()</a></code>, <code><a href="reference/get_turnout.html">get_turnout()</a></code>
-</td>
-<td>Voters by division</td>
-</tr>
-<tr>
-<td>
-<code><a href="reference/get_senate.html">get_senate()</a></code>, <code><a href="reference/get_senators_elected.html">get_senators_elected()</a></code>
-</td>
-<td>Senate votes and winners</td>
-</tr>
-<tr>
-<td><code><a href="reference/get_by_election_result.html">get_by_election_result()</a></code></td>
-<td>Official result of a by-election</td>
-</tr>
-<tr>
-<td>
-<code><a href="reference/get_by_election_fp.html">get_by_election_fp()</a></code>, <code><a href="reference/get_by_election_tcp.html">get_by_election_tcp()</a></code>, <code><a href="reference/get_by_election_tpp.html">get_by_election_tpp()</a></code>, <code><a href="reference/get_by_election_candidates.html">get_by_election_candidates()</a></code>
-</td>
-<td>By-election votes by polling place, and candidates</td>
-</tr>
-<tr>
-<td><code><a href="reference/get_referendum_result.html">get_referendum_result()</a></code></td>
-<td>Official result of the referendum</td>
-</tr>
-<tr>
-<td>
-<code><a href="reference/get_referendum_by_booth.html">get_referendum_by_booth()</a></code>, <code><a href="reference/get_referendum_turnout.html">get_referendum_turnout()</a></code>
-</td>
-<td>Referendum votes by polling place, and turnout</td>
-</tr>
-<tr>
-<td>
-<code><a href="reference/list_elections.html">list_elections()</a></code>, <code><a href="reference/list_by_elections.html">list_by_elections()</a></code>, <code><a href="reference/list_referendums.html">list_referendums()</a></code>
-</td>
-<td>What is covered</td>
+<td><code><a href="reference/get_turnout.html">get_turnout()</a></code></td>
+<td>How many were enrolled and how many voted</td>
 </tr>
 </tbody>
 </table>
-<p>The <a href="https://charlescoverdale.github.io/readaec/articles/richmond-example.html">Richmond article</a> works through one seat from its first preferences to a map of its polling places.</p>
 </div>
-<div class="section level2">
-<h2 id="before-you-use-the-numbers">Before you use the numbers<a class="anchor" aria-label="anchor" href="#before-you-use-the-numbers"></a>
-</h2>
+<div class="section level3">
+<h3 id="results-by-polling-place">Results by polling place<a class="anchor" aria-label="anchor" href="#results-by-polling-place"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Function</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code><a href="reference/get_fp_by_booth.html">get_fp_by_booth()</a></code></td>
+<td>First preference votes, for all states or some</td>
+</tr>
+<tr>
+<td><code><a href="reference/get_tcp_by_booth.html">get_tcp_by_booth()</a></code></td>
+<td>Votes for the last two candidates</td>
+</tr>
+<tr>
+<td><code><a href="reference/get_tpp_by_booth.html">get_tpp_by_booth()</a></code></td>
+<td>Votes for Labor and for the Coalition, with the swing</td>
+</tr>
+<tr>
+<td><code><a href="reference/get_polling_places.html">get_polling_places()</a></code></td>
+<td>Name, address and coordinates</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="elections-covered-and-saved-files">Elections covered and saved files<a class="anchor" aria-label="anchor" href="#elections-covered-and-saved-files"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Function</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code><a href="reference/list_elections.html">list_elections()</a></code></td>
+<td>The elections, their dates and the AEC’s numbers for them</td>
+</tr>
+<tr>
+<td><code><a href="reference/clear_cache.html">clear_cache()</a></code></td>
+<td>Delete the saved files</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="good-to-know">Good to know<a class="anchor" aria-label="anchor" href="#good-to-know"></a>
+</h3>
 <ul>
 <li>
-<strong>Polling places hold about four votes in five.</strong> Postal, absent and other declaration votes belong to no polling place. Use the division tables for totals.</li>
+<strong>When the AEC’s results site is down</strong>, as it was in late December 2026, every file turns into the AEC’s home page. <code>readaec</code> notices, and never saves that page. If you have a saved copy of the file, it is used, however old, with a warning that gives its date. If not, you get an error that says what could not be downloaded. The Internet Archive has copies of most files, and this line reads them instead: <code>options(readaec.base_url = "https://web.archive.org/web/2026id_/https://results.aec.gov.au")</code>
+</li>
 <li>
-<strong>Leave out informal votes</strong> before working out a share: <code>subset(get_fp(2025), formal)</code>.</li>
+<strong>Files are saved</strong> in <code>tools::R_user_dir("readaec", "cache")</code> and downloaded again after 30 days. During a count, <code>refresh = TRUE</code> gets the latest. <code><a href="reference/readaec-package.html">?readaec</a></code> has the settings</li>
 <li>
-<strong>Two-party is not two-candidate.</strong> <code><a href="reference/get_tpp.html">get_tpp()</a></code> is Labor against the Coalition everywhere. The seat goes to whoever leads <code><a href="reference/get_tcp.html">get_tcp()</a></code>.</li>
+<strong>Polling places hold about 80 per cent of the vote</strong> in 2025. Postal, absent and other declaration votes are counted for the whole seat, so use <code><a href="reference/get_fp.html">get_fp()</a></code>, <code><a href="reference/get_tcp.html">get_tcp()</a></code> and <code><a href="reference/get_tpp.html">get_tpp()</a></code> for totals</li>
 <li>
-<strong>Boundaries move.</strong> A division can keep its name while many of its voters change. See <code><a href="reference/get_swing.html">?get_swing</a></code>.</li>
+<strong>Leave out informal votes</strong> before working out a share: <code>subset(get_fp(2025), formal)</code>
+</li>
 <li>
-<strong>Western Australia’s 2013 Senate result was void.</strong> Use <code>get_senate(2014)</code> for the election that replaced it.</li>
+<strong>A two-party lead is not a win.</strong> <code><a href="reference/get_tpp.html">get_tpp()</a></code> sets Labor against the Coalition even in seats that an independent or the Greens won. The winner is in <code><a href="reference/get_members_elected.html">get_members_elected()</a></code>
+</li>
+<li>
+<strong>By-elections are not included.</strong> Members elected are those chosen on the day of the general election</li>
+<li>
+<strong>2004 has less.</strong> Polling places have no coordinates, and the files do not say who held each seat before</li>
+</ul>
+</div>
+</div>
+<div class="section level2">
+<h2 id="academic-references">Academic references<a class="anchor" aria-label="anchor" href="#academic-references"></a>
+</h2>
+<ul>
+<li>Goot, M. (2016). The transformation of Australian electoral analysis: the two-party preferred vote, origins, impacts, and critics. <em>Australian Journal of Politics &amp; History</em>, 62(1), 59-86. <a href="https://doi.org/10.1111/ajph.12208" class="external-link">doi:10.1111/ajph.12208</a>. Where the two-party vote comes from, how it changed the way elections are read, and the criticisms made of it.</li>
+<li>Hayman, P. and Sheppard, J. (2026). Independents and minor parties. In <em>Landslide: The 2025 Australian Federal Election</em>, 321-339. ANU Press. <a href="https://doi.org/10.22459/l.2026.15" class="external-link">doi:10.22459/l.2026.15</a>. How candidates outside the major parties fared in 2025, and how they shaped the campaign.</li>
+<li>Forbes, J., Cook, D. and Hyndman, R. J. (2020). Spatial modelling of the two-party preferred vote in Australian federal elections: 2001-2016. <em>Australian &amp; New Zealand Journal of Statistics</em>, 62(2), 168-185. <a href="https://doi.org/10.1111/anzs.12292" class="external-link">doi:10.1111/anzs.12292</a>. Which features of a seat’s population go with its two-party vote, allowing for neighbouring seats being alike.</li>
+<li>Fowler, A. (2013). Electoral and policy consequences of voter turnout: evidence from compulsory voting in Australia. <em>Quarterly Journal of Political Science</em>, 8(2), 159-182. <a href="https://doi.org/10.1561/100.00012055" class="external-link">doi:10.1561/100.00012055</a>. Finds that making voting compulsory raised turnout and Labor’s share of the vote.</li>
 </ul>
 </div>
 <div class="section level2">
-<h2 id="saved-files">Saved files<a class="anchor" aria-label="anchor" href="#saved-files"></a>
+<h2 id="related-packages">Related packages<a class="anchor" aria-label="anchor" href="#related-packages"></a>
 </h2>
-<p>Files are saved on your computer on first use and downloaded again after 30 days. Pass <code>refresh = TRUE</code> for a new copy during a count. <code><a href="reference/clear_cache.html">clear_cache()</a></code> deletes them.</p>
-<p>The AEC sometimes takes its results site offline, as it did in late December 2026. <code><a href="reference/readaec-package.html">?readaec</a></code> explains how to read from the Internet Archive’s copies in the meantime.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Package</th>
+<th>What it adds</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://CRAN.R-project.org/package=ausPH" class="external-link">ausPH</a></td>
+<td>Members, ministers, parties and two-candidate results from the Parliamentary Handbook</td>
+</tr>
+<tr>
+<td><a href="https://github.com/politica-ai/scgElectionsAU" class="external-link">scgElectionsAU</a></td>
+<td>More of the AEC’s files: Senate, by-elections, the 2023 referendum, flows of preferences and donations</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jforbes14/eechidna" class="external-link">eechidna</a></td>
+<td>Results from 2001 to 2022 with census data for each seat</td>
+</tr>
+<tr>
+<td><a href="https://github.com/runapp-aus/strayr" class="external-link">strayr</a></td>
+<td>Boundaries of electoral divisions, from the Australian Bureau of Statistics, for maps</td>
+</tr>
+<tr>
+<td><a href="https://CRAN.R-project.org/package=ozmaps" class="external-link">ozmaps</a></td>
+<td>Simplified maps of Australia, including electoral divisions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/charlescoverdale/scrutineer" class="external-link">scrutineer</a></td>
+<td>Contests between three or four candidates, and margins that allow for them</td>
+</tr>
+<tr>
+<td><a href="https://github.com/charlescoverdale/ausbudget" class="external-link">ausbudget</a></td>
+<td>Australian Government budget papers as tables</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
-<h2 id="related-projects">Related projects<a class="anchor" aria-label="anchor" href="#related-projects"></a>
+<h2 id="licence">Licence<a class="anchor" aria-label="anchor" href="#licence"></a>
 </h2>
-<ul>
-<li>
-<a href="https://github.com/jforbes14/eechidna" class="external-link">eechidna</a>: House results from 2001 to 2022 with census data for each division. It was archived from CRAN in October 2023 and can be installed from GitHub.</li>
-<li>
-<a href="https://www.aec.gov.au/elections/federal_elections/Stats_CDRom.htm" class="external-link">AEC statistics files</a>: results for 1993, 1996, 1998 and 2001.</li>
-<li>
-<a href="http://psephos.adam-carr.net/" class="external-link">Psephos</a>: Adam Carr’s archive of federal results since 1901, as text pages.</li>
-<li>
-<a href="https://pappubahry.com/pseph/aus_stats/data/" class="external-link">David Barry’s dataset</a>: House results from 1901 to 2019 in one format, with estimates of two-party votes for early elections.</li>
-<li>
-<a href="https://www.tallyroom.com.au/data" class="external-link">The Tally Room</a>: Ben Raue’s datasets for state, territory, council and New Zealand elections. The latest are free and older ones are for subscribers.</li>
-<li>
-<a href="https://github.com/charlescoverdale/scrutineer" class="external-link">scrutineer</a>: works out preference flows and margins from <code><a href="reference/get_dop.html">get_dop()</a></code>.</li>
-</ul>
+<p>The package is under the MIT licence. The results are the AEC’s, published under the <a href="https://www.aec.gov.au/footer/Copyright.htm" class="external-link">Creative Commons Attribution 4.0 International Licence</a>. The AEC asks to be credited as “© Commonwealth of Australia” with the year. This package is not connected with the AEC or endorsed by it.</p>
+<p>Please report problems at <a href="https://github.com/charlescoverdale/readaec/issues" class="external-link">GitHub Issues</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+<h2 id="keywords">Keywords<a class="anchor" aria-label="anchor" href="#keywords"></a>
 </h2>
-<p>Results are © Commonwealth of Australia (Australian Electoral Commission), published under the <a href="https://www.aec.gov.au/footer/Copyright.htm" class="external-link">Creative Commons Attribution 4.0 International Licence</a>. This package is not connected with the AEC or endorsed by it.</p>
-<p>Please report problems at <a href="https://github.com/charlescoverdale/readaec/issues" class="external-link uri">https://github.com/charlescoverdale/readaec/issues</a>.</p>
+<p>Australia, federal election, Australian Electoral Commission, AEC, House of Representatives, first preferences, two-party preferred, two-candidate preferred, polling places, swing, turnout</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

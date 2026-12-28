@@ -24,26 +24,15 @@ get_turnout(year, refresh = FALSE)
 ## Value
 
 A tibble with one row per division: `division_id`, `division`, `state`,
-`enrolment`, `turnout` (people who voted), `turnoutpercentage`,
-`turnoutswing` (change in turnout since the election before, in
-percentage points) and `year`.
+`enrolment` (people on the roll), `turnout` (people who voted),
+`turnoutpercentage`, `turnoutswing` (change in turnout since the
+election before, in percentage points) and `year`.
 
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  get_turnout(2022)
-})
-#> Downloading HouseTurnoutByDivisionDownload-27966.csv from the AEC.
-#> Error : Could not download HouseTurnoutByDivisionDownload-27966.csv from the
-#> AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTurnoutByDivisionDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+turnout <- get_turnout(2022)
+head(turnout[order(turnout$turnoutpercentage), ])
+}
 ```

@@ -41,19 +41,8 @@ for division totals.
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  get_tcp_by_booth(2022)
-})
-#> Downloading HouseTcpByCandidateByPollingPlaceDownload-27966.csv from the AEC.
-#> Error : Could not download HouseTcpByCandidateByPollingPlaceDownload-27966.csv
-#> from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTcpByCandidateByPollingPlaceDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+booths <- get_tcp_by_booth(2022)
+subset(booths, division == "Kooyong")
+}
 ```

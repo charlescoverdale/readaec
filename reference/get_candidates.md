@@ -1,12 +1,18 @@
-# Get all candidates for an election
+# Get everyone who stood at an election
 
-Get all candidates for an election
+Get everyone who stood at an election
 
 ## Usage
 
 ``` r
 get_candidates(year, chamber = "house", refresh = FALSE)
 ```
+
+## Source
+
+The AEC's notice of 20 February 2014,
+<https://www.aec.gov.au/media/media-releases/2014/02-20.htm>, for the
+void result.
 
 ## Arguments
 
@@ -38,22 +44,22 @@ the codes of
 not the few this file has of its own, such as `"GVIC"` for the Greens in
 Victoria.
 
+## Western Australia's senators in 2013
+
+The Senate result for Western Australia at the 2013 election was
+declared void in February 2014, and voters went back to the polls on 5
+April. In the AEC's 2013 file `elected` still marks the winners of the
+void election. Use `year = 2014` for the election that replaced it,
+which has rows for Western Australia only.
+
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  get_candidates(2022)
-  get_candidates(2022, chamber = "senate")
-})
-#> Downloading HouseCandidatesDownload-27966.csv from the AEC.
-#> Error : Could not download HouseCandidatesDownload-27966.csv from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseCandidatesDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+house <- get_candidates(2022)
+subset(house, division == "Kooyong")
+
+senate <- get_candidates(2022, chamber = "senate")
+subset(senate, elected == "Y" & state == "ACT")
+}
 ```

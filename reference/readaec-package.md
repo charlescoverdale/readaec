@@ -1,9 +1,8 @@
 # readaec: Australian federal election results
 
-Downloads results from the Australian Electoral Commission (AEC) and
-returns them as tables with the same column names for every election:
-the House of Representatives and Senate from 2004, by-elections from
-2008 and the 2023 referendum.
+Downloads House of Representatives results from the Australian Electoral
+Commission (AEC) and returns them as tables with the same columns for
+every election since 2004.
 
 ## Source
 
@@ -19,16 +18,16 @@ The columns that say where and who have one name in every table:
 `state`, `division`, `division_id`, `pollingplace`, `pollingplaceid`,
 `candidateid`, `surname`, `given_name`, `party` and `party_name`. So
 tables can be stacked across elections or joined to each other. The AEC
-gives candidates new numbers at each election, and gives some divisions
-a new number when their boundaries change, so join on numbers within an
-election and on names across them.
+gives most candidates a new number at each election, and some divisions
+a new number when their boundaries or name change. So join on numbers
+within an election and on names across them.
 
 ## When the AEC's results site is offline
 
 The AEC sometimes takes its results site offline and sends every visitor
 to its home page, as it did in late December 2026. The functions then
 use a copy saved earlier, however old, and say so. Without one they stop
-with an error.
+with an error, and nothing is saved.
 
 The Internet Archive holds copies of most of the files. To read from
 there instead:

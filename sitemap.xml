@@ -1,29 +1,15 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://charlescoverdale.github.io/readaec/404.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/LICENSE-text.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/articles/index.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/articles/richmond-example.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/authors.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/index.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/news/index.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/clear_cache.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_candidates.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_fp.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_result.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_tcp.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_by_election_tpp.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_candidates.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_dop.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_enrolment.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_fp.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_fp_by_booth.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_members_elected.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_polling_places.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_by_booth.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_result.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_referendum_turnout.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_senate.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/get_senators_elected.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_swing.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_tcp.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_tcp_by_booth.html</loc></url>
@@ -31,9 +17,7 @@
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/get_turnout.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/index.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/list_by_elections.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/list_elections.html</loc></url>
-<url><loc>https://charlescoverdale.github.io/readaec/reference/list_referendums.html</loc></url>
 <url><loc>https://charlescoverdale.github.io/readaec/reference/readaec-package.html</loc></url>
 </urlset>
 

@@ -32,7 +32,8 @@ division:
 
 - candidateid, surname, given_name, ballotposition:
 
-  The candidate. The AEC gives candidates new numbers at each election.
+  The candidate. Most people who stand again get a new number, so do not
+  match candidates between elections by `candidateid`.
 
 - elected, historicelected:
 
@@ -84,22 +85,10 @@ vote: `subset(get_fp(2025), formal)`.
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  fp <- subset(get_fp(2022), formal)
-  # Labor's share of the national vote
-  100 * sum(fp$total_votes[fp$party %in% "ALP"]) / sum(fp$total_votes)
-})
-#> Downloading HouseFirstPrefsByCandidateByVoteTypeDownload-27966.csv from the
-#> AEC.
-#> Error : Could not download
-#> HouseFirstPrefsByCandidateByVoteTypeDownload-27966.csv from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseFirstPrefsByCandidateByVoteTypeDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+fp <- subset(get_fp(2022), formal)
+
+# Labor's share of the national vote
+100 * sum(fp$total_votes[fp$party == "ALP"]) / sum(fp$total_votes)
+}
 ```

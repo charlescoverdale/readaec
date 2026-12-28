@@ -39,7 +39,9 @@ A tibble with one row per polling place:
 
   Swing to Labor in percentage points since the last election. Missing
   where the AEC has no earlier result for the polling place, such as a
-  new one.
+  new one. The file does not say which those are: it gives the whole
+  share as the swing. That also happens where the side had no votes at
+  all last time, so a few very small places are missing too.
 
 - year:
 
@@ -59,19 +61,8 @@ for division totals.
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  get_tpp_by_booth(2022)
-})
-#> Downloading HouseTppByPollingPlaceDownload-27966.csv from the AEC.
-#> Error : Could not download HouseTppByPollingPlaceDownload-27966.csv from the
-#> AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTppByPollingPlaceDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+booths <- get_tpp_by_booth(2022)
+subset(booths, division == "Bean")
+}
 ```

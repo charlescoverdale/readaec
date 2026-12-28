@@ -71,20 +71,10 @@ Nicholls in 2025).
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  tpp <- get_tpp(2022)
-  # The national result
-  100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
-})
-#> Downloading HouseTppByDivisionDownload-27966.csv from the AEC.
-#> Error : Could not download HouseTppByDivisionDownload-27966.csv from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/HouseTppByDivisionDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+tpp <- get_tpp(2022)
+
+# The national result
+100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+}
 ```

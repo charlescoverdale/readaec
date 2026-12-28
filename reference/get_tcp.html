@@ -18,10 +18,6 @@ all the others are passed on. The one with more votes wins the seat."></head><bo
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/richmond-example.html">Richmond: a safe seat in a three-horse race</a></li>
-  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -35,7 +31,7 @@ all the others are passed on. The one with more votes wins the seat."></head><bo
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Get two-candidate preferred votes by division</h1>
-      <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/readaec/blob/main/R/house.R" class="external-link"><code>R/house.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/charlescoverdale/readaec/blob/main/R/divisions.R" class="external-link"><code>R/divisions.R</code></a></small>
       <div class="d-none name"><code>get_tcp.Rd</code></div>
     </div>
 
@@ -72,21 +68,9 @@ can appear as the swing.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">op</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>readaec.cache_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"readaec"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="op">{</span></span></span>
-<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu">get_tcp</span><span class="op">(</span><span class="fl">2022</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Kooyong"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading HouseTcpByCandidateByVoteTypeDownload-27966.csv from the AEC.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Error : Could not download HouseTcpByCandidateByVoteTypeDownload-27966.csv from</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> the AEC.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BB0000;">✖</span> The AEC refused the request (HTTP 403). It turns away some networks,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   including GitHub's servers.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Try again later. If the AEC's results site stays offline, see `?readaec`.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Address:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #0000BB; font-style: italic;">&lt;https://results.aec.gov.au/27966/Website/Downloads/HouseTcpByCandidateByVoteTypeDownload-27966.csv&gt;</span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive()</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu">get_tcp</span><span class="op">(</span><span class="fl">2022</span><span class="op">)</span>, <span class="va">division</span> <span class="op">==</span> <span class="st">"Kooyong"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -17,8 +17,8 @@ get_polling_places(year, division = NULL, refresh = FALSE)
 
 - division:
 
-  One or more division names, such as `"Kooyong"`. `NULL`, the default,
-  gives every division.
+  One or more division names, such as `"Kooyong"`, in capitals or not.
+  `NULL`, the default, gives every division.
 
 - refresh:
 
@@ -48,18 +48,7 @@ Most mobile teams have no coordinates. In 2004 nothing does.
 ## Examples
 
 ``` r
-# \donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  get_polling_places(2022, division = c("Kooyong", "Higgins"))
-})
-#> Downloading GeneralPollingPlacesDownload-27966.csv from the AEC.
-#> Error : Could not download GeneralPollingPlacesDownload-27966.csv from the AEC.
-#> ✖ The AEC refused the request (HTTP 403). It turns away some networks,
-#>   including GitHub's servers.
-#> ℹ Try again later. If the AEC's results site stays offline, see `?readaec`.
-#> ℹ Address:
-#>   <https://results.aec.gov.au/27966/Website/Downloads/GeneralPollingPlacesDownload-27966.csv>
-options(op)
-# }
+if (FALSE) { # interactive()
+get_polling_places(2022, division = c("Kooyong", "Higgins"))
+}
 ```
