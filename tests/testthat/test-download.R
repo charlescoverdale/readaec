@@ -71,6 +71,9 @@ failures <- list(
   "a refusal" = list(function(req) httr2::response(403L), "refused"),
   "a broken server" = list(function(req) httr2::response(500L), "HTTP 500"),
   "an empty reply" = list(function(req) httr2::response(200L), "empty reply"),
+  "half a file" = list(
+    function(req) httr2::response(200L, body = charToRaw(paste(c(new_text, "3,Ne"), collapse = "\n"))), "cut short"
+  ),
   "column names and no rows" = list(function(req) reply(new_text[1:2]), "no rows"),
   "some other text" = list(function(req) reply("{\"error\": 5}", "{sorry}"), "not one of the AEC's tables"),
   "a lost connection" = list(

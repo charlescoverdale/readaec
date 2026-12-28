@@ -142,6 +142,11 @@ aec_ask <- function(url) {
   }
   body <- httr2::resp_body_raw(resp)
   wrong <- aec_not_a_table(body)
+  # Every AEC file ends with a new line. readr would drop half a line at the end
+  # without a word, and totals would be too small
+  if (is.null(wrong) && body[length(body)] != as.raw(0x0a)) {
+    wrong <- "The file was cut short: its last line is not complete."
+  }
   if (is.null(wrong)) body else list(missing = FALSE, reason = wrong)
 }
 

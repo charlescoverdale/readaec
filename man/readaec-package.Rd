@@ -21,9 +21,9 @@ election since 2004.
 The columns that say where and who have one name in every table: \code{state},
 \code{division}, \code{division_id}, \code{pollingplace}, \code{pollingplaceid}, \code{candidateid},
 \code{surname}, \code{given_name}, \code{party} and \code{party_name}. So tables can be stacked
-across elections or joined to each other. The AEC gives candidates new numbers
-at each election, and gives some divisions a new number when their boundaries
-change, so join on numbers within an election and on names across them.
+across elections or joined to each other. The AEC gives most candidates a new
+number at each election, and some divisions a new number when their boundaries
+or name change. So join on numbers within an election and on names across them.
 }
 
 \section{When the AEC's results site is offline}{

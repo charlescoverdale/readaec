@@ -17,8 +17,9 @@ A tibble with one row per candidate and one for informal votes in
 each division:
 \item{state, division_id, division}{The division, with the AEC's number for
 it.}
-\item{candidateid, surname, given_name, ballotposition}{The candidate. The
-AEC gives candidates new numbers at each election.}
+\item{candidateid, surname, given_name, ballotposition}{The candidate. Most
+people who stand again get a new number, so do not match candidates between
+elections by \code{candidateid}.}
 \item{elected, historicelected}{\code{"Y"} if the candidate won, and if they
 held the seat going into the election, otherwise \code{"N"}. The 2004 files do
 not say who held the seat, so \code{historicelected} is missing there.}

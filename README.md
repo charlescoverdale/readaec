@@ -68,21 +68,29 @@ tpp <- read.csv(paste0(site, "HouseTppByDivisionDownload-31496.csv"), skip = 1)
 tpp <- get_tpp(2025)
 ```
 
-Two other packages cover federal elections, and each is the better
-choice for its own question:
+Other packages cover federal elections too, and each of these is the
+better choice for its own question:
 
 - [ausPH](https://CRAN.R-project.org/package=ausPH), by Pat Leslie,
   reads the Parliamentary Handbook. It has the two-candidate result in
   every seat since 1919, and the careers of everyone who has sat in
   parliament. It has no first preferences, two-party votes or polling
   places
+- [scgElectionsAU](https://github.com/politica-ai/scgElectionsAU), by
+  Sarah Gall, downloads many more of the AEC’s files: the Senate,
+  by-elections, the 2023 referendum, flows of preferences and political
+  donations. It is on GitHub, not on CRAN, and leaves the direction of
+  the swing and the codes for parties as they are in the files
 - [eechidna](https://github.com/jforbes14/eechidna), by Jeremy Forbes
   and co-authors, bundles results from 2001 to 2022 with census data for
   each seat. It left CRAN in October 2023 and can be installed from
   GitHub
 
-`readaec` reads the AEC’s own files, so it has every type of count,
-every polling place, and the latest election.
+`readaec` covers the House of Representatives, plus the list of
+candidates for the Senate. For the House it has every type of count and
+every polling place, and does the matching up: one direction for the
+swing, one code for each party, and seats followed through changes of
+name.
 
 ## Installation
 
@@ -173,7 +181,7 @@ swing[swing$division %in% c("Braddon", "Riverina", "Melbourne"), columns]
 `aec_alp_swing` is the AEC’s figure, which allows for new boundaries.
 Braddon, in Tasmania, moved the most, and both agree. In Riverina the
 plain change says that Labor gained 2.2 points, when on the same
-boundaries it lost 2.9. The two disagree about the direction in 9 seats.
+boundaries it lost 2.9. The two disagree about the direction in 8 seats.
 
 ### 4. How can the runner-up win?
 
@@ -213,28 +221,28 @@ votes <- tapply(booths$ordinaryvotes, list(booths$pollingplaceid, booths$surname
 
 places <- get_polling_places(2025, division = "Bradfield")
 places <- cbind(places, votes[as.character(places$pollingplaceid), ])
-# Leave out hospital teams, which have no coordinates, and early voting centres in the city
+# Leave out hospital teams, which have no coordinates, and places south of the seat
 places <- subset(places, latitude > -33.83 & latitude < -33.69)
 
-ahead <- ifelse(places$BOELE > places$KAPTERIAN, "Boele", "Kapterian")
-colours <- c(Boele = "#1b8a83", Kapterian = "#1f4e79")
+ahead <- c("Kapterian", "Tied", "Boele")[2 + sign(places$BOELE - places$KAPTERIAN)]
+colours <- c(Boele = "#1b8a83", Kapterian = "#1f4e79", Tied = "grey60")
 par(mar = c(4, 5, 2.5, 1), las = 1, bty = "l")
 plot(places$longitude, places$latitude, asp = 1.2, pch = 21, col = "white", bg = colours[ahead],
      cex = sqrt(places$BOELE + places$KAPTERIAN) / 14, xlab = "Longitude", ylab = "")
 mtext("Latitude", side = 2, line = 4, las = 0)
-text(c(151.135, 151.169, 151.165, 151.212), c(-33.704, -33.7305, -33.7495, -33.796),
-     c("Turramurra", "St Ives", "Gordon", "Willoughby"), adj = 0)
+text(c(151.095, 151.169, 151.165, 151.212), c(-33.7105, -33.7305, -33.7495, -33.796),
+     c("Wahroonga", "St Ives", "Gordon", "Willoughby"), adj = 0)
 legend("topright", names(colours), pch = 21, pt.bg = colours, col = "white", pt.cex = 2, bty = "n")
 title("Who led at each polling place in Bradfield, 2025", adj = 0, font.main = 1)
 ```
 
-<img src="man/figures/README-map-1.png" alt="Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."  />
+<img src="man/figures/README-map-1.png" alt="Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there, with one tie. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."  />
 
 Each circle is a polling place, sized by its votes. The largest are
 early voting centres. Boele led at 30 of the 34 places from Gordon
-southwards, and Kapterian at 14 of the 21 to the north. Postal votes are
-not on the map: they belong to the seat as a whole, not to any polling
-place.
+southwards, and Kapterian at 13 of the 21 to the north, where one more
+was a tie. Postal votes are not on the map: they belong to the seat as a
+whole, not to any polling place.
 
 ## Functions
 
@@ -322,6 +330,7 @@ place.
 | Package | What it adds |
 |----|----|
 | [ausPH](https://CRAN.R-project.org/package=ausPH) | Members, ministers, parties and two-candidate results from the Parliamentary Handbook |
+| [scgElectionsAU](https://github.com/politica-ai/scgElectionsAU) | More of the AEC’s files: Senate, by-elections, the 2023 referendum, flows of preferences and donations |
 | [eechidna](https://github.com/jforbes14/eechidna) | Results from 2001 to 2022 with census data for each seat |
 | [strayr](https://github.com/runapp-aus/strayr) | Boundaries of electoral divisions, from the Australian Bureau of Statistics, for maps |
 | [ozmaps](https://CRAN.R-project.org/package=ozmaps) | Simplified maps of Australia, including electoral divisions |

@@ -33,7 +33,7 @@ These faults are in version 0.2.1:
 * `get_senate(2013)` and `get_senators_elected(2013)` include the Western
   Australian result that was declared void in February 2014.
 * `get_senate()` splits a joint ticket between two party names. Add up its rows by
-  `state` and `group` (`ticket` up to 2019), not by party.
+  `stateab` and `group` (`ticket` up to 2019), not by party.
 
 ## Results that were wrong
 
@@ -126,15 +126,13 @@ candidate gives the wrong shares.
   failed with "Can't rename columns that don't exist" or returned a
   meaningless table, and kept doing so from the saved copy for up to 30 days
   after the site came back. Web pages are no longer saved, and any already saved
-  are downloaded again. So are files that are empty or are not one of the AEC's
-  tables.
+  are downloaded again. Files that are empty, cut short or not one of the AEC's
+  tables are refused too.
 
 * When the AEC cannot be reached, a saved copy that is past its time limit is used
   and its date is given. Before, it was an error. Error messages now say whether
   there is no such file, the AEC refused, its site is offline, or the connection
-  failed. A lost connection is tried again, up to three times.
-
-* A download that is interrupted no longer replaces a good saved copy.
+  failed. A lost connection is tried up to three times.
 
 * A column that the AEC removes or renames is an error that names it, not a table
   without it. One that it adds is left out, so that a table has the same columns
@@ -225,7 +223,7 @@ candidate gives the wrong shares.
 
 # readaec 0.1.0
 
-* Initial CRAN release.
+* First version. CRAN's first was 0.1.1.
 * Functions for accessing House of Representatives data: `get_fp()`, `get_tpp()`, `get_tcp()`, `get_members_elected()`.
 * Booth-level functions: `get_fp_by_booth()`, `get_tpp_by_booth()`.
 * Senate data: `get_senate()`.

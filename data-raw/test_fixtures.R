@@ -29,6 +29,8 @@ for (id in general) {
   cut_file(paste0("HouseTppByDivisionDownload-", id))
   cut_file(paste0("HouseMembersElectedDownload-", id))
 }
+# The AEC's own list of seats that changed hands
+for (id in general[-1]) cut_file(paste0("HouseSeatsWhichChangedHandsDownload-", id))
 
 # One or two divisions of the longer files
 for (id in general[c("2004", "2022", "2025")]) {

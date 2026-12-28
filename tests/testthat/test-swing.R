@@ -4,15 +4,15 @@ swing <- function(...) as.data.frame(get_swing(...))
 
 test_that("seats that changed hands are the AEC's own list at every election", {
   local_aec_files()
-  # How many seats are in the AEC's HouseSeatsWhichChangedHands file
-  changed <- list(c(2004, 2007, 27), c(2007, 2010, 18), c(2010, 2013, 22), c(2013, 2016, 19),
-                  c(2016, 2019, 9), c(2019, 2022, 20), c(2022, 2025, 20))
-  for (x in changed) {
-    s <- swing(x[1], x[2])
+  years <- c(2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025)
+  many <- c(27, 18, 22, 19, 9, 20, 20)
+  for (i in seq_along(many)) {
+    s <- swing(years[i], years[i + 1])
     got <- s$division[s$seat_changed %in% TRUE]
+    list <- aec_table(aec_event(years[i + 1]), "HouseSeatsWhichChangedHands", "division")$division
+    expect_length(list, many[i])
     # Bob Katter's party changed and the AEC does not count it
-    if (x[2] == 2013) got <- setdiff(got, "Kennedy")
-    expect_length(got, x[3])
+    expect_setequal(got, c(list, if (years[i + 1] == 2013) "Kennedy"))
   }
 })
 

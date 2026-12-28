@@ -95,7 +95,7 @@ get_fp(year, refresh = FALSE)
 A tibble with one row per candidate and one for informal votes in each division:
 
 - `state, division_id, division`: The division, with the AEC's number for it.
-- `candidateid, surname, given_name, ballotposition`: The candidate. The AEC gives candidates new numbers at each election.
+- `candidateid, surname, given_name, ballotposition`: The candidate. Most people who stand again get a new number, so do not match candidates between elections by `candidateid`.
 - `elected, historicelected`: `"Y"` if the candidate won, and if they held the seat going into the election, otherwise `"N"`. The 2004 files do not say who held the seat, so `historicelected` is missing there.
 - `party, party_name`: Party code and name. Group by the code: the names vary, so that Labor (`"ALP"`) is Australian Labor Party in some states and Labor in others. The Coalition has several codes: `"LP"`, `"NP"`, `"LNP"` in Queensland (`"LNQ"` in 2010) and `"CLP"` in the Northern Territory. `"IND"` is an independent. `"NAFD"` is a candidate with no party shown, whose `party_name` is missing.
 - `ordinaryvotes, absentvotes, provisionalvotes, prepollvotes, postalvotes`: Votes by type. From 2010, ordinary votes include early votes cast in person for the voter's own division, and `prepollvotes` are the other early votes. Before 2010 `prepollvotes` are all of the early votes.
@@ -378,7 +378,7 @@ A tibble with one row per polling place:
 
 - `state, division_id, division, pollingplaceid, pollingplace`: Where the votes were cast.
 - `alp_votes, alp_pct, lnp_votes, lnp_pct, total_votes`: Votes and shares for Labor and for the Coalition, as in `get_tpp()`. The shares are missing where nobody voted.
-- `alp_swing`: Swing to Labor in percentage points since the last election. Missing where the AEC has no earlier result for the polling place, such as a new one.
+- `alp_swing`: Swing to Labor in percentage points since the last election. Missing where the AEC has no earlier result for the polling place, such as a new one. The file does not say which those are: it gives the whole share as the swing. That also happens where the side had no votes at all last time, so a few very small places are missing too.
 - `year`: The election year.
 
 **Example**

@@ -64,7 +64,9 @@ get_tcp_by_booth <- function(year, refresh = FALSE) {
 #'     missing where nobody voted.}
 #'   \item{alp_swing}{Swing to Labor in percentage points since the last
 #'     election. Missing where the AEC has no earlier result for the polling
-#'     place, such as a new one.}
+#'     place, such as a new one. The file does not say which those are: it gives
+#'     the whole share as the swing. That also happens where the side had no
+#'     votes at all last time, so a few very small places are missing too.}
 #'   \item{year}{The election year.}
 #' @export
 #' @examplesIf interactive()

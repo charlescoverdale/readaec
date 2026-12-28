@@ -6,12 +6,12 @@
 # Lowe became Reid, and the division called Hunter was abolished and Charlton
 # became Hunter.
 #
-# Sources, all from the AEC and read on 26 December 2026:
+# Sources, all from the AEC and read on 28 December 2026:
 #   NSW 2009  final report of the redistribution, October 2009, paragraph 38
-#   NSW 2016  final report of the redistribution, February 2016, summary
+#   NSW 2016  final report of the redistribution, February 2016, chapter 2
 #   ACT 2016  2016 profile of the division of Fenner
 #   TAS 2017  media release of 27 September 2017
-#   VIC 2018  media release of 20 June 2018
+#   VIC 2018  report of the augmented Electoral Commission, August 2018, summary
 #   SA 2018   final report of the redistribution, July 2018
 AEC_RENAMED <- data.frame(
   first = c(2010, 2010, 2016, 2016, 2016, 2019, 2019, 2019, 2019, 2019, 2019),

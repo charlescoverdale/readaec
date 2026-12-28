@@ -24,8 +24,9 @@ test_that("the list of elections is in order, and every polling day a Saturday",
 
 test_that("two-party votes add to the national result at every election", {
   local_aec_files()
-  # www.aec.gov.au/Elections/Australian_Electoral_History/House_of_Representative_1949_Present.htm
-  # and, for the swings, the change between them
+  # 2004 to 2022: www.aec.gov.au/Elections/federal_elections/tpp-results.htm
+  # 2025: results.aec.gov.au/31496/Website/HouseTppByState-31496.htm
+  # The swings are the change between them
   share <- c(`2004` = 47.26, `2007` = 52.70, `2010` = 50.12, `2013` = 46.51,
              `2016` = 49.64, `2019` = 48.47, `2022` = 52.13, `2025` = 55.22)
   columns <- names(get_tpp(2004))

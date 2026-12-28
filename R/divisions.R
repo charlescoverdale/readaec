@@ -26,8 +26,9 @@ AEC_TWO_PARTY <- c("alp_votes", "alp_pct", "lnp_votes", "lnp_pct", "total_votes"
 #'   each division:
 #'   \item{state, division_id, division}{The division, with the AEC's number for
 #'     it.}
-#'   \item{candidateid, surname, given_name, ballotposition}{The candidate. The
-#'     AEC gives candidates new numbers at each election.}
+#'   \item{candidateid, surname, given_name, ballotposition}{The candidate. Most
+#'     people who stand again get a new number, so do not match candidates between
+#'     elections by `candidateid`.}
 #'   \item{elected, historicelected}{`"Y"` if the candidate won, and if they
 #'     held the seat going into the election, otherwise `"N"`. The 2004 files do
 #'     not say who held the seat, so `historicelected` is missing there.}
