@@ -103,7 +103,7 @@ log](https://charlescoverdale.github.io/readaec/news/).
 Each example adds a piece to one question: how did Australia vote in
 2025?
 
-### Who won?
+### 1. Who won?
 
 ``` r
 library(readaec)
@@ -124,7 +124,7 @@ Labor won 94 of the 150 seats. The Coalition won 43: Liberals (`LP`),
 Nationals (`NP`) and Queensland’s Liberal National Party (`LNP`). The
 other 13 went to independents and small parties.
 
-### Are the major parties losing their hold?
+### 2. Are the major parties losing their hold?
 
 ``` r
 shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
@@ -150,7 +150,7 @@ In 2004, 16 per cent of formal votes put someone other than Labor or the
 Coalition first. In 2025 it was 34 per cent, and for the first time in
 these files that was more than the Coalition’s share.
 
-### Which seats moved, and which only got new boundaries?
+### 3. Which seats moved, and which only got new boundaries?
 
 ``` r
 swing <- get_swing(2022, 2025)
@@ -175,7 +175,7 @@ Braddon, in Tasmania, moved the most, and both agree. In Riverina the
 plain change says that Labor gained 2.2 points, when on the same
 boundaries it lost 2.9. The two disagree about the direction in 9 seats.
 
-### How can the runner-up win?
+### 4. How can the runner-up win?
 
 ``` r
 fp <- subset(get_fp(2025), division == "Bradfield" & formal)
@@ -205,7 +205,7 @@ country. Boele led by 1,772 among votes cast in person at polling
 places, and Kapterian by 1,789 among postal votes. In 15 of the 150
 seats the winner was not the candidate with the most first preferences.
 
-### Where did those votes come from?
+### 5. Where did those votes come from?
 
 ``` r
 booths <- subset(get_tcp_by_booth(2025), division == "Bradfield")

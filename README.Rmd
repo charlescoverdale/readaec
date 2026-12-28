@@ -102,7 +102,7 @@ This page describes the development version. Some results and column names diffe
 
 Each example adds a piece to one question: how did Australia vote in 2025?
 
-### Who won?
+### 1. Who won?
 
 ```{r}
 library(readaec)
@@ -123,7 +123,7 @@ stopifnot(sum(members$party == "ALP") > 75)
 
 Labor won `r sum(members$party == "ALP")` of the `r nrow(members)` seats. The Coalition won `r sum(members$party %in% coalition)`: Liberals (`LP`), Nationals (`NP`) and Queensland's Liberal National Party (`LNP`). The other `r sum(others)` went to independents and small parties.
 
-### Are the major parties losing their hold?
+### 2. Are the major parties losing their hold?
 
 ```{r parties, fig.width = 8, fig.height = 4.2, dpi = 150, fig.cap = "", fig.alt = "Line chart of the share of first preference votes at each federal election from 2004 to 2025. The Coalition and Labor both fall over the period, while the share for everyone else more than doubles and passes the Coalition in 2025."}
 shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
@@ -152,7 +152,7 @@ stopifnot(first$year == 2004, last$year == 2025, last$`Everyone else` > last$Coa
 
 In `r first$year`, `r fmt(first[["Everyone else"]])` per cent of formal votes put someone other than Labor or the Coalition first. In `r last$year` it was `r fmt(last[["Everyone else"]])` per cent, and for the first time in these files that was more than the Coalition's share.
 
-### Which seats moved, and which only got new boundaries?
+### 3. Which seats moved, and which only got new boundaries?
 
 ```{r}
 swing <- get_swing(2022, 2025)
@@ -172,7 +172,7 @@ stopifnot(row("Braddon")$alp_swing == max(abs(swing$alp_swing), na.rm = TRUE), r
 
 `alp_swing` is the plain change in Labor's two-party share. `aec_alp_swing` is the AEC's figure, which allows for new boundaries. Braddon, in Tasmania, moved the most, and both agree. In Riverina the plain change says that Labor gained `r fmt(row("Riverina")$alp_swing, 1)` points, when on the same boundaries it lost `r fmt(-row("Riverina")$aec_alp_swing, 1)`. The two disagree about the direction in `r wrong` seats.
 
-### How can the runner-up win?
+### 4. How can the runner-up win?
 
 ```{r}
 fp <- subset(get_fp(2025), division == "Bradfield" & formal)
@@ -196,7 +196,7 @@ stopifnot(names(which.min(margins)) == "Bradfield")
 
 On preferences. In Bradfield, on Sydney's north shore, the Liberal Gisele Kapterian was `r fmt(lead)` votes ahead on first preferences. Once the votes for the other `r nrow(fp) - 2` candidates had passed to the voters' next choices, the independent Nicolette Boele won by `r b$total_votes - k$total_votes`, the closest result in the country. Boele led by `r fmt(b$ordinaryvotes - k$ordinaryvotes)` among votes cast in person at polling places, and Kapterian by `r fmt(k$postalvotes - b$postalvotes)` among postal votes. In `r sum(top == "N")` of the `r length(top)` seats the winner was not the candidate with the most first preferences.
 
-### Where did those votes come from?
+### 5. Where did those votes come from?
 
 ```{r map, fig.width = 7, fig.height = 7, dpi = 150, fig.cap = "", fig.alt = "Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."}
 booths <- subset(get_tcp_by_booth(2025), division == "Bradfield")
