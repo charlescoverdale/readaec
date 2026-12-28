@@ -3,7 +3,7 @@
 #
 #   Rscript data-raw/test_fixtures.R <folder of the AEC's files>
 #
-# Last run on 26 December 2026 on files from the Internet Archive.
+# Last run on 28 December 2026 on files from the Internet Archive.
 
 from <- commandArgs(TRUE)[1]
 to <- "tests/testthat/fixtures"
@@ -35,10 +35,8 @@ for (id in general[c("2004", "2022", "2025")]) {
   cut_file(paste0("HouseFirstPrefsByCandidateByVoteTypeDownload-", id), ",Kooyong,|,Canberra,")
 }
 cut_file("HouseTcpByCandidateByVoteTypeDownload-27966", ",Kooyong,")
-cut_file("HouseDopByDivisionDownload-27966", ",Kooyong,")
 cut_file("HouseCandidatesDownload-12246", ",Kooyong,")
 cut_file("HouseCandidatesDownload-27966", ",Kooyong,")
-cut_file("GeneralEnrolmentByDivisionDownload-27966", ",Kooyong,|,Canberra,")
 cut_file("HouseTurnoutByDivisionDownload-27966", ",Kooyong,|,Canberra,")
 cut_file("GeneralPollingPlacesDownload-12246", ",Kooyong,")
 # Kooyong, and the places at 0, 0
@@ -49,23 +47,10 @@ cut_file("HouseTcpByCandidateByPollingPlaceDownload-27966", ",Kooyong,")
 # Bean has new polling places and ones that took no votes
 cut_file("HouseTppByPollingPlaceDownload-27966", ",Bean,|,0,0(\\.00)?,0,0(\\.00)?,0,")
 
-# The group column is `Ticket` in one and `Group` in the other
-cut_file("SenateFirstPrefsByStateByVoteTypeDownload-24310", "^ACT,|INFORMAL, Alfred")
-cut_file("SenateFirstPrefsByStateByVoteTypeDownload-27966", "^ACT,")
-cut_file("SenateFirstPrefsByStateByVoteTypeDownload-17496", "^NT,")
-cut_file("SenateSenatorsElectedDownload-27966")
-cut_file("SenateSenatorsElectedDownload-17496")
-cut_file("SenateSenatorsElectedDownload-17875")
 cut_file("SenateCandidatesDownload-27966", "^ACT,")
-
-cut_file("HouseStateFirstPrefsByPollingPlaceDownload-29778-VIC")
-cut_file("HouseTcpByCandidateByPollingPlaceDownload-29778")
-cut_file("HouseTppByPollingPlaceDownload-29778")
-cut_file("HouseCandidatesDownload-29778")
-
-cut_file("ReferendumPollingPlaceResultsByStateDownload-29581-TAS")
-cut_file("ReferendumTurnoutByStateDownload-29581")
-cut_file("ReferendumTurnoutByDivisionDownload-29581", ",Kooyong,|,Canberra,")
+# Western Australia voted again in 2014 because this result was void
+cut_file("SenateCandidatesDownload-17496", "^WA,.*,Y,")
+cut_file("SenateCandidatesDownload-17875", ",Y,")
 
 size <- sum(file.size(list.files(to, full.names = TRUE)))
 message(length(list.files(to)), " files, ", round(size / 1024), " KB")

@@ -10,10 +10,12 @@ get_swing(from, to, division = NULL, state = NULL, refresh = FALSE)
 \item{from, to}{The two election years, earlier first. See
 \code{\link[=list_elections]{list_elections()}}.}
 
-\item{division}{One or more division names to keep, in any case. A renamed
-division can be given by either name.}
+\item{division}{One or more division names to keep, in capitals or not. A
+renamed division can be given by either name. \code{NULL}, the default, keeps
+them all.}
 
-\item{state}{One or more state abbreviations to keep, such as \code{"VIC"}.}
+\item{state}{One or more state abbreviations to keep, such as \code{"VIC"}. \code{NULL},
+the default, keeps them all.}
 
 \item{refresh}{If \code{TRUE}, download the file again even if there is a recent
 copy on this computer. Useful while votes are being counted.}
@@ -86,18 +88,14 @@ changed hands, apart from Kennedy in 2013, which the AEC leaves out.
 }
 
 \examples{
-\donttest{
-op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-try({
-  # Every division, 2022 to 2025
-  get_swing(2022, 2025)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# Every division, 2022 to 2025
+get_swing(2022, 2025)
 
-  # Two states
-  get_swing(2022, 2025, state = c("VIC", "NSW"))
+# Two states
+get_swing(2022, 2025, state = c("VIC", "NSW"))
 
-  # One seat over a longer period
-  get_swing(2013, 2025, division = "Kooyong")
-})
-options(op)
-}
+# One seat over a longer period
+get_swing(2013, 2025, division = "Kooyong")
+\dontshow{\}) # examplesIf}
 }

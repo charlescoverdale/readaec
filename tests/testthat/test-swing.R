@@ -1,3 +1,5 @@
+# Change between elections. The AEC's own files are the check.
+
 swing <- function(...) as.data.frame(get_swing(...))
 
 test_that("seats that changed hands are the AEC's own list at every election", {
@@ -108,16 +110,17 @@ test_that("rows can be kept by state and by division", {
   expect_identical(nrow(two), 44L)
   pair <- swing(2019, 2022, division = c("Kooyong", "Curtin"))
   expect_setequal(pair$division, c("Kooyong", "Curtin"))
-  expect_warning(none <- swing(2019, 2022, division = "Nowhere"), "Nowhere",
-                 class = "readaec_no_division")
-  expect_identical(nrow(none), 0L)
-  expect_error(swing(2019, 2022, state = "Victoria"), class = "readaec_input_error")
+  expect_error(swing(2019, 2022, division = "Nowhere"), "Nowhere", class = "readaec_input_error")
+  expect_error(swing(2019, 2022, division = 210), "`division` must be", class = "readaec_input_error")
+  expect_error(swing(2019, 2022, state = "Victoria"), "Victoria", class = "readaec_input_error")
+  expect_error(swing(2019, 2022, division = "Kooyong", state = "WA"), "None of the divisions",
+               class = "readaec_input_error")
 })
 
 test_that("the two years must be in order", {
   local_aec_files()
   expect_error(get_swing(2022, 2019), "earlier", class = "readaec_input_error")
   expect_error(get_swing(2022, 2022), "earlier", class = "readaec_input_error")
-  expect_error(get_swing(2022, c(2022, 2025)), class = "readaec_input_error")
-  expect_error(get_swing("2022", 2025), class = "readaec_input_error")
+  expect_error(get_swing(2022, c(2022, 2025)), "`to` must be", class = "readaec_input_error")
+  expect_error(get_swing("2022", 2025), "`from` must be", class = "readaec_input_error")
 })

@@ -12,10 +12,9 @@ Attribution 4.0 International Licence:
 as the author. This package is not connected with the AEC or endorsed by it.
 }
 \description{
-Downloads results from the Australian Electoral Commission (AEC) and returns
-them as tables with the same column names for every election: the House of
-Representatives and Senate from 2004, by-elections from 2008 and the 2023
-referendum.
+Downloads House of Representatives results from the Australian Electoral
+Commission (AEC) and returns them as tables with the same columns for every
+election since 2004.
 }
 \section{Column names}{
 
@@ -31,7 +30,8 @@ change, so join on numbers within an election and on names across them.
 
 The AEC sometimes takes its results site offline and sends every visitor to its
 home page, as it did in late December 2026. The functions then use a copy
-saved earlier, however old, and say so. Without one they stop with an error.
+saved earlier, however old, and say so. Without one they stop with an error,
+and nothing is saved.
 
 The Internet Archive holds copies of most of the files. To read from there
 instead:

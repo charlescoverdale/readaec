@@ -1,19 +1,22 @@
-# Finding, downloading and caching the AEC's files.
+# Finding, downloading and saving the AEC's files.
 #
 # Three rules hold throughout:
 #   - "there is no such file" (404) and "the AEC did not answer" (a refusal, an
 #     outage, a web page in place of the file) are different things, and are
 #     reported as such.
-#   - a download replaces the saved copy only once it is complete and is a CSV.
+#   - a download replaces the saved copy only once it is complete and is one of
+#     the AEC's tables.
 #   - a saved copy that is past its time limit is still used, with a warning
 #     that gives its date, when the AEC cannot be reached.
 
-aec_abort <- function(message, class, ..., .envir = parent.frame()) {
-  cli::cli_abort(message, class = c(class, "readaec_error"), call = NULL, ...,
-                 .envir = .envir)
+aec_abort <- function(message, class, .envir = parent.frame()) {
+  cli::cli_abort(message, class = c(class, "readaec_error"), call = NULL, .envir = .envir)
 }
 
 # --- Options -----------------------------------------------------------------
+
+AEC_SITE <- "https://results.aec.gov.au"
+AEC_ARCHIVE <- "https://web.archive.org/web/2026id_/https://results.aec.gov.au"
 
 aec_cache_dir <- function() {
   d <- getOption("readaec.cache_dir", default = tools::R_user_dir("readaec", "cache"))
@@ -21,7 +24,12 @@ aec_cache_dir <- function() {
     aec_abort("Option {.code readaec.cache_dir} must be the path of one folder.",
               "readaec_input_error")
   }
-  if (!dir.exists(d)) dir.create(d, recursive = TRUE)
+  if (!dir.exists(d) && !dir.create(d, recursive = TRUE, showWarnings = FALSE)) {
+    aec_abort(c(
+      "Could not create the folder for saved files, {.path {d}}.",
+      "i" = "Choose another with {.code options(readaec.cache_dir = \"path\")}."
+    ), "readaec_input_error")
+  }
   d
 }
 
@@ -39,15 +47,8 @@ aec_cache_ttl <- function() {
   ttl
 }
 
-# TRUE if a saved copy exists and is younger than the time limit.
-aec_cache_fresh <- function(path) {
-  if (!file.exists(path)) return(FALSE)
-  age <- difftime(Sys.time(), file.info(path)$mtime, units = "hours")
-  as.numeric(age) < aec_cache_ttl()
-}
-
 aec_base_url <- function() {
-  url <- getOption("readaec.base_url", default = "https://results.aec.gov.au")
+  url <- getOption("readaec.base_url", default = AEC_SITE)
   if (!is.character(url) || length(url) != 1L || is.na(url) ||
       !grepl("^https?://", url)) {
     aec_abort(
@@ -73,8 +74,9 @@ aec_request <- function(url) {
   req <- httr2::req_options(
     req, connecttimeout = 20L, low_speed_limit = 1L, low_speed_time = 60L
   )
+  # Up to three tries, a few seconds apart, and none after the first minute
   req <- httr2::req_retry(
-    req, max_tries = 3,
+    req, max_tries = 3L, max_seconds = 60, retry_on_failure = TRUE,
     # httr2 sleeps for as long as the server asks, which can be an hour. Report
     # a long wait and let the user choose.
     is_transient = function(resp) {
@@ -87,17 +89,34 @@ aec_request <- function(url) {
   httr2::req_error(req, is_error = function(resp) FALSE)
 }
 
-# TRUE if a downloaded body is a web page rather than a CSV. When the AEC takes
-# a results file (or the whole results site) offline it redirects to its home
-# page, which arrives as HTML with status 200. No AEC CSV starts with "<".
-aec_is_html <- function(bytes) {
-  start <- utils::head(bytes, 512L)
-  start <- start[!start %in% as.raw(c(0xef, 0xbb, 0xbf, 0x09, 0x0a, 0x0d, 0x20))]
-  length(start) > 0L && start[1L] == as.raw(0x3c)
+# Why a file is not one of the AEC's tables, in words, or NULL if it is one.
+# `bytes` is the file or the start of it. When the AEC takes its results site
+# offline it sends every visitor to its home page, which arrives as HTML with
+# status 200.
+aec_not_a_table <- function(bytes) {
+  bytes <- utils::head(bytes, 8192L)
+  if (any(bytes == as.raw(0))) return("What arrived is not a CSV file.")
+  # Some of the AEC's files start with a byte order mark
+  if (identical(utils::head(bytes, 3L), as.raw(c(0xef, 0xbb, 0xbf)))) bytes <- bytes[-(1:3)]
+  lines <- strsplit(rawToChar(bytes), "\r?\n", useBytes = TRUE)[[1L]]
+  lines <- lines[grepl("[^[:space:]]", lines, useBytes = TRUE)]
+  if (!length(lines)) return("The file is empty.")
+  if (grepl("^[[:space:]]*<", lines[1L], useBytes = TRUE)) {
+    return(paste("A web page arrived in place of the file.",
+                 "The AEC does this when its results site is offline."))
+  }
+  # A line that describes the file, the column names, then the rows
+  names_at <- grep(AEC_HEADINGS, utils::head(lines, 2L), ignore.case = TRUE, useBytes = TRUE)
+  if (!length(names_at)) return("What arrived is not one of the AEC's tables.")
+  if (length(lines) == names_at[1L]) return("The file has column names and no rows.")
+  NULL
 }
 
-# Ask the AEC for one file. Returns the bytes, or a list with `missing` (TRUE
-# if there is no such file) and `reason`, in words.
+# Every AEC table has one of these among its column names
+AEC_HEADINGS <- "(^|,)\"?(StateAb|DivisionID)\"?(,|$)"
+
+# Ask for one file. Returns the bytes, or a list with `missing` (TRUE if there
+# is no such file) and `reason`, in words.
 aec_ask <- function(url) {
   resp <- tryCatch(httr2::req_perform(aec_request(url)), error = function(e) e)
   if (inherits(resp, "error")) {
@@ -107,30 +126,23 @@ aec_ask <- function(url) {
   }
   status <- httr2::resp_status(resp)
   if (status %in% c(404L, 410L)) {
-    return(list(missing = TRUE, reason = "The AEC has no such file (HTTP 404)."))
+    return(list(missing = TRUE, reason = sprintf("There is no such file (HTTP %d).", status)))
   }
   if (status == 403L) {
     return(list(missing = FALSE, reason = paste(
-      "The AEC refused the request (HTTP 403).",
-      "It turns away some networks, including GitHub's servers."
+      "The request was refused (HTTP 403).",
+      "The AEC turns away some networks, including GitHub's servers."
     )))
   }
   if (status != 200L) {
-    return(list(missing = FALSE, reason = sprintf(
-      "The AEC's results site answered with an error (HTTP %d).", status
-    )))
+    return(list(missing = FALSE, reason = sprintf("The site answered with an error (HTTP %d).", status)))
   }
   if (!httr2::resp_has_body(resp)) {
-    return(list(missing = FALSE, reason = "The AEC sent an empty reply."))
+    return(list(missing = FALSE, reason = "The site sent an empty reply."))
   }
   body <- httr2::resp_body_raw(resp)
-  if (aec_is_html(body)) {
-    return(list(missing = FALSE, reason = paste(
-      "The AEC sent a web page instead of the file.",
-      "It does this when its results site is offline."
-    )))
-  }
-  body
+  wrong <- aec_not_a_table(body)
+  if (is.null(wrong)) body else list(missing = FALSE, reason = wrong)
 }
 
 # Write beside the final file, then move it there: an interrupted write never
@@ -139,10 +151,12 @@ aec_cache_write <- function(body, path) {
   part <- tempfile(tmpdir = dirname(path), fileext = ".part")
   on.exit(unlink(part))
   writeBin(body, part)
-  if (!file.rename(part, path)) file.copy(part, path, overwrite = TRUE)
+  if (!suppressWarnings(file.rename(part, path)) && !file.copy(part, path, overwrite = TRUE)) {
+    aec_abort("Could not save the downloaded file as {.path {path}}.", "readaec_offline")
+  }
 }
 
-# The folder of an event's files on the AEC's site. The oldest are kept apart.
+# The folder of an election's files on the AEC's site. The oldest are kept apart.
 aec_folder <- function(event_id) {
   if (event_id == 12246) "12246/results/Downloads" else paste0(event_id, "/Website/Downloads")
 }
@@ -156,73 +170,78 @@ aec_download <- function(event_id, name, refresh = FALSE) {
   path <- file.path(aec_cache_dir(), file)
   # Versions up to 0.2.1 could save a web page as if it were the CSV, so a
   # saved page counts as no copy at all
-  have <- file.exists(path) && !aec_is_html(readBin(path, "raw", n = 512L))
-  if (have && !refresh && aec_cache_fresh(path)) return(path)
+  have <- file.exists(path) && is.null(aec_not_a_table(readBin(path, "raw", n = 8192L)))
+  saved <- file.info(path)$mtime
+  age <- as.numeric(difftime(Sys.time(), saved, units = "hours"))
+  if (have && !refresh && age < aec_cache_ttl()) return(path)
 
-  cli::cli_inform("Downloading {file} from the AEC.")
-  url <- paste(aec_base_url(), aec_folder(event_id), file, sep = "/")
+  site <- aec_base_url()
+  url <- paste(site, aec_folder(event_id), file, sep = "/")
+  cli::cli_inform("Downloading {file}")
   got <- aec_ask(url)
   if (is.raw(got)) {
     aec_cache_write(got, path)
     return(path)
   }
+
+  day <- format(saved, "%Y-%m-%d")
   if (have && !refresh) {
     cli::cli_warn(c(
-      "Using the copy of {file} saved on {format(file.info(path)$mtime, '%Y-%m-%d')}, because a new one could not be downloaded.",
+      "Using the copy of {file} saved on {day}, because a new one could not be downloaded.",
       "x" = "{got$reason}"
     ), class = "readaec_old_copy")
     return(path)
   }
+  advice <- if (have) {
+    "There is a copy from {day} on this computer. To use it, leave out {.code refresh = TRUE}."
+  } else if (site != AEC_SITE) {
+    "To go back to the AEC's own site, run {.code options(readaec.base_url = NULL)}."
+  } else if (got$missing) {
+    "If the AEC has moved its files, please say so at {.url {AEC_ISSUES}}."
+  } else {
+    "Try again later, or read the Internet Archive's copy: {.code options(readaec.base_url = \"{AEC_ARCHIVE}\")}"
+  }
   aec_abort(c(
-    "Could not download {file} from the AEC.",
+    "Could not download {file}.",
     "x" = "{got$reason}",
-    if (!got$missing) c("i" = "Try again later. If the AEC's results site stays offline, see {.code ?readaec}."),
+    "i" = advice,
     "i" = "Address: {.url {url}}"
   ), if (got$missing) "readaec_missing" else "readaec_offline")
 }
 
-# --- Cache -------------------------------------------------------------------
+AEC_ISSUES <- "https://github.com/charlescoverdale/readaec/issues"
+
+# --- Saved files -------------------------------------------------------------
 
 # The files in the cache folder that this package wrote. The default folder
 # is the package's own. A folder set with options(readaec.cache_dir = ) may
 # also hold the user's work, so there only files with the names this package
 # gives them count.
-.aec_cache_files <- function(dir) {
+aec_saved_files <- function(dir) {
   files <- list.files(dir, full.names = TRUE)
   own <- tools::R_user_dir("readaec", "cache")
   if (normalizePath(dir, mustWork = FALSE) == normalizePath(own, mustWork = FALSE)) {
     return(files)
   }
-  pattern <- paste0(
-    "^([A-Za-z]+Download-[0-9]+(-[A-Z]+)?\\.csv|",
-    "file[0-9a-f]+\\.part)$"
-  )
+  pattern <- "^([A-Za-z]+Download-[0-9]+(-[A-Z]+)?\\.csv|file[0-9a-f]+\\.part)$"
   files[grepl(pattern, basename(files)) & !dir.exists(files)]
 }
 
-# How many other files and folders are in the cache folder.
-.aec_cache_others <- function(dir) {
-  length(setdiff(list.files(dir), basename(.aec_cache_files(dir))))
-}
-
-#' Clear the local AEC data cache
+#' Delete the saved AEC files
 #'
 #' Deletes the files that readaec has saved on this computer. The next call
 #' downloads them again.
 #'
 #' A saved file is used for 30 days and then downloaded again. Set
 #' `options(readaec.cache_ttl = )` to a different number of hours to change
-#' this, or pass `refresh = TRUE` to any download function to force a fresh
-#' copy. The folder can be changed with `options(readaec.cache_dir = )`.
+#' this, or pass `refresh = TRUE` to any function that downloads to get a new
+#' copy now. The folder can be changed with `options(readaec.cache_dir = )`.
+#' In a folder of your own, only files that readaec downloaded are deleted.
 #'
-#' In a folder set with `options(readaec.cache_dir = )`, only files that
-#' readaec downloaded are deleted. Anything else there is left alone.
+#' Think before deleting them while the AEC's results site is offline: the saved
+#' copies are what the package falls back on.
 #'
-#' Think before clearing the cache while the AEC's results site is offline:
-#' the saved copies are what the package falls back on.
-#'
-#' @return Invisibly returns `NULL`. Called for its side effect of deleting
-#'   saved files.
+#' @return Nothing. It says how many files were deleted.
 #'
 #' @export
 #' @examples
@@ -230,11 +249,11 @@ aec_download <- function(event_id, name, refresh = FALSE) {
 #' clear_cache()
 #' options(op)
 clear_cache <- function() {
-  d <- aec_cache_dir()
-  files <- .aec_cache_files(d)
-  others <- .aec_cache_others(d)
-  file.remove(files)
-  cli::cli_inform("Cleared {length(files)} cached file{?s}.")
+  dir <- aec_cache_dir()
+  files <- aec_saved_files(dir)
+  deleted <- sum(file.remove(files))
+  cli::cli_inform("Deleted {deleted} saved file{?s}.")
+  others <- length(setdiff(list.files(dir), basename(files)))
   if (others > 0L) {
     cli::cli_inform("Left {others} other file{?s} or folder{?s} there alone.")
   }

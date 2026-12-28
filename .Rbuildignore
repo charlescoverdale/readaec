@@ -1,15 +1,11 @@
 ^\.github$
-^\.gitignore$
-^readaec\.Rcheck$
+^.*\.Rcheck$
 ^readaec_.*\.tar\.gz$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
 ^_pkgdown\.yml$
-^\.\.\.?Rcheck$
 ^llms-full\.txt$
-^vignettes/.*\.Rmd\.orig$
-^vignettes/precompute\.R$
-^\.[^/]+$
 ^llms\.txt$
 ^data-raw$
 ^README\.Rmd$
+^\.[^/]+$

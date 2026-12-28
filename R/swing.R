@@ -90,9 +90,11 @@ aec_same_party <- function(party, state, year) {
 #'
 #' @param from,to The two election years, earlier first. See
 #'   [list_elections()].
-#' @param division One or more division names to keep, in any case. A renamed
-#'   division can be given by either name.
-#' @param state One or more state abbreviations to keep, such as `"VIC"`.
+#' @param division One or more division names to keep, in capitals or not. A
+#'   renamed division can be given by either name. `NULL`, the default, keeps
+#'   them all.
+#' @param state One or more state abbreviations to keep, such as `"VIC"`. `NULL`,
+#'   the default, keeps them all.
 #' @inheritParams get_fp
 #'
 #' @return A tibble with one row per division, largest swing first:
@@ -119,28 +121,23 @@ aec_same_party <- function(party, state, year) {
 #'   \item{year_from, year_to}{The two years.}
 #'
 #' @export
-#' @examples
-#' \donttest{
-#' op <- options(readaec.cache_dir = file.path(tempdir(), "readaec"))
-#' try({
-#'   # Every division, 2022 to 2025
-#'   get_swing(2022, 2025)
+#' @examplesIf interactive()
+#' # Every division, 2022 to 2025
+#' get_swing(2022, 2025)
 #'
-#'   # Two states
-#'   get_swing(2022, 2025, state = c("VIC", "NSW"))
+#' # Two states
+#' get_swing(2022, 2025, state = c("VIC", "NSW"))
 #'
-#'   # One seat over a longer period
-#'   get_swing(2013, 2025, division = "Kooyong")
-#' })
-#' options(op)
-#' }
+#' # One seat over a longer period
+#' get_swing(2013, 2025, division = "Kooyong")
 get_swing <- function(from, to, division = NULL, state = NULL, refresh = FALSE) {
-  year_to_event_id(from)
-  year_to_event_id(to)
+  aec_event(from, "from")
+  aec_event(to, "to")
   if (from >= to) {
     aec_abort("{.arg from} must be an earlier year than {.arg to}.", "readaec_input_error")
   }
-  states <- if (is.null(state)) NULL else aec_states(state)
+  states <- aec_states(state)
+  aec_check_division(division)
 
   held <- aec_elections$year[aec_elections$year >= from & aec_elections$year <= to]
   tpp <- lapply(held, get_tpp, refresh = refresh)
@@ -193,14 +190,17 @@ get_swing <- function(from, to, division = NULL, state = NULL, refresh = FALSE) 
   df$seat_changed <- aec_same_party(df$winner_from, df$state, from) !=
     aec_same_party(df$winner_to, df$state, to)
   df$redistribution_flag <- ifelse(is.na(a) | gone, TRUE, moved[a])
-  df$year_from <- from
-  df$year_to <- to
+  df$year_from <- as.numeric(from)
+  df$year_to <- as.numeric(to)
 
-  df <- df[order(-abs(df$alp_swing)), ]
-  if (!is.null(states)) df <- df[df$state %in% states, ]
-  df <- aec_keep_divisions(df, division, list(df$division, df$division_from),
-                           paste(from, "or", to))
+  keep <- df$state %in% states &
+    aec_in_divisions(division, list(df$division, df$division_from), paste(from, "or", to))
+  if (!any(keep)) {
+    aec_abort("None of the divisions in {.arg division} is in {.or {.val {states}}}.",
+              "readaec_input_error")
+  }
+  largest_first <- order(-abs(df$alp_swing))
+  df <- df[largest_first[keep[largest_first]], ]
   row.names(df) <- NULL
-  class(df) <- c("tbl_df", "tbl", "data.frame")
-  df
+  aec_tibble(df)
 }

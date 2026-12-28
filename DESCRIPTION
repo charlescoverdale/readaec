@@ -1,17 +1,17 @@
 Package: readaec
-Title: Access Australian Electoral Commission Data
+Title: Download Australian Federal Election Results
 Version: 0.2.1.9000
 Authors@R:
     person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0005-0405-6153"))
-Description: Downloads Australian federal election results from the Australian
+Description: Downloads House of Representatives results from the Australian
     Electoral Commission <https://results.aec.gov.au> and returns them as
-    tables with the same column names for every election. Covers the House of
-    Representatives and Senate from 2004 onwards, by division and by polling
-    place, with the distribution of preferences, plus by-elections from 2008
-    onwards and the 2023 referendum. Files are saved on first use, so later
-    calls do not need a connection.
+    tables with the same columns for every election since 2004. Covers first
+    preference, two-candidate and two-party votes by division and by polling
+    place, members elected, candidates, turnout, and polling place locations.
+    Compares any two elections, following divisions that changed their name.
+    Files are saved on first use, so later calls do not need a connection.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-AU
@@ -20,22 +20,14 @@ Depends:
     R (>= 4.1.0)
 Imports:
     cli,
-    httr2,
+    httr2 (>= 1.1.0),
     readr,
+    rlang (>= 1.1.0),
     tools,
     utils
 Suggests:
-    dplyr,
-    ggplot2,
-    purrr,
-    tidyr,
-    sf,
-    ozmaps,
-    knitr,
-    rmarkdown,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-VignetteBuilder: knitr
 URL: https://charlescoverdale.github.io/readaec/, https://github.com/charlescoverdale/readaec
 BugReports: https://github.com/charlescoverdale/readaec/issues
 Config/roxygen2/version: 8.1.0

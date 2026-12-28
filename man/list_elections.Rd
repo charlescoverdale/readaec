@@ -16,10 +16,6 @@ columns:
 election, and \code{"general"} otherwise.}
 \item{has_downloads}{\code{TRUE} for the elections this package can download
 (2004 onwards). 2001 is listed for reference.}
-
-The 2014 Western Australian Senate election is not listed, because it did
-not elect a House. \code{\link[=get_senate]{get_senate()}} and \code{\link[=get_senators_elected]{get_senators_elected()}} take
-\code{year = 2014} for it.
 }
 \description{
 List federal elections

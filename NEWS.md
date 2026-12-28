@@ -1,16 +1,47 @@
 # readaec (development version)
 
-This version changes results and the names of some columns. Read the first two
-sections before updating code that uses the package.
+This version removes functions, changes results and renames some columns. Read
+the first four sections before updating code that uses the package.
+
+## Cut to thirteen functions
+
+Version 0.2.1 had 25 functions. The package now does one thing: results of federal
+elections for the House of Representatives, by seat and by polling place. Fewer functions
+can be checked more thoroughly and kept working when the AEC changes its files.
+
+| Removed | Use instead |
+|---|---|
+| `get_enrolment()` | `get_turnout()`, whose `enrolment` column is the final roll |
+| `get_dop()` | The [scrutineer](https://github.com/charlescoverdale/scrutineer) package, which includes the full counts for 2016 to 2025 |
+| `get_senate()`, `get_senators_elected()` | The Senate files on the AEC's [results site](https://results.aec.gov.au). `get_candidates(chamber = "senate")` still says who stood and who won |
+| `list_by_elections()` and the four `get_by_election_` functions | The results page of the by-election on the AEC's site, which has every type of vote |
+| `list_referendums()`, `get_referendum_by_booth()`, `get_referendum_turnout()` | The 2023 referendum's pages on the AEC's site |
+
+The Richmond article is gone too, because it was built on `get_dop()`.
+
+## If you used a removed function
+
+These faults are in version 0.2.1:
+
+* By-election and referendum tables by polling place leave out postal and other
+  declaration votes, and the help did not say so. The referendum table adds up to
+  5,017,444 Yes votes, and the official result was 6,286,894.
+* `get_by_election_tpp()` gives a swing that is to Labor at some by-elections and
+  to the Coalition at others, without saying which.
+* `get_dop()` and `get_senators_elected()` give the Greens in Victoria the code
+  `GVIC`, so adding up `GRN` leaves them out.
+* `get_senate(2013)` and `get_senators_elected(2013)` include the Western
+  Australian result that was declared void in February 2014.
+* `get_senate()` splits a joint ticket between two party names. Add up its rows by
+  `state` and `group` (`ticket` up to 2019), not by party.
 
 ## Results that were wrong
 
 * The two-party swing had the wrong sign in some years. The AEC gives the swing
-  to whichever side was in government, and `get_tpp()`, `get_tpp_by_booth()` and
-  `get_by_election_tpp()` passed it on as if it always meant the same thing. The
-  column is now `alp_swing`, the swing to Labor, in every year. `swing` was the
-  swing to the Coalition in 2007, 2016, 2019 and 2022 and to Labor in 2010, 2013
-  and 2025.
+  to whichever side was in government, and `get_tpp()` and `get_tpp_by_booth()`
+  passed it on as if it always meant the same thing. The column is now
+  `alp_swing`, the swing to Labor, in every year. `swing` was the swing to the
+  Coalition in 2007, 2016, 2019 and 2022 and to Labor in 2010, 2013 and 2025.
 
 * `get_swing()` matched divisions by the AEC's number for them, which can change
   when the name does. Prospect and McMahon in 2010, six renamed divisions in 2019
@@ -31,20 +62,15 @@ sections before updating code that uses the package.
   points. Before, it marked only divisions that were new or abolished.
 
 * A new polling place, or a division with no earlier result, had its whole vote
-  as its swing, such as 57 points in Whitlam in 2019. Those are missing now, as
+  as its swing, such as 39 points in Whitlam in 2019. Those are missing now, as
   are the shares of polling places where nobody voted, which were 0.
 
-* Giving a filter two values, such as `state = c("VIC", "NSW")` in
-  `get_swing()`, dropped about half of the rows that should have been kept.
+* Giving two states, such as `state = c("VIC", "NSW")` in `get_swing()`, dropped
+  about half of the rows that should have been kept.
 
-* The Greens in Victoria had the code `GVIC` in `get_candidates()`, `get_dop()`
-  and `get_senators_elected()` and `GRN` in the tables of votes. Country Labor and
-  three small parties also had two codes. Each party has one code now.
-
-* `get_senate(2013)` and `get_senators_elected(2013)` return the result for
-  Western Australia that was declared void in February 2014. They still do,
-  because the AEC's files do, but they now say so. Use `year = 2014` for the
-  election that replaced it.
+* The Greens in Victoria had the code `GVIC` in `get_candidates()` and `GRN` in the
+  tables of votes. Country Labor and three small parties also had two codes. Each
+  party has one code now.
 
 * A few polling places had the coordinates 0, 0, which is in the Atlantic. They
   are missing now.
@@ -53,19 +79,17 @@ sections before updating code that uses the package.
 
 Every table now uses the same names for the same things. The division tables,
 such as `get_fp()` and `get_tpp()`, already used most of these. The polling
-place, by-election, candidate, member, Senate, enrolment and turnout tables used
-the AEC's own.
+place, candidate, member and turnout tables used the AEC's own.
 
 | Before | Now |
 |---|---|
 | `divisionnm` | `division` |
 | `divisionid` | `division_id` |
 | `stateab` | `state` |
-| `partyab` | `party` |
-| `partynm`, `partyname` | `party_name` |
+| `partyab` | `party` (`get_members_elected()` has both) |
+| `partynm` | `party_name` |
 | `givennm` | `given_name` |
 | `pollingplacenm` | `pollingplace` |
-| `ticket` (Senate, up to 2019) | `group` |
 | `totalvotes` | `total_votes` |
 | `australian labor party votes` and `percentage` | `alp_votes`, `alp_pct` |
 | `liberal/national coalition votes` and `percentage` | `lnp_votes`, `lnp_pct` |
@@ -77,66 +101,55 @@ candidate gives the wrong shares.
 
 ## New
 
-* `get_by_election_result()` gives the official result of all 24 by-elections since
-  2008, with every type of vote. The AEC's files, and so the other by-election
-  functions, leave out postal and other declaration votes: more than a quarter of
-  the vote in Gippsland in 2008. The help pages did not say so.
-
-* `get_referendum_result()` gives the official result of the 2023 referendum by
-  state. `get_referendum_by_booth()` holds only the votes cast at polling places.
-
 * The 2004 election. The package said that the AEC had no files for it. It does,
   in another folder.
 
-* The 2014 Western Australian Senate election, with `year = 2014` in
-  `get_senate()`, `get_senators_elected()` and
-  `get_candidates(chamber = "senate")`.
-
 * `options(readaec.base_url = )` reads from a copy of the AEC's site. When its own
-  is offline, the Internet Archive has most of the files. See `?readaec`.
+  is offline, the Internet Archive has most of the files. The error message gives
+  the line to run.
 
-* `get_fp_by_booth()`, `get_referendum_by_booth()` and `get_swing()` take several
-  states, and `get_polling_places()` and `get_swing()` several divisions, in
-  capitals or not.
+* `get_fp_by_booth()` and `get_swing()` take several states, and
+  `get_polling_places()` and `get_swing()` several divisions, in capitals or not.
+
+* `get_candidates(2014, chamber = "senate")` gives the election that replaced
+  Western Australia's void Senate result of 2013.
 
 ## Other fixes
 
-* When the AEC cannot be reached, a saved copy that is past its time limit is used
-  and its date is given. Before, it was an error. Error messages now say whether
-  there is no such file, the AEC refused, its site is offline, or the connection
-  failed.
+* A division that did not exist at the election is an error that suggests the
+  nearest name. Before, it gave a table with no rows. A year, state or other
+  argument that will not do is refused with a message that says what is wanted.
 
 * Downloads now stop with a clear message when the AEC sends a web page in
   place of a results file. When its results site is offline the AEC redirects
   every file to its home page, and readaec saved that page as the CSV: calls
   failed with "Can't rename columns that don't exist" or returned a
-  meaningless table, and kept doing so from the cache for up to 30 days after
-  the site came back. Web pages are no longer cached, and any already in the
-  cache are downloaded again.
+  meaningless table, and kept doing so from the saved copy for up to 30 days
+  after the site came back. Web pages are no longer saved, and any already saved
+  are downloaded again. So are files that are empty or are not one of the AEC's
+  tables.
+
+* When the AEC cannot be reached, a saved copy that is past its time limit is used
+  and its date is given. Before, it was an error. Error messages now say whether
+  there is no such file, the AEC refused, its site is offline, or the connection
+  failed. A lost connection is tried again, up to three times.
 
 * A download that is interrupted no longer replaces a good saved copy.
 
 * A column that the AEC removes or renames is an error that names it, not a table
-  without it.
+  without it. One that it adds is left out, so that a table has the same columns
+  at every election.
 
 * `clear_cache()` deletes only files that readaec downloaded. If you had
   pointed `options(readaec.cache_dir = )` at a folder that held your own
-  work, it deleted every file in it. The default cache folder was never
-  affected.
+  work, it deleted every file in it. The default folder was never affected.
 
-* A year or division that is missing, is text, or is several values at once is
-  refused with a message that says what is wanted.
+* Installing and checking the package needs no connection. The guide in version
+  0.2.1 downloaded results while the package was being built, so it could not be
+  built while the AEC's results site was offline.
 
-* Examples that download data no longer raise an error when the AEC is
-  unreachable.
-
-* The help for `get_senate()` now says how to add up a group's votes, and that a
-  joint ticket's rows have more than one party name.
-
-* The README said that eechidna is on CRAN and that The Tally Room is a source of
-  federal results. Neither was right. It is corrected.
-
-* The package no longer needs dplyr or glue.
+* The package no longer needs dplyr or glue. It now declares rlang, which its
+  messages use.
 
 # readaec 0.2.1
 
