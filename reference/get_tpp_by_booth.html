@@ -72,15 +72,30 @@ missing where nobody voted.</p></dd>
 
 <dt>alp_swing</dt>
 <dd><p>Swing to Labor in percentage points since the last
-election. Missing where the AEC has no earlier result for the polling
-place, such as a new one. The file does not say which those are: it gives
-the whole share as the swing. That also happens where the side had no
-votes at all last time, so a few very small places are missing too.</p></dd>
+election, as the AEC measures it. See the section on swings.</p></dd>
 
 <dt>year</dt>
 <dd><p>The election year.</p></dd>
 
 </dl></div>
+    <div class="section level2">
+    <h2 id="swings-at-polling-places">Swings at polling places<a class="anchor" aria-label="anchor" href="#swings-at-polling-places"></a></h2>
+
+
+<p>Four in five new polling places have a swing, though they have no earlier result.
+The AEC works out a share for them to start from, and the file does not say how or
+for which places. So use the swing of a new place with care: <code><a href="get_polling_places.html">get_polling_places()</a></code>
+for the election before shows whether it was there.</p>
+<p>For the rest of them the file gives the whole share as the swing, and <code>alp_swing</code> is
+missing. So it is where a side had no votes at all last time, at a few very small
+places.</p>
+<p>It is missing for every early voting centre (PPVC) in 2010, the first year with a
+result for each of them. The AEC measured those from the early votes of the whole
+division in 2007 and, in some divisions, from the wrong side's share: its file has a
+swing of 45 points against Labor in Mildura, where 2 or 3 is about right.</p>
+<p>A single row can also have a mistake in the count. In the 2025 file the centre at
+Wodonga, in Indi, has 1 vote for Labor out of 3,705.</p>
+    </div>
     <div class="section level2">
     <h2 id="which-votes-are-included">Which votes are included<a class="anchor" aria-label="anchor" href="#which-votes-are-included"></a></h2>
 

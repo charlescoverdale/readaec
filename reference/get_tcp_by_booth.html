@@ -59,7 +59,10 @@ copy on this computer. Useful while votes are being counted.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A tibble with two rows for each polling place, one for each of the
 division's last two candidates. The columns are as in <code><a href="get_fp_by_booth.html">get_fp_by_booth()</a></code>,
-except <code>formal</code>.</p>
+except <code>formal</code>. <code>swing</code> is as the AEC gives it: at a place with no earlier result, or
+where the last two candidates are from other parties than last time, the whole share
+can appear as the swing. It is missing at early voting centres in 2010, for the reason
+in <code><a href="get_tpp_by_booth.html">get_tpp_by_booth()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="which-votes-are-included">Which votes are included<a class="anchor" aria-label="anchor" href="#which-votes-are-included"></a></h2>

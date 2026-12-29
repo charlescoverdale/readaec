@@ -25,7 +25,11 @@ get_tcp_by_booth(year, refresh = FALSE)
 A tibble with two rows for each polling place, one for each of the
 division's last two candidates. The columns are as in
 [`get_fp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_fp_by_booth.md),
-except `formal`.
+except `formal`. `swing` is as the AEC gives it: at a place with no
+earlier result, or where the last two candidates are from other parties
+than last time, the whole share can appear as the swing. It is missing
+at early voting centres in 2010, for the reason in
+[`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md).
 
 ## Which votes are included
 

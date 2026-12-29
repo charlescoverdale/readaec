@@ -34,6 +34,9 @@ other columns are as in
 with `pollingplaceid` and `pollingplace` added and `ordinaryvotes` the
 only count. `pollingplaceid` matches
 [`get_polling_places()`](https://charlescoverdale.github.io/readaec/reference/get_polling_places.md).
+`swing` is as the AEC gives it: see
+[`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md)
+on what it is measured from.
 
 ## Which votes are included
 

@@ -81,6 +81,16 @@ These faults are in version 0.2.1:
   are missing now, as are the shares of polling places where nobody
   voted, which were 0.
 
+- Early voting centres in 2010 have no swing in
+  [`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md)
+  and
+  [`get_tcp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tcp_by_booth.md).
+  It was the first election with a result for each. The AEC’s files
+  measure them from the early votes of the whole division in 2007 and,
+  in some divisions, from the wrong side’s share: Mildura had a swing of
+  45 points against Labor. The help also says that most new polling
+  places do have a swing, from a share that the AEC does not explain.
+
 - Giving two states, such as `state = c("VIC", "NSW")` in
   [`get_swing()`](https://charlescoverdale.github.io/readaec/reference/get_swing.md),
   dropped about half of the rows that should have been kept.
