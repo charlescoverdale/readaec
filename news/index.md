@@ -76,12 +76,12 @@ These faults are in version 0.2.1:
   0.1 points. Before, it marked only divisions that were new or
   abolished.
 
-- A new polling place, or a division with no earlier result, had its
-  whole vote as its swing, such as 39 points in Whitlam in 2019. Those
-  are missing now, as are the shares of polling places where nobody
-  voted, which were 0.
+- Some new polling places, and divisions with no earlier result, had
+  their whole vote as their swing, such as 39 points in Whitlam in 2019.
+  Those are missing now, as are the shares of polling places where
+  nobody voted, which were 0.
 
-- Early voting centres in 2010 have no swing in
+- The 682 early voting centres of 2010 have no swing in
   [`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md)
   and
   [`get_tcp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tcp_by_booth.md).

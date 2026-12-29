@@ -57,11 +57,11 @@ For the rest of them the file gives the whole share as the swing, and
 `alp_swing` is missing. So it is where a side had no votes at all last
 time, at a few very small places.
 
-It is missing for every early voting centre (PPVC) in 2010, the first
-year with a result for each of them. The AEC measured those from the
-early votes of the whole division in 2007 and, in some divisions, from
-the wrong side's share: its file has a swing of 45 points against Labor
-in Mildura, where 2 or 3 is about right.
+It is missing for every early voting centre in 2010 ("PPVC" or "PREPOLL"
+in the name), the first year with a result for each of them. The AEC
+measured those from the early votes of the whole division in 2007 and,
+in some divisions, from the wrong side's share: its file has a swing of
+45 points against Labor in Mildura, where 2 or 3 is about right.
 
 A single row can also have a mistake in the count. In the 2025 file the
 centre at Wodonga, in Indi, has 1 vote for Labor out of 3,705.

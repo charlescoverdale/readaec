@@ -34,9 +34,9 @@ other columns are as in
 with `pollingplaceid` and `pollingplace` added and `ordinaryvotes` the
 only count. `pollingplaceid` matches
 [`get_polling_places()`](https://charlescoverdale.github.io/readaec/reference/get_polling_places.md).
-`swing` is as the AEC gives it: see
-[`get_tpp_by_booth()`](https://charlescoverdale.github.io/readaec/reference/get_tpp_by_booth.md)
-on what it is measured from.
+`swing` is as the AEC gives it: at a place with no earlier result the
+whole share can appear as the swing, and early voting centres in 2010
+are measured from the early votes of the whole division in 2007.
 
 ## Which votes are included
 
