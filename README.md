@@ -56,8 +56,7 @@ tpp <- read.csv(paste0(site, "HouseTppByDivisionDownload-31496.csv"), skip = 1)
 tpp <- get_tpp(2025)
 ```
 
-Other packages cover federal elections too, and each of these is the
-better choice for its own question:
+Other packages cover federal elections too:
 
 - [ausPH](https://CRAN.R-project.org/package=ausPH), by Pat Leslie,
   reads the Parliamentary Handbook. It has the two-candidate result in
@@ -74,7 +73,7 @@ better choice for its own question:
   each seat. It left CRAN in October 2023 and can be installed from
   GitHub
 
-`readaec` covers the House of Representatives, plus the list of
+We built `readaec` for the House of Representatives, plus the list of
 candidates for the Senate. For the House it has every type of count and
 every polling place, and does the matching up: one direction for the
 swing, one code for each party, and seats followed through changes of
