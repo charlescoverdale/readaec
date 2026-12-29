@@ -7,48 +7,36 @@ downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.or
 [![Total
 Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec)
 [![Lifecycle:
-stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/MIT)
 
-Australian federal election results in R, from the Australian Electoral
-Commission (AEC): every seat and every polling place, 2004 to 2025.
+**This package is experimental.** It reads files whose addresses and
+layouts change, so a function can stop working until the package is
+updated.
 
-## Australia publishes every vote. The files do not quite match.
+Read the results of Australian federal elections from 2004 to 2025 into
+R, for every seat and every polling place, from the Australian Electoral
+Commission (AEC).
 
-Voting is compulsory in Australia, so an election is close to a census
-of political opinion: in 2025, 16.4 million people voted, 91 per cent of
-those enrolled. The AEC publishes how they voted in every seat, and at
-each of about 7,000 polling places down to the local school hall, with
-its address and coordinates.
+## About the data
 
-Voters number the candidates in order of preference, so there are three
-results to tell apart:
+The AEC publishes how people voted in every seat, and at each of about
+7,000 polling places, with their addresses and coordinates. Voters
+number the candidates in order of preference, so there are three kinds
+of result:
 
-- **First preferences**: who each voter put first
-- **Two-candidate**: the last two candidates standing, once everyone
-  else’s votes have passed to the next preference marked. This decides
-  the seat
-- **Two-party**: the same, but always between Labor and the Coalition
-  (the Liberal and National parties), so that every seat can be compared
+- First preferences: who each voter put first
+- Two-candidate: the last two candidates left after preferences are
+  passed on. This decides the seat
+- Two-party: the same, but always between Labor and the Coalition, so
+  that seats can be compared
 
-The AEC gives each of these as a CSV file. The trouble starts when you
-put two of them together:
-
-- **The address does not say which election it is.** Each sits under an
-  internal number: 31496 is 2025
-- **The swing changes sides.** The two-party file gives the swing to
-  Labor in 2025 and the swing to the Coalition in 2022, under the same
-  column name
-- **Parties change code.** The Greens in Victoria are `GRN` in the file
-  of votes and `GVIC` in the file of candidates
-- **Seats change name and shape.** Batman became Cooper in 2019.
-  Boundaries move too, and the plain change in votes can then mislead
-- **Spoiled ballots look like a candidate.** They have a row of their
-  own, with the surname “Informal”
-
-`readaec` finds the files, saves them on your computer, and returns
-tables that mean the same thing in every year.
+Each is a separate file for each election. `readaec` downloads the
+files, saves them, and returns data frames that are the same for every
+year. It corrects for differences between the files: the direction of
+the swing, the codes of the parties, seats that changed name, and
+spoiled ballots listed as if they were a candidate.
 
 ## How is this different from what already exists?
 
@@ -66,8 +54,7 @@ tpp <- read.csv(paste0(site, "HouseTppByDivisionDownload-31496.csv"), skip = 1)
 tpp <- get_tpp(2025)
 ```
 
-Other packages cover federal elections too, and each of these is the
-better choice for its own question:
+Other packages cover federal elections too:
 
 - [ausPH](https://CRAN.R-project.org/package=ausPH), by Pat Leslie,
   reads the Parliamentary Handbook. It has the two-candidate result in
@@ -84,7 +71,7 @@ better choice for its own question:
   each seat. It left CRAN in October 2023 and can be installed from
   GitHub
 
-`readaec` covers the House of Representatives, plus the list of
+We built `readaec` for the House of Representatives, plus the list of
 candidates for the Senate. For the House it has every type of count and
 every polling place, and does the matching up: one direction for the
 swing, one code for each party, and seats followed through changes of
@@ -143,20 +130,14 @@ shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
   c(year = year, 100 * tapply(votes$total_votes, side, sum) / sum(votes$total_votes))
 })
 shares <- as.data.frame(t(shares))
-
-colours <- c(Labor = "#c8322b", Coalition = "#1f4e79", `Everyone else` = "#8a7a1f")
-par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
-matplot(shares$year, shares[names(colours)], type = "o", pch = 16, lty = 1, lwd = 2, col = colours,
-        ylim = c(0, 50), yaxs = "i", xaxt = "n", xlab = "", ylab = "Per cent")
-axis(1, shares$year)
-text(2005.6, c(37.5, 48.5, 11.5), names(colours), col = colours, font = 2)
-title("Share of first preference votes", adj = 0, font.main = 1)
 ```
 
 ![Line chart of the share of first preference votes at each federal
 election from 2004 to 2025. The Coalition and Labor both fall over the
 period, while the share for everyone else more than doubles and passes
 the Coalition in 2025.](reference/figures/README-parties-1.png)
+
+_(The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/readaec/blob/main/README.Rmd).)
 
 In 2004, 16 per cent of formal votes put someone other than Labor or the
 Coalition first. In 2025 it was 34 per cent, and for the first time in
@@ -232,15 +213,6 @@ places <- cbind(places, votes[as.character(places$pollingplaceid), ])
 places <- subset(places, latitude > -33.83 & latitude < -33.69)
 
 ahead <- c("Kapterian", "Tied", "Boele")[2 + sign(places$BOELE - places$KAPTERIAN)]
-colours <- c(Boele = "#1b8a83", Kapterian = "#1f4e79", Tied = "grey60")
-par(mar = c(4, 5, 2.5, 1), las = 1, bty = "l")
-plot(places$longitude, places$latitude, asp = 1.2, pch = 21, col = "white", bg = colours[ahead],
-     cex = sqrt(places$BOELE + places$KAPTERIAN) / 14, xlab = "Longitude", ylab = "")
-mtext("Latitude", side = 2, line = 4, las = 0)
-text(c(151.095, 151.169, 151.165, 151.212), c(-33.7105, -33.7305, -33.7495, -33.796),
-     c("Wahroonga", "St Ives", "Gordon", "Willoughby"), adj = 0)
-legend("topright", names(colours), pch = 21, pt.bg = colours, col = "white", pt.cex = 2, bty = "n")
-title("Who led at each polling place in Bradfield, 2025", adj = 0, font.main = 1)
 ```
 
 ![Map of polling places in Bradfield in 2025. Each circle is sized by
