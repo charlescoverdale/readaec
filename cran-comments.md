@@ -1,29 +1,27 @@
-# CRAN submission comments: readaec 0.2.1
+# CRAN submission comments: readaec 0.3.0
 
 ## Reason for this submission
 
-Bug-fix release. Downloads from the Australian Electoral Commission now
-time out instead of hanging the R session when a server stalls, and the
-download cache now expires after 30 days (configurable with
-`options(readaec.cache_ttl = )`), so users no longer keep a file they
-downloaded before the AEC finished counting or revised it. Details in
-NEWS.md.
+Professor Ripley wrote on 27 December 2026 that readaec 0.2.1 fails its checks
+because a vignette downloads data while it is being built, and asked for a
+correction before 17 January 2027.
+
+* The vignette has been removed.
+* No example or test on CRAN uses the internet. Examples that download run only in
+  an interactive session (`@examplesIf interactive()`), and the tests that do so are
+  skipped unless an environment variable is set.
+* When the Australian Electoral Commission's site is down, functions stop with an
+  error that says so, or use a saved copy with a warning.
+* The package was checked with no internet connection, and with every website
+  answering with the wrong page.
+
+This version also removes functions and corrects results. NEWS.md lists both.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note (`R CMD check --as-cran --run-donttest`
-with the remote incoming checks, R 4.5.2, macOS). The NOTE is local
-tooling: HTML Tidy on this machine is too old to validate the HTML
-manual.
+0 errors | 0 warnings | 0 notes
+(`R CMD check --as-cran`, R 4.5.2, macOS)
 
-## Notes on internet access
-
-All data-fetching functions download CSV files from the AEC's public
-results website <https://results.aec.gov.au>. Examples that make network
-requests are wrapped in `\donttest{}` with caching redirected to
-`tempdir()`, so no files are written to the user's home filespace.
-Network-dependent tests are skipped on CRAN via `skip_on_cran()`.
-
-## Downstream dependencies
+## Reverse dependencies
 
 None on CRAN.

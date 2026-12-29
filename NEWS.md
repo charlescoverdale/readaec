@@ -65,6 +65,13 @@ These faults are in version 0.2.1:
   as its swing, such as 39 points in Whitlam in 2019. Those are missing now, as
   are the shares of polling places where nobody voted, which were 0.
 
+* Early voting centres in 2010 have no swing in `get_tpp_by_booth()` and
+  `get_tcp_by_booth()`. It was the first election with a result for each. The AEC's
+  files measure them from the early votes of the whole division in 2007 and, in some
+  divisions, from the wrong side's share: Mildura had a swing of 45 points against
+  Labor. The help also says that most new polling places do have a swing, from a share
+  that the AEC does not explain.
+
 * Giving two states, such as `state = c("VIC", "NSW")` in `get_swing()`, dropped
   about half of the rows that should have been kept.
 

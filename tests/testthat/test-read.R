@@ -60,14 +60,15 @@ test_that("two-party swings are to Labor whichever side the file is about", {
   columns <- c("division_id", AEC_TWO_PARTY, "swing")
   a <- aec_alp_swing(aec_read(csv(
     "m", paste0("DivisionID,", labor, coalition, "TotalVotes,Swing"),
-    "1,55,55,45,45,100,2.5", "2,55,55,45,45,100,55", "3,0,0,0,0,0,0"
+    "1,55,55,45,45,100,2.5", "2,55,55,45,45,100,55", "3,0,0,0,0,0,0", "4,55,55,45,45,100,-45"
   ), columns))
   b <- aec_alp_swing(aec_read(csv(
     "m", paste0("DivisionID,", coalition, labor, "TotalVotes,Swing"),
-    "1,45,45,55,55,100,-2.5", "2,45,45,55,55,100,45", "3,0,0,0,0,0,0"
+    "1,45,45,55,55,100,-2.5", "2,45,45,55,55,100,45", "3,0,0,0,0,0,0", "4,45,45,55,55,100,45"
   ), columns))
-  # The second had no earlier result, the third no votes
-  expect_identical(a$alp_swing, c(2.5, NA, NA))
+  # The second had no earlier result, the third no votes. In the fourth the swing is
+  # the other side's whole share, which comes to the same.
+  expect_identical(a$alp_swing, c(2.5, NA, NA, NA))
   expect_identical(b$alp_swing, a$alp_swing)
-  expect_identical(b$alp_pct, c(55, 55, NA))
+  expect_identical(b$alp_pct, c(55, 55, NA, 55))
 })

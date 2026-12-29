@@ -15,7 +15,10 @@ copy on this computer. Useful while votes are being counted.}
 \value{
 A tibble with two rows for each polling place, one for each of the
 division's last two candidates. The columns are as in \code{\link[=get_fp_by_booth]{get_fp_by_booth()}},
-except \code{formal}.
+except \code{formal}. \code{swing} is as the AEC gives it: at a place with no earlier result, or
+where the last two candidates are from other parties than last time, the whole share
+can appear as the swing. It is missing at early voting centres in 2010, for the reason
+in \code{\link[=get_tpp_by_booth]{get_tpp_by_booth()}}.
 }
 \description{
 Get two-candidate preferred votes by polling place

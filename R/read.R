@@ -137,15 +137,14 @@ aec_mark_formal <- function(df) {
 # 2004, 2007 and 2016 to 2022, Labor in 2010, 2013 and 2025. Return the swing to
 # Labor in every year.
 #
-# Where there was no earlier result (a new polling place, or a division the AEC
-# gave no notional result) the file repeats the share as the swing, as if the
+# Where there was no earlier result (some new polling places, or a division the
+# AEC gave no notional result) the file repeats the share as the swing, as if the
 # share had been nought before. Those swings are missing here. So are the shares
 # of polling places that took no votes, which the file gives as nought.
 aec_alp_swing <- function(df) {
   labor_first <- match("alp_votes", names(df)) < match("lnp_votes", names(df))
   share <- if (labor_first) df$alp_pct else df$lnp_pct
-  swing <- df$swing
-  swing[abs(swing - share) < 0.005] <- NA
+  swing <- aec_real_swing(df$swing, share)
   empty <- df$total_votes %in% 0
   swing[empty] <- NA
   df$alp_pct[empty] <- NA
@@ -153,6 +152,21 @@ aec_alp_swing <- function(df) {
   df$alp_swing <- if (labor_first) swing else -swing
   df
 }
+
+# A swing of the whole share, for the side it belongs to or for the other, means that
+# the share was 0 or 100 before: there was nothing to measure it from.
+aec_real_swing <- function(swing, share) {
+  before <- share - swing
+  swing[before < 0.005 | before > 99.995] <- NA
+  swing
+}
+
+# 2010 was the first election with results for each early voting centre. The AEC's
+# two-party and two-candidate files measure them from the whole division's early
+# votes in 2007, and in some divisions from the wrong side's share of them: Mildura,
+# where Labor had 26 per cent, has a swing of -45. Its files of first preferences do not
+# have the fault. Early voting centres are the places with PPVC in their name.
+aec_early_2010 <- function(df, year) year == 2010 & grepl("PPVC", df$pollingplace, fixed = TRUE)
 
 # --- Arguments ---------------------------------------------------------------
 

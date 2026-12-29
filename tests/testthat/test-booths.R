@@ -37,6 +37,23 @@ test_that("places with no votes or no earlier result have no share or swing", {
   expect_identical(c(new$alp_pct, new$alp_swing), c(66.93, NA))
 })
 
+test_that("early voting centres in 2010 have no swing between the two sides", {
+  dir <- local_aec_files()
+  tpp <- readLines(file.path(dir, "HouseTppByPollingPlaceDownload-27966.csv"), warn = FALSE)
+  tcp <- readLines(file.path(dir, "HouseTcpByCandidateByPollingPlaceDownload-27966.csv"), warn = FALSE)
+  writeLines(tpp, file.path(dir, "HouseTppByPollingPlaceDownload-15508.csv"))
+  writeLines(tcp, file.path(dir, "HouseTcpByCandidateByPollingPlaceDownload-15508.csv"))
+  for (f in list(get_tpp_by_booth, get_tcp_by_booth)) {
+    now <- f(2022)
+    then <- f(2010)
+    swing <- intersect(names(now), c("alp_swing", "swing"))
+    early <- grepl("PPVC", now$pollingplace)
+    expect_true(any(early) && any(!is.na(now[[swing]][early])))
+    expect_true(all(is.na(then[[swing]][early])))
+    expect_identical(then[[swing]][!early], now[[swing]][!early])
+  }
+})
+
 test_that("places at 0, 0 have no coordinates, and 2004 has none at all", {
   local_aec_files()
   p <- get_polling_places(2022)

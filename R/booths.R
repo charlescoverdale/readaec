@@ -19,7 +19,8 @@ AEC_PLACE <- c("pollingplaceid", "pollingplace")
 #'   informal votes. `formal` is `FALSE` on the rows for informal votes. The
 #'   other columns are as in [get_fp()], with `pollingplaceid` and
 #'   `pollingplace` added and `ordinaryvotes` the only count. `pollingplaceid`
-#'   matches [get_polling_places()].
+#'   matches [get_polling_places()]. `swing` is as the AEC gives it: see [get_tpp_by_booth()]
+#'   on what it is measured from.
 #' @export
 #' @examplesIf interactive()
 #' get_fp_by_booth(2022, state = "TAS")
@@ -38,15 +39,19 @@ get_fp_by_booth <- function(year, state = NULL, refresh = FALSE) {
 #' @inheritParams get_fp
 #' @return A tibble with two rows for each polling place, one for each of the
 #'   division's last two candidates. The columns are as in [get_fp_by_booth()],
-#'   except `formal`.
+#'   except `formal`. `swing` is as the AEC gives it: at a place with no earlier result, or
+#'   where the last two candidates are from other parties than last time, the whole share
+#'   can appear as the swing. It is missing at early voting centres in 2010, for the reason
+#'   in [get_tpp_by_booth()].
 #' @export
 #' @examplesIf interactive()
 #' booths <- get_tcp_by_booth(2022)
 #' subset(booths, division == "Kooyong")
 get_tcp_by_booth <- function(year, refresh = FALSE) {
   columns <- c(AEC_WHERE, AEC_PLACE, AEC_WHO, "ordinaryvotes", "swing")
-  aec_finish(aec_table(aec_event(year), "HouseTcpByCandidateByPollingPlace", columns, refresh),
-             columns, year)
+  df <- aec_table(aec_event(year), "HouseTcpByCandidateByPollingPlace", columns, refresh)
+  df$swing[aec_early_2010(df, year)] <- NA
+  aec_finish(df, columns, year)
 }
 
 #' Get two-party preferred votes by polling place
@@ -63,11 +68,25 @@ get_tcp_by_booth <- function(year, refresh = FALSE) {
 #'     for Labor and for the Coalition, as in [get_tpp()]. The shares are
 #'     missing where nobody voted.}
 #'   \item{alp_swing}{Swing to Labor in percentage points since the last
-#'     election. Missing where the AEC has no earlier result for the polling
-#'     place, such as a new one. The file does not say which those are: it gives
-#'     the whole share as the swing. That also happens where the side had no
-#'     votes at all last time, so a few very small places are missing too.}
+#'     election, as the AEC measures it. See the section on swings.}
 #'   \item{year}{The election year.}
+#' @section Swings at polling places:
+#' Four in five new polling places have a swing, though they have no earlier result.
+#' The AEC works out a share for them to start from, and the file does not say how or
+#' for which places. So use the swing of a new place with care: [get_polling_places()]
+#' for the election before shows whether it was there.
+#'
+#' For the rest of them the file gives the whole share as the swing, and `alp_swing` is
+#' missing. So it is where a side had no votes at all last time, at a few very small
+#' places.
+#'
+#' It is missing for every early voting centre (PPVC) in 2010, the first year with a
+#' result for each of them. The AEC measured those from the early votes of the whole
+#' division in 2007 and, in some divisions, from the wrong side's share: its file has a
+#' swing of 45 points against Labor in Mildura, where 2 or 3 is about right.
+#'
+#' A single row can also have a mistake in the count. In the 2025 file the centre at
+#' Wodonga, in Indi, has 1 vote for Labor out of 3,705.
 #' @export
 #' @examplesIf interactive()
 #' booths <- get_tpp_by_booth(2022)
@@ -75,7 +94,9 @@ get_tcp_by_booth <- function(year, refresh = FALSE) {
 get_tpp_by_booth <- function(year, refresh = FALSE) {
   columns <- c(AEC_WHERE, AEC_PLACE, AEC_TWO_PARTY)
   df <- aec_table(aec_event(year), "HouseTppByPollingPlace", c(columns, "swing"), refresh)
-  aec_finish(aec_alp_swing(df), c(columns, "alp_swing"), year)
+  df <- aec_alp_swing(df)
+  df$alp_swing[aec_early_2010(df, year)] <- NA
+  aec_finish(df, c(columns, "alp_swing"), year)
 }
 
 #' Get polling place locations

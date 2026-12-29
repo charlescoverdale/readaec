@@ -64,11 +64,13 @@ A tibble with one row per candidate: `state`, `party`, `party_name`, `candidatei
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 house <- get_candidates(2022)
 subset(house, division == "Kooyong")
 
 senate <- get_candidates(2022, chamber = "senate")
 subset(senate, elected == "Y" & state == "ACT")
+}) # examplesIf
 ```
 
 ---
@@ -107,10 +109,12 @@ A tibble with one row per candidate and one for informal votes in each division:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 fp <- subset(get_fp(2022), formal)
 
 # Labor's share of the national vote
 100 * sum(fp$total_votes[fp$party == "ALP"]) / sum(fp$total_votes)
+}) # examplesIf
 ```
 
 ---
@@ -135,12 +139,14 @@ get_fp_by_booth(year, state = NULL, refresh = FALSE)
 
 **Returns**
 
-A tibble with one row per candidate at each polling place, and one for informal votes. `formal` is `FALSE` on the rows for informal votes. The other columns are as in `get_fp()`, with `pollingplaceid` and `pollingplace` added and `ordinaryvotes` the only count. `pollingplaceid` matches `get_polling_places()`.
+A tibble with one row per candidate at each polling place, and one for informal votes. `formal` is `FALSE` on the rows for informal votes. The other columns are as in `get_fp()`, with `pollingplaceid` and `pollingplace` added and `ordinaryvotes` the only count. `pollingplaceid` matches `get_polling_places()`. `swing` is as the AEC gives it: see `get_tpp_by_booth()` on what it is measured from.
 
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 get_fp_by_booth(2022, state = "TAS")
+}) # examplesIf
 ```
 
 ---
@@ -169,8 +175,10 @@ A tibble with one row per seat: `division_id`, `division`, `state`, `candidateid
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 members <- get_members_elected(2022)
 sort(table(members$party), decreasing = TRUE)
+}) # examplesIf
 ```
 
 ---
@@ -200,7 +208,9 @@ A tibble with one row per polling place: `state`, `division_id`, `division`, `po
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 get_polling_places(2022, division = c("Kooyong", "Higgins"))
+}) # examplesIf
 ```
 
 ---
@@ -244,6 +254,7 @@ A tibble with one row per division, largest swing first:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 # Every division, 2022 to 2025
 get_swing(2022, 2025)
 
@@ -252,6 +263,7 @@ get_swing(2022, 2025, state = c("VIC", "NSW"))
 
 # One seat over a longer period
 get_swing(2013, 2025, division = "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -280,7 +292,9 @@ A tibble with two rows per division and the columns of `get_fp()`, except `forma
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 subset(get_tcp(2022), division == "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -304,13 +318,15 @@ get_tcp_by_booth(year, refresh = FALSE)
 
 **Returns**
 
-A tibble with two rows for each polling place, one for each of the division's last two candidates. The columns are as in `get_fp_by_booth()`, except `formal`.
+A tibble with two rows for each polling place, one for each of the division's last two candidates. The columns are as in `get_fp_by_booth()`, except `formal`. `swing` is as the AEC gives it: at a place with no earlier result, or where the last two candidates are from other parties than last time, the whole share can appear as the swing. It is missing at early voting centres in 2010, for the reason in `get_tpp_by_booth()`.
 
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 booths <- get_tcp_by_booth(2022)
 subset(booths, division == "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -347,10 +363,12 @@ A tibble with one row per division:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 tpp <- get_tpp(2022)
 
 # The national result
 100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+}) # examplesIf
 ```
 
 ---
@@ -378,14 +396,16 @@ A tibble with one row per polling place:
 
 - `state, division_id, division, pollingplaceid, pollingplace`: Where the votes were cast.
 - `alp_votes, alp_pct, lnp_votes, lnp_pct, total_votes`: Votes and shares for Labor and for the Coalition, as in `get_tpp()`. The shares are missing where nobody voted.
-- `alp_swing`: Swing to Labor in percentage points since the last election. Missing where the AEC has no earlier result for the polling place, such as a new one. The file does not say which those are: it gives the whole share as the swing. That also happens where the side had no votes at all last time, so a few very small places are missing too.
+- `alp_swing`: Swing to Labor in percentage points since the last election, as the AEC measures it. See the section on swings.
 - `year`: The election year.
 
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 booths <- get_tpp_by_booth(2022)
 subset(booths, division == "Bean")
+}) # examplesIf
 ```
 
 ---
@@ -414,8 +434,10 @@ A tibble with one row per division: `division_id`, `division`, `state`, `enrolme
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 turnout <- get_turnout(2022)
 head(turnout[order(turnout$turnoutpercentage), ])
+}) # examplesIf
 ```
 
 ---

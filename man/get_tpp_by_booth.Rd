@@ -20,16 +20,33 @@ votes were cast.}
 for Labor and for the Coalition, as in \code{\link[=get_tpp]{get_tpp()}}. The shares are
 missing where nobody voted.}
 \item{alp_swing}{Swing to Labor in percentage points since the last
-election. Missing where the AEC has no earlier result for the polling
-place, such as a new one. The file does not say which those are: it gives
-the whole share as the swing. That also happens where the side had no
-votes at all last time, so a few very small places are missing too.}
+election, as the AEC measures it. See the section on swings.}
 \item{year}{The election year.}
 }
 \description{
 Votes for Labor and for the Coalition at every polling place once preferences
 are passed on to one or the other.
 }
+\section{Swings at polling places}{
+
+Four in five new polling places have a swing, though they have no earlier result.
+The AEC works out a share for them to start from, and the file does not say how or
+for which places. So use the swing of a new place with care: \code{\link[=get_polling_places]{get_polling_places()}}
+for the election before shows whether it was there.
+
+For the rest of them the file gives the whole share as the swing, and \code{alp_swing} is
+missing. So it is where a side had no votes at all last time, at a few very small
+places.
+
+It is missing for every early voting centre (PPVC) in 2010, the first year with a
+result for each of them. The AEC measured those from the early votes of the whole
+division in 2007 and, in some divisions, from the wrong side's share: its file has a
+swing of 45 points against Labor in Mildura, where 2 or 3 is about right.
+
+A single row can also have a mistake in the count. In the 2025 file the centre at
+Wodonga, in Indi, has 1 vote for Labor out of 3,705.
+}
+
 \section{Which votes are included}{
 
 The AEC's polling place files hold ordinary votes only: those cast in person
