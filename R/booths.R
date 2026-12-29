@@ -19,8 +19,9 @@ AEC_PLACE <- c("pollingplaceid", "pollingplace")
 #'   informal votes. `formal` is `FALSE` on the rows for informal votes. The
 #'   other columns are as in [get_fp()], with `pollingplaceid` and
 #'   `pollingplace` added and `ordinaryvotes` the only count. `pollingplaceid`
-#'   matches [get_polling_places()]. `swing` is as the AEC gives it: see [get_tpp_by_booth()]
-#'   on what it is measured from.
+#'   matches [get_polling_places()]. `swing` is as the AEC gives it: at a place with no
+#'   earlier result the whole share can appear as the swing, and early voting centres in
+#'   2010 are measured from the early votes of the whole division in 2007.
 #' @export
 #' @examplesIf interactive()
 #' get_fp_by_booth(2022, state = "TAS")
@@ -80,8 +81,8 @@ get_tcp_by_booth <- function(year, refresh = FALSE) {
 #' missing. So it is where a side had no votes at all last time, at a few very small
 #' places.
 #'
-#' It is missing for every early voting centre (PPVC) in 2010, the first year with a
-#' result for each of them. The AEC measured those from the early votes of the whole
+#' It is missing for every early voting centre in 2010 ("PPVC" or "PREPOLL" in the
+#' name), the first year with a result for each of them. The AEC measured those from the early votes of the whole
 #' division in 2007 and, in some divisions, from the wrong side's share: its file has a
 #' swing of 45 points against Labor in Mildura, where 2 or 3 is about right.
 #'

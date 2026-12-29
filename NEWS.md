@@ -61,11 +61,11 @@ These faults are in version 0.2.1:
   `redistribution_flag` is `TRUE` wherever the two differ by more than 0.1
   points. Before, it marked only divisions that were new or abolished.
 
-* A new polling place, or a division with no earlier result, had its whole vote
-  as its swing, such as 39 points in Whitlam in 2019. Those are missing now, as
+* Some new polling places, and divisions with no earlier result, had their whole vote
+  as their swing, such as 39 points in Whitlam in 2019. Those are missing now, as
   are the shares of polling places where nobody voted, which were 0.
 
-* Early voting centres in 2010 have no swing in `get_tpp_by_booth()` and
+* The 682 early voting centres of 2010 have no swing in `get_tpp_by_booth()` and
   `get_tcp_by_booth()`. It was the first election with a result for each. The AEC's
   files measure them from the early votes of the whole division in 2007 and, in some
   divisions, from the wrong side's share: Mildura had a swing of 45 points against

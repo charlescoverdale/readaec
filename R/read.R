@@ -165,8 +165,10 @@ aec_real_swing <- function(swing, share) {
 # two-party and two-candidate files measure them from the whole division's early
 # votes in 2007, and in some divisions from the wrong side's share of them: Mildura,
 # where Labor had 26 per cent, has a swing of -45. Its files of first preferences do not
-# have the fault. Early voting centres are the places with PPVC in their name.
-aec_early_2010 <- function(df, year) year == 2010 & grepl("PPVC", df$pollingplace, fixed = TRUE)
+# have the fault. There were 682 such centres, type 5 in the file of polling places: 531
+# have PPVC in their name and 151 are called "Divisional Office (PREPOLL)", or in one
+# case "Assistant Divisional Office (PREPOLL)". No other place has either word.
+aec_early_2010 <- function(df, year) year == 2010 & grepl("PPVC|PREPOLL", df$pollingplace)
 
 # --- Arguments ---------------------------------------------------------------
 

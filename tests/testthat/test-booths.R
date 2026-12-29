@@ -39,15 +39,18 @@ test_that("places with no votes or no earlier result have no share or swing", {
 
 test_that("early voting centres in 2010 have no swing between the two sides", {
   dir <- local_aec_files()
-  tpp <- readLines(file.path(dir, "HouseTppByPollingPlaceDownload-27966.csv"), warn = FALSE)
-  tcp <- readLines(file.path(dir, "HouseTcpByCandidateByPollingPlaceDownload-27966.csv"), warn = FALSE)
+  # In 2010 each division's own office was one of them, under this name
+  rename <- function(x) sub("Richmond KOOYONG PPVC", "Divisional Office (PREPOLL)", x, fixed = TRUE)
+  tpp <- rename(readLines(file.path(dir, "HouseTppByPollingPlaceDownload-27966.csv"), warn = FALSE))
+  tcp <- rename(readLines(file.path(dir, "HouseTcpByCandidateByPollingPlaceDownload-27966.csv"), warn = FALSE))
   writeLines(tpp, file.path(dir, "HouseTppByPollingPlaceDownload-15508.csv"))
   writeLines(tcp, file.path(dir, "HouseTcpByCandidateByPollingPlaceDownload-15508.csv"))
   for (f in list(get_tpp_by_booth, get_tcp_by_booth)) {
     now <- f(2022)
     then <- f(2010)
     swing <- intersect(names(now), c("alp_swing", "swing"))
-    early <- grepl("PPVC", now$pollingplace)
+    early <- grepl("PPVC", now$pollingplace) | then$pollingplace == "Divisional Office (PREPOLL)"
+    expect_true("Divisional Office (PREPOLL)" %in% then$pollingplace)
     expect_true(any(early) && any(!is.na(now[[swing]][early])))
     expect_true(all(is.na(then[[swing]][early])))
     expect_identical(then[[swing]][!early], now[[swing]][!early])

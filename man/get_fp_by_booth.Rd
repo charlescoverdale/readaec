@@ -20,8 +20,9 @@ A tibble with one row per candidate at each polling place, and one for
 informal votes. \code{formal} is \code{FALSE} on the rows for informal votes. The
 other columns are as in \code{\link[=get_fp]{get_fp()}}, with \code{pollingplaceid} and
 \code{pollingplace} added and \code{ordinaryvotes} the only count. \code{pollingplaceid}
-matches \code{\link[=get_polling_places]{get_polling_places()}}. \code{swing} is as the AEC gives it: see \code{\link[=get_tpp_by_booth]{get_tpp_by_booth()}}
-on what it is measured from.
+matches \code{\link[=get_polling_places]{get_polling_places()}}. \code{swing} is as the AEC gives it: at a place with no
+earlier result the whole share can appear as the swing, and early voting centres in
+2010 are measured from the early votes of the whole division in 2007.
 }
 \description{
 Get first preference votes by polling place
