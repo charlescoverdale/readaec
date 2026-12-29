@@ -8,8 +8,10 @@ output:
 <!-- README.md is made from README.Rmd by data-raw/readme.R. Edit README.Rmd. -->
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, fig.path = "man/figures/README-",
-                      dev.args = list(type = "cairo"), error = FALSE)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, fig.path = "man/figures/README-", error = FALSE)
+# The style of the charts. Their code is in the chunks with echo = FALSE
+source(".github/chart-style.R")
+knitr::opts_chunk$set(dev = "ragg_png", dpi = 200, fig.width = 8, fig.height = 4.6)
 options(width = 90, pillar.width = 90)
 library(readaec)
 fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
@@ -17,21 +19,16 @@ fmt <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ",")
 
 # readaec
 
-[![CRAN status](https://www.r-pkg.org/badges/version/readaec)](https://CRAN.R-project.org/package=readaec) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.org/package=readaec) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/MIT)
-
-Australian federal election results in R, from the Australian Electoral Commission (AEC): every seat and every polling place, `r min(subset(list_elections(), has_downloads)$year)` to `r max(list_elections()$year)`.
-
-## Australia publishes every vote. The files do not quite match.
+[![CRAN status](https://www.r-pkg.org/badges/version/readaec)](https://CRAN.R-project.org/package=readaec) [![CRAN downloads](https://cranlogs.r-pkg.org/badges/readaec)](https://CRAN.R-project.org/package=readaec) [![Total Downloads](https://cranlogs.r-pkg.org/badges/grand-total/readaec)](https://CRAN.R-project.org/package=readaec) [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/MIT)
 
 ```{r story, include = FALSE}
 years <- subset(list_elections(), has_downloads)$year
 places <- get_polling_places(2025)
-turnout <- get_turnout(2025)
 raw <- function(file, event) {
   f <- file.path(getOption("readaec.cache_dir", tools::R_user_dir("readaec", "cache")), paste0(file, "Download-", event, ".csv"))
   utils::read.csv(f, skip = 1, check.names = FALSE)
 }
-# The facts the list below states
+# The differences between files that the opening lists
 invisible(get_tpp(2022)); invisible(get_tpp(2025)); invisible(get_candidates(2025)); invisible(get_fp(2025))
 labor_first <- function(event) {
   n <- names(raw("HouseTppByDivision", event))
@@ -46,23 +43,19 @@ stopifnot(
 )
 ```
 
-Voting is compulsory in Australia, so an election is close to a census of political opinion: in 2025, `r fmt(sum(turnout$turnout) / 1e6, 1)` million people voted, `r fmt(100 * sum(turnout$turnout) / sum(turnout$enrolment))` per cent of those enrolled. The AEC publishes how they voted in every seat, and at each of about `r fmt(round(sum(places$pollingplacetypeid == 1), -2))` polling places down to the local school hall, with its address and coordinates.
+**This package is experimental.** It reads files whose addresses and layouts change, so a function can stop working until the package is updated.
 
-Voters number the candidates in order of preference, so there are three results to tell apart:
+Read the results of Australian federal elections from `r min(years)` to `r max(years)` into R, for every seat and every polling place, from the Australian Electoral Commission (AEC).
 
-- **First preferences**: who each voter put first
-- **Two-candidate**: the last two candidates standing, once everyone else's votes have passed to the next preference marked. This decides the seat
-- **Two-party**: the same, but always between Labor and the Coalition (the Liberal and National parties), so that every seat can be compared
+## About the data
 
-The AEC gives each of these as a CSV file. The trouble starts when you put two of them together:
+The AEC publishes how people voted in every seat, and at each of about `r fmt(round(sum(places$pollingplacetypeid == 1), -2))` polling places, with their addresses and coordinates. Voters number the candidates in order of preference, so there are three kinds of result:
 
-- **The address does not say which election it is.** Each sits under an internal number: 31496 is 2025
-- **The swing changes sides.** The two-party file gives the swing to Labor in 2025 and the swing to the Coalition in 2022, under the same column name
-- **Parties change code.** The Greens in Victoria are `GRN` in the file of votes and `GVIC` in the file of candidates
-- **Seats change name and shape.** Batman became Cooper in 2019. Boundaries move too, and the plain change in votes can then mislead
-- **Spoiled ballots look like a candidate.** They have a row of their own, with the surname "Informal"
+- First preferences: who each voter put first
+- Two-candidate: the last two candidates left after preferences are passed on. This decides the seat
+- Two-party: the same, but always between Labor and the Coalition, so that seats can be compared
 
-`readaec` finds the files, saves them on your computer, and returns tables that mean the same thing in every year.
+Each is a separate file for each election. `readaec` downloads the files, saves them, and returns data frames that are the same for every year. It corrects for differences between the files: the direction of the swing, the codes of the parties, seats that changed name, and spoiled ballots listed as if they were a candidate.
 
 ## How is this different from what already exists?
 
@@ -126,7 +119,7 @@ Labor won `r sum(members$party == "ALP")` of the `r nrow(members)` seats. The Co
 
 ### 2. Are the major parties losing their hold?
 
-```{r parties, fig.width = 8, fig.height = 4.2, dpi = 150, fig.cap = "", fig.alt = "Line chart of the share of first preference votes at each federal election from 2004 to 2025. The Coalition and Labor both fall over the period, while the share for everyone else more than doubles and passes the Coalition in 2025."}
+```{r}
 shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
   votes <- subset(get_fp(year), formal)        # leave out spoiled ballots
   side <- ifelse(votes$party == "ALP", "Labor",
@@ -134,15 +127,29 @@ shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
   c(year = year, 100 * tapply(votes$total_votes, side, sum) / sum(votes$total_votes))
 })
 shares <- as.data.frame(t(shares))
-
-colours <- c(Labor = "#c8322b", Coalition = "#1f4e79", `Everyone else` = "#8a7a1f")
-par(mar = c(2.5, 4, 2.5, 1), las = 1, bty = "l")
-matplot(shares$year, shares[names(colours)], type = "o", pch = 16, lty = 1, lwd = 2, col = colours,
-        ylim = c(0, 50), yaxs = "i", xaxt = "n", xlab = "", ylab = "Per cent")
-axis(1, shares$year)
-text(2005.6, c(37.5, 48.5, 11.5), names(colours), col = colours, font = 2)
-title("Share of first preference votes", adj = 0, font.main = 1)
 ```
+
+```{r parties, echo = FALSE, fig.cap = "", fig.alt = "Line chart of the share of first preference votes at each federal election from 2004 to 2025. The Coalition and Labor both fall over the period, while the share for everyone else more than doubles and passes the Coalition in 2025."}
+local({
+  paint <- c(Labor = "#c8322b", Coalition = blue, `Everyone else` = "#8a7a1f")
+  long <- data.frame(year = rep(shares$year, 3), who = rep(names(paint), each = nrow(shares)), share = unlist(shares[names(paint)]))
+  end <- long[long$year == max(long$year), ]
+  ggplot(long, aes(year, share, colour = who)) +
+    geom_hline(yintercept = 0, colour = ink, linewidth = 0.4) +
+    geom_line(linewidth = 1.2) + geom_point(size = 2.4) +
+    tag(max(long$year) + 0.4, end$share + c(2, -2.2, 0), sprintf("%s %.0f%%", end$who, end$share), paint[end$who]) +
+    scale_colour_manual(values = paint) +
+    scale_y_continuous(breaks = seq(0, 50, 10), limits = c(0, 50), expand = c(0, 0)) +
+    scale_x_continuous(breaks = shares$year, expand = expansion(c(0.02, 0.01))) +
+    coord_cartesian(clip = "off") +
+    words("A third of Australian voters now put neither main party first",
+          "Share of first preference votes in elections for the House of Representatives, per cent",
+          "Australian Electoral Commission") +
+    theme_readme(right = 124)
+})
+```
+
+<sub>The code for the charts on this page is in [README.Rmd](https://github.com/charlescoverdale/readaec/blob/main/README.Rmd).</sub>
 
 ```{r, include = FALSE}
 first <- shares[1, ]; last <- shares[nrow(shares), ]
@@ -199,7 +206,7 @@ On preferences. In Bradfield, on Sydney's north shore, the Liberal Gisele Kapter
 
 ### 5. Where did those votes come from?
 
-```{r map, fig.width = 7, fig.height = 7, dpi = 150, fig.cap = "", fig.alt = "Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there, with one tie. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."}
+```{r}
 booths <- subset(get_tcp_by_booth(2025), division == "Bradfield")
 votes <- tapply(booths$ordinaryvotes, list(booths$pollingplaceid, booths$surname), sum)
 
@@ -209,15 +216,26 @@ places <- cbind(places, votes[as.character(places$pollingplaceid), ])
 places <- subset(places, latitude > -33.83 & latitude < -33.69)
 
 ahead <- c("Kapterian", "Tied", "Boele")[2 + sign(places$BOELE - places$KAPTERIAN)]
-colours <- c(Boele = "#1b8a83", Kapterian = "#1f4e79", Tied = "grey60")
-par(mar = c(4, 5, 2.5, 1), las = 1, bty = "l")
-plot(places$longitude, places$latitude, asp = 1.2, pch = 21, col = "white", bg = colours[ahead],
-     cex = sqrt(places$BOELE + places$KAPTERIAN) / 14, xlab = "Longitude", ylab = "")
-mtext("Latitude", side = 2, line = 4, las = 0)
-text(c(151.095, 151.169, 151.165, 151.212), c(-33.7105, -33.7305, -33.7495, -33.796),
-     c("Wahroonga", "St Ives", "Gordon", "Willoughby"), adj = 0)
-legend("topright", names(colours), pch = 21, pt.bg = colours, col = "white", pt.cex = 2, bty = "n")
-title("Who led at each polling place in Bradfield, 2025", adj = 0, font.main = 1)
+```
+
+```{r map, echo = FALSE, fig.width = 7, fig.height = 7, fig.cap = "", fig.alt = "Map of polling places in Bradfield in 2025. Each circle is sized by the number of votes and coloured by which of the last two candidates led there, with one tie. Boele led at most places in the south, around Chatswood and Artarmon, and Kapterian at most places in the north, around St Ives and Wahroonga."}
+local({
+  paint <- c(Boele = "#1b8a83", Kapterian = blue, Tied = "#98a3ae")
+  d <- data.frame(places[c("longitude", "latitude")], votes = places$BOELE + places$KAPTERIAN, ahead = ahead)
+  d <- d[order(-d$votes), ]
+  towns <- data.frame(x = c(151.095, 151.169, 151.165, 151.212), y = c(-33.7105, -33.7305, -33.7495, -33.796), name = c("Wahroonga", "St Ives", "Gordon", "Willoughby"))
+  ggplot(d, aes(longitude, latitude)) +
+    geom_point(aes(size = votes, fill = ahead), shape = 21, colour = "white", stroke = 0.7, alpha = 0.92) +
+    geom_text(aes(x, y, label = name), towns, family = face, colour = muted, size = 4, hjust = 0) +
+    scale_size_area(max_size = 15, guide = "none") +
+    scale_fill_manual(values = paint, breaks = names(paint)) +
+    coord_fixed(1.2, clip = "off") + guides(fill = guide_legend(override.aes = list(size = 5))) +
+    words("Bradfield split between north and south",
+          "Who led at each polling place in 2025, sized by the number of votes",
+          "Australian Electoral Commission") +
+    theme_readme("none", right = 60) + theme(axis.text = element_blank(), legend.position = "top", legend.justification = "left", legend.title = element_blank(),
+                                 legend.margin = margin(0, 0, 0, -8), legend.text = element_text(size = 12, colour = ink))
+})
 ```
 
 ```{r, include = FALSE}
