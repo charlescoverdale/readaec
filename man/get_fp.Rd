@@ -25,10 +25,13 @@ held the seat going into the election, otherwise \code{"N"}. The 2004 files do
 not say who held the seat, so \code{historicelected} is missing there.}
 \item{party, party_name}{Party code and name. Group by the code: the names
 vary, so that Labor (\code{"ALP"}) is Australian Labor Party in some states and
-Labor in others. The Coalition has several codes: \code{"LP"}, \code{"NP"},
-\code{"LNP"} in Queensland (\code{"LNQ"} in 2010) and \code{"CLP"} in the Northern
-Territory. \code{"IND"} is an independent. \code{"NAFD"} is a candidate with no
-party shown, whose \code{party_name} is missing.}
+Labor in others. A party has the same code at every election, also where
+the AEC changed it: One Nation is \code{"ON"} (\code{HAN} in the AEC's files for
+2004), and the Australian Democrats are \code{"DEM"} (\code{AUD} from 2019). The
+Coalition has several codes: \code{"LP"}, \code{"NP"}, \code{"LNP"} in Queensland
+(\code{LNQ} in the files for 2010) and \code{"CLP"} in the Northern Territory.
+\code{"IND"} is an independent. \code{"NAFD"} is a candidate with no party shown,
+whose \code{party_name} is missing.}
 \item{ordinaryvotes, absentvotes, provisionalvotes, prepollvotes,
 postalvotes}{Votes by type. From 2010, ordinary votes include early votes
 cast in person for the voter's own division, and \code{prepollvotes} are the

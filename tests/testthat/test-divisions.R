@@ -81,6 +81,11 @@ test_that("members elected are the AEC's, under the old column name too", {
     expect_identical(sum(m$party == "ALP"), as.integer(seats[[y]]))
     expect_identical(m$partyab, m$party)
   }
+  # The AEC's file for 2010 has LNQ for the 21 members of Queensland's merged party
+  expect_identical(sum(get_members_elected(2010)$party == "LNP"), 21L)
+  # One Nation is HAN in the files for 2004
+  one <- get_fp(2004)
+  expect_true(all(one$party[grepl("One Nation", one$party_name)] == "ON"))
 })
 
 test_that("candidates for both chambers", {

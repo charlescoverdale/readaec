@@ -106,10 +106,15 @@ aec_finish <- function(df, columns, year) {
 # so adding up GRN would leave Victoria out. Use the code from the files of votes
 # throughout. NA in `event_id` is every election. The same files leave the code
 # of a candidate with no party blank, where the files of votes have NAFD.
+#
+# Three parties change code from one election to another, in all the files: One
+# Nation was HAN in 2004 and is ON since, the Liberal National Party of Queensland
+# LNQ in 2010 and LNP since, and the Australian Democrats DEM to 2013 and AUD from
+# 2019. Each has one code here.
 AEC_PARTY_CODES <- data.frame(
-  event_id = c(NA, NA, 12246, 20499, 31496),
-  code = c("GVIC", "CLR", "NGS", "ARTS", "FFPA"),
-  use = c("GRN", "ALP", "NGST", "TAP", "FFP"),
+  event_id = c(NA, NA, 12246, 20499, 31496, 12246, 15508, NA),
+  code = c("GVIC", "CLR", "NGS", "ARTS", "FFPA", "HAN", "LNQ", "AUD"),
+  use = c("GRN", "ALP", "NGST", "TAP", "FFP", "ON", "LNP", "DEM"),
   stringsAsFactors = FALSE
 )
 

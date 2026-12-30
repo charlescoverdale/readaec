@@ -99,7 +99,7 @@ test_that("winners are the members elected, not the two-party leader", {
   # Queensland's merged party had three codes over these elections
   q <- swing(2007, 2010, state = "QLD")
   d <- q[q$division == "Maranoa", ]
-  expect_identical(c(d$winner_from, d$winner_to), c("NP", "LNQ"))
+  expect_identical(c(d$winner_from, d$winner_to), c("NP", "LNP"))
   expect_false(d$seat_changed)
 })
 

@@ -40,12 +40,10 @@ aec_match_next <- function(now, later, year_later) {
   match(target, key(later$division, later$state))
 }
 
-# The party that won, with the codes the AEC has used for one party made the
-# same. The Liberals and Nationals of Queensland merged in 2008. The AEC wrote
-# the merged party as LNQ in 2010 and as LNP since. Members elected for either
-# party in 2004 and 2007 count as the merged party's.
+# The party that won. The Liberals and Nationals of Queensland merged in 2008, so
+# members elected for either party in 2004 and 2007 count as the merged party's.
 aec_same_party <- function(party, state, year) {
-  merged <- party %in% c("LNQ", "LNP") |
+  merged <- party %in% "LNP" |
     (state %in% "QLD" & year < 2010 & party %in% c("LP", "NP"))
   ifelse(merged, "LNP", party)
 }

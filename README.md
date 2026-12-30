@@ -125,7 +125,7 @@ other 13 went to independents and small parties.
 shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
   votes <- subset(get_fp(year), formal)        # leave out spoiled ballots
   side <- ifelse(votes$party == "ALP", "Labor",
-                 ifelse(votes$party %in% c("LP", "NP", "LNP", "LNQ", "CLP"), "Coalition", "Everyone else"))
+                 ifelse(votes$party %in% c("LP", "NP", "LNP", "CLP"), "Coalition", "Everyone else"))
   c(year = year, 100 * tapply(votes$total_votes, side, sum) / sum(votes$total_votes))
 })
 shares <- as.data.frame(t(shares))

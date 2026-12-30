@@ -110,7 +110,7 @@ tpp <- get_tpp(2025)
 ```
 
 ```{r, include = FALSE}
-coalition <- c("LP", "NP", "LNP", "LNQ", "CLP")
+coalition <- c("LP", "NP", "LNP", "CLP")
 others <- members$party != "ALP" & !members$party %in% coalition
 stopifnot(sum(members$party == "ALP") > 75)
 ```
@@ -123,7 +123,7 @@ Labor won `r sum(members$party == "ALP")` of the `r nrow(members)` seats. The Co
 shares <- sapply(subset(list_elections(), has_downloads)$year, function(year) {
   votes <- subset(get_fp(year), formal)        # leave out spoiled ballots
   side <- ifelse(votes$party == "ALP", "Labor",
-                 ifelse(votes$party %in% c("LP", "NP", "LNP", "LNQ", "CLP"), "Coalition", "Everyone else"))
+                 ifelse(votes$party %in% c("LP", "NP", "LNP", "CLP"), "Coalition", "Everyone else"))
   c(year = year, 100 * tapply(votes$total_votes, side, sum) / sum(votes$total_votes))
 })
 shares <- as.data.frame(t(shares))

@@ -50,6 +50,12 @@ test_that("a party has one code in every table", {
   # A code that differed at one election only
   expect_identical(code("ARTS", 20499), "TAP")
   expect_identical(code("ARTS", 24310), "ARTS")
+  # Parties whose code changed from one election to the next: One Nation, Queensland's
+  # Liberal National Party and the Australian Democrats
+  expect_identical(code("HAN", 12246), code("ON", 13745))
+  expect_identical(code("LNQ", 15508), code("LNP", 17496))
+  expect_identical(code("DEM", 17496), code("AUD", 24310))
+  expect_identical(code("AUD", 31496), "DEM")
   # Blank is a candidate with no party, except on the row for informal votes
   expect_identical(code(c(NA, NA), 31496, c("SMITH", "Informal")), c("NAFD", NA))
 })
