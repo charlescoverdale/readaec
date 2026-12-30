@@ -6,6 +6,15 @@ This version removes functions, changes results and renames some
 columns. Read the first four sections before updating code that uses the
 package.
 
+### One code for each party at every election
+
+The AEC changed the code of three parties between elections, and the
+package now uses one throughout. One Nation is `"ON"` in 2004 too (it
+was `"HAN"`), Queensland’s Liberal National Party is `"LNP"` in 2010 too
+(it was `"LNQ"`), and the Australian Democrats are `"DEM"` from 2019 too
+(they were `"AUD"`). Adding up a party over the years left those
+elections out.
+
 ### Cut to thirteen functions
 
 Version 0.2.1 had 25 functions. The package now does one thing: results
