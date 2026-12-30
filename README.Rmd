@@ -78,7 +78,7 @@ Other packages cover federal elections too:
 - [scgElectionsAU](https://github.com/politica-ai/scgElectionsAU), by Sarah Gall, downloads many more of the AEC's files: the Senate, by-elections, the 2023 referendum, flows of preferences and political donations. It is on GitHub, not on CRAN, and leaves the direction of the swing and the codes for parties as they are in the files
 - [eechidna](https://github.com/jforbes14/eechidna), by Jeremy Forbes and co-authors, bundles results from 2001 to 2022 with census data for each seat. It left CRAN in October 2023 and can be installed from GitHub
 
-We built `readaec` for the House of Representatives, plus the list of candidates for the Senate. For the House it has every type of count and every polling place, and does the matching up: one direction for the swing, one code for each party, and seats followed through changes of name.
+We built `readaec` for the House of Representatives, plus the list of candidates for the Senate. For the House it has every type of count and every polling place, and does the matching up: one direction for the swing, one code where the AEC changed a party's, and seats followed through changes of name.
 
 ## Installation
 

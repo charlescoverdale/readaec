@@ -3,13 +3,14 @@
 This version removes functions, changes results and renames some columns. Read
 the first four sections before updating code that uses the package.
 
-## One code for each party at every election
+## One code where the AEC changed it
 
 The AEC changed the code of three parties between elections, and the package now uses one
 throughout. One Nation is `"ON"` in 2004 too (it was `"HAN"`), Queensland's Liberal
 National Party is `"LNP"` in 2010 too (it was `"LNQ"`), and the Australian Democrats are
 `"DEM"` from 2019 too (they were `"AUD"`). Adding up a party over the years left those
-elections out.
+elections out. A party that took a new name can still have two codes: the Liberal
+Democrats are `"LDP"` to 2022 and the Libertarians `"LTP"` in 2025.
 
 ## Cut to thirteen functions
 

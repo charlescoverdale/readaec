@@ -33,8 +33,8 @@ election and the change, in percentage points.}
 \item{aec_alp_swing}{The AEC's swing to Labor, allowing for new boundaries.
 Missing unless the two elections were one after the other.}
 \item{lnp_pct_from, lnp_pct_to, lnp_swing}{The same for the Coalition.}
-\item{winner_from, winner_to}{Party that won the seat, as the AEC wrote it
-at the time.}
+\item{winner_from, winner_to}{Code of the party that won the seat, the same
+as in \code{\link[=get_fp]{get_fp()}}.}
 \item{tpp_leader_from, tpp_leader_to}{Side ahead on the two-party count:
 \code{"ALP"}, or \code{"LNP"} for the Coalition. Not always the side that won.}
 \item{seat_changed}{\code{TRUE} if a different party won. Missing where the

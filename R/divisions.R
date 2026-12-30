@@ -34,11 +34,13 @@ AEC_TWO_PARTY <- c("alp_votes", "alp_pct", "lnp_votes", "lnp_pct", "total_votes"
 #'     not say who held the seat, so `historicelected` is missing there.}
 #'   \item{party, party_name}{Party code and name. Group by the code: the names
 #'     vary, so that Labor (`"ALP"`) is Australian Labor Party in some states and
-#'     Labor in others. A party has the same code at every election, also where
-#'     the AEC changed it: One Nation is `"ON"` (`HAN` in the AEC's files for
-#'     2004), and the Australian Democrats are `"DEM"` (`AUD` from 2019). The
-#'     Coalition has several codes: `"LP"`, `"NP"`, `"LNP"` in Queensland
-#'     (`LNQ` in the files for 2010) and `"CLP"` in the Northern Territory.
+#'     Labor in others. One Nation, Queensland's Liberal National Party
+#'     and the Australian Democrats have one code throughout, though the AEC changed
+#'     theirs: `"ON"` (`HAN` in the AEC's files for 2004), `"LNP"` (`LNQ` in 2010)
+#'     and `"DEM"` (`AUD` from 2019). A party that took a new name can have two codes:
+#'     the Liberal Democrats are `"LDP"` to 2022 and `"LTP"`, for Libertarian, in 2025.
+#'     The Coalition has several codes: `"LP"`, `"NP"`, `"LNP"` in Queensland
+#'     and `"CLP"` in the Northern Territory.
 #'     `"IND"` is an independent. `"NAFD"` is a candidate with no party shown,
 #'     whose `party_name` is missing.}
 #'   \item{ordinaryvotes, absentvotes, provisionalvotes, prepollvotes,
