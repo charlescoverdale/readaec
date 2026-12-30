@@ -74,8 +74,8 @@ Other packages cover federal elections too:
 We built `readaec` for the House of Representatives, plus the list of
 candidates for the Senate. For the House it has every type of count and
 every polling place, and does the matching up: one direction for the
-swing, one code for each party, and seats followed through changes of
-name.
+swing, one code where the AEC changed a party’s, and seats followed
+through changes of name.
 
 ## Installation
 

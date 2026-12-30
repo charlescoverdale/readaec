@@ -69,7 +69,8 @@ A tibble with one row per division, largest swing first:
 
 - winner_from, winner_to:
 
-  Party that won the seat, as the AEC wrote it at the time.
+  Code of the party that won the seat, the same as in
+  [`get_fp()`](https://charlescoverdale.github.io/readaec/reference/get_fp.md).
 
 - tpp_leader_from, tpp_leader_to:
 
