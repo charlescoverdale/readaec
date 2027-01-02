@@ -20,9 +20,11 @@ it.}
 \item{candidateid, surname, given_name, ballotposition}{The candidate. Most
 people who stand again get a new number, so do not match candidates between
 elections by \code{candidateid}.}
-\item{elected, historicelected}{\code{"Y"} if the candidate won, and if they
-held the seat going into the election, otherwise \code{"N"}. The 2004 files do
-not say who held the seat, so \code{historicelected} is missing there.}
+\item{elected, historicelected}{\code{"Y"} if the candidate won, and if they were
+a member going into the election, otherwise \code{"N"}. A member who moved to
+another seat has \code{"Y"} there too: Julia Banks, the member for Chisholm, in
+Flinders in 2019. The 2004 files do not say who was a member, so
+\code{historicelected} is missing there.}
 \item{party, party_name}{Party code and name. Group by the code: the names
 vary, so that Labor (\code{"ALP"}) is Australian Labor Party in some states and
 Labor in others. One Nation, Queensland's Liberal National Party

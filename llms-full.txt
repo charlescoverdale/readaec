@@ -64,11 +64,13 @@ A tibble with one row per candidate: `state`, `party`, `party_name`, `candidatei
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 house <- get_candidates(2022)
 subset(house, division == "Kooyong")
 
 senate <- get_candidates(2022, chamber = "senate")
 subset(senate, elected == "Y" & state == "ACT")
+}) # examplesIf
 ```
 
 ---
@@ -96,7 +98,7 @@ A tibble with one row per candidate and one for informal votes in each division:
 
 - `state, division_id, division`: The division, with the AEC's number for it.
 - `candidateid, surname, given_name, ballotposition`: The candidate. Most people who stand again get a new number, so do not match candidates between elections by `candidateid`.
-- `elected, historicelected`: `"Y"` if the candidate won, and if they held the seat going into the election, otherwise `"N"`. The 2004 files do not say who held the seat, so `historicelected` is missing there.
+- `elected, historicelected`: `"Y"` if the candidate won, and if they were a member going into the election, otherwise `"N"`. A member who moved to another seat has `"Y"` there too: Julia Banks, the member for Chisholm, in Flinders in 2019. The 2004 files do not say who was a member, so `historicelected` is missing there.
 - `party, party_name`: Party code and name. Group by the code: the names vary, so that Labor (`"ALP"`) is Australian Labor Party in some states and Labor in others. One Nation, Queensland's Liberal National Party and the Australian Democrats have one code throughout, though the AEC changed theirs: `"ON"` (`HAN` in the AEC's files for 2004), `"LNP"` (`LNQ` in 2010) and `"DEM"` (`AUD` from 2019). A party that took a new name can have two codes: the Liberal Democrats are `"LDP"` to 2022 and `"LTP"`, for Libertarian, in 2025. The Coalition has several codes: `"LP"`, `"NP"`, `"LNP"` in Queensland and `"CLP"` in the Northern Territory. `"IND"` is an independent. `"NAFD"` is a candidate with no party shown, whose `party_name` is missing.
 - `ordinaryvotes, absentvotes, provisionalvotes, prepollvotes, postalvotes`: Votes by type. From 2010, ordinary votes include early votes cast in person for the voter's own division, and `prepollvotes` are the other early votes. Before 2010 `prepollvotes` are all of the early votes.
 - `total_votes`: All of the candidate's votes.
@@ -107,10 +109,12 @@ A tibble with one row per candidate and one for informal votes in each division:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 fp <- subset(get_fp(2022), formal)
 
 # Labor's share of the national vote
 100 * sum(fp$total_votes[fp$party == "ALP"]) / sum(fp$total_votes)
+}) # examplesIf
 ```
 
 ---
@@ -140,7 +144,9 @@ A tibble with one row per candidate at each polling place, and one for informal 
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 get_fp_by_booth(2022, state = "TAS")
+}) # examplesIf
 ```
 
 ---
@@ -169,8 +175,10 @@ A tibble with one row per seat: `division_id`, `division`, `state`, `candidateid
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 members <- get_members_elected(2022)
 sort(table(members$party), decreasing = TRUE)
+}) # examplesIf
 ```
 
 ---
@@ -200,7 +208,9 @@ A tibble with one row per polling place: `state`, `division_id`, `division`, `po
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 get_polling_places(2022, division = c("Kooyong", "Higgins"))
+}) # examplesIf
 ```
 
 ---
@@ -244,6 +254,7 @@ A tibble with one row per division, largest swing first:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 # Every division, 2022 to 2025
 get_swing(2022, 2025)
 
@@ -252,6 +263,7 @@ get_swing(2022, 2025, state = c("VIC", "NSW"))
 
 # One seat over a longer period
 get_swing(2013, 2025, division = "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -280,7 +292,9 @@ A tibble with two rows per division and the columns of `get_fp()`, except `forma
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 subset(get_tcp(2022), division == "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -309,8 +323,10 @@ A tibble with two rows for each polling place, one for each of the division's la
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 booths <- get_tcp_by_booth(2022)
 subset(booths, division == "Kooyong")
+}) # examplesIf
 ```
 
 ---
@@ -347,10 +363,12 @@ A tibble with one row per division:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 tpp <- get_tpp(2022)
 
 # The national result
 100 * sum(tpp$alp_votes) / sum(tpp$total_votes)
+}) # examplesIf
 ```
 
 ---
@@ -384,8 +402,10 @@ A tibble with one row per polling place:
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 booths <- get_tpp_by_booth(2022)
 subset(booths, division == "Bean")
+}) # examplesIf
 ```
 
 ---
@@ -409,13 +429,15 @@ get_turnout(year, refresh = FALSE)
 
 **Returns**
 
-A tibble with one row per division: `division_id`, `division`, `state`, `enrolment` (people on the roll), `turnout` (people who voted), `turnoutpercentage`, `turnoutswing` (change in turnout since the election before, in percentage points) and `year`.
+A tibble with one row per division: `division_id`, `division`, `state`, `enrolment` (people on the roll), `turnout` (people who voted), `turnoutpercentage`, `turnoutswing` (the AEC's own figure for the change in turnout, in percentage points: see below) and `year`.
 
 **Example**
 
 ```r
+if (interactive()) withAutoprint({ # examplesIf
 turnout <- get_turnout(2022)
 head(turnout[order(turnout$turnoutpercentage), ])
+}) # examplesIf
 ```
 
 ---

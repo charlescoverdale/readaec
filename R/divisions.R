@@ -29,9 +29,11 @@ AEC_TWO_PARTY <- c("alp_votes", "alp_pct", "lnp_votes", "lnp_pct", "total_votes"
 #'   \item{candidateid, surname, given_name, ballotposition}{The candidate. Most
 #'     people who stand again get a new number, so do not match candidates between
 #'     elections by `candidateid`.}
-#'   \item{elected, historicelected}{`"Y"` if the candidate won, and if they
-#'     held the seat going into the election, otherwise `"N"`. The 2004 files do
-#'     not say who held the seat, so `historicelected` is missing there.}
+#'   \item{elected, historicelected}{`"Y"` if the candidate won, and if they were
+#'     a member going into the election, otherwise `"N"`. A member who moved to
+#'     another seat has `"Y"` there too: Julia Banks, the member for Chisholm, in
+#'     Flinders in 2019. The 2004 files do not say who was a member, so
+#'     `historicelected` is missing there.}
 #'   \item{party, party_name}{Party code and name. Group by the code: the names
 #'     vary, so that Labor (`"ALP"`) is Australian Labor Party in some states and
 #'     Labor in others. One Nation, Queensland's Liberal National Party
@@ -199,8 +201,16 @@ get_candidates <- function(year, chamber = "house", refresh = FALSE) {
 #' @inheritParams get_fp
 #' @return A tibble with one row per division: `division_id`, `division`,
 #'   `state`, `enrolment` (people on the roll), `turnout` (people who voted),
-#'   `turnoutpercentage`, `turnoutswing` (change in turnout since the election
-#'   before, in percentage points) and `year`.
+#'   `turnoutpercentage`, `turnoutswing` (the AEC's own figure for the change in
+#'   turnout, in percentage points: see below) and `year`.
+#' @section Change in turnout:
+#' Do not use `turnoutswing` where boundaries have moved. The AEC measures it from
+#' an estimate of turnout last time, and some of the estimates are too low: those
+#' for New South Wales, Victoria, Western Australia and the Northern Territory in
+#' 2025, and for Western Australia in 2016. Greenway has a rise of 12.8 points in
+#' 2025, when its turnout went from 91.4 to 92.9 per cent. Across Australia
+#' `turnoutswing` averages 2.5 points that year, and turnout rose by 0.9. Compare
+#' `turnoutpercentage` at the two elections instead.
 #' @export
 #' @examplesIf interactive()
 #' turnout <- get_turnout(2022)
