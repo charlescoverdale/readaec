@@ -163,6 +163,18 @@ and counting them as a candidate gives the wrong shares.
 - `get_candidates(2014, chamber = "senate")` gives the election that
   replaced Western Australia’s void Senate result of 2013.
 
+### Two columns that are not what the help said
+
+- `turnoutswing` in
+  [`get_turnout()`](https://charlescoverdale.github.io/readaec/reference/get_turnout.md)
+  is not the change in turnout where boundaries have moved. The AEC
+  measures it from an estimate that was too low in four states and
+  territories in 2025, so 64 of 149 seats are more than a point out. The
+  help now says to compare `turnoutpercentage` at the two elections.
+
+- `historicelected` is `"Y"` for a member who stood in another seat too.
+  The help said that it marks the member for that seat.
+
 ### Other fixes
 
 - A division that did not exist at the election is an error that

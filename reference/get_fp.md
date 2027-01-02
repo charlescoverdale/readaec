@@ -37,9 +37,11 @@ division:
 
 - elected, historicelected:
 
-  `"Y"` if the candidate won, and if they held the seat going into the
-  election, otherwise `"N"`. The 2004 files do not say who held the
-  seat, so `historicelected` is missing there.
+  `"Y"` if the candidate won, and if they were a member going into the
+  election, otherwise `"N"`. A member who moved to another seat has
+  `"Y"` there too: Julia Banks, the member for Chisholm, in Flinders
+  in 2019. The 2004 files do not say who was a member, so
+  `historicelected` is missing there.
 
 - party, party_name:
 

@@ -10,14 +10,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/charlescoverdale/readaec/blob/main/DESCRIPTION)
 
-Coverdale C (2026). *readaec: Download Australian Federal Election
+Coverdale C (2027). *readaec: Download Australian Federal Election
 Results*. R package version 0.2.1.9000,
 <https://charlescoverdale.github.io/readaec/>.
 
     @Manual{,
       title = {readaec: Download Australian Federal Election Results},
       author = {Charles Coverdale},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.2.1.9000},
       url = {https://charlescoverdale.github.io/readaec/},
     }

@@ -134,6 +134,11 @@
 <li><p><code>get_candidates(2014, chamber = "senate")</code> gives the election that replaced Western Australia’s void Senate result of 2013.</p></li>
 </ul></div>
 <div class="section level3">
+<h3 id="two-columns-that-are-not-what-the-help-said-development-version">Two columns that are not what the help said<a class="anchor" aria-label="anchor" href="#two-columns-that-are-not-what-the-help-said-development-version"></a></h3>
+<ul><li><p><code>turnoutswing</code> in <code><a href="../reference/get_turnout.html">get_turnout()</a></code> is not the change in turnout where boundaries have moved. The AEC measures it from an estimate that was too low in four states and territories in 2025, so 64 of 149 seats are more than a point out. The help now says to compare <code>turnoutpercentage</code> at the two elections.</p></li>
+<li><p><code>historicelected</code> is <code>"Y"</code> for a member who stood in another seat too. The help said that it marks the member for that seat.</p></li>
+</ul></div>
+<div class="section level3">
 <h3 id="other-fixes-development-version">Other fixes<a class="anchor" aria-label="anchor" href="#other-fixes-development-version"></a></h3>
 <ul><li><p>A division that did not exist at the election is an error that suggests the nearest name. Before, it gave a table with no rows. A year, state or other argument that will not do is refused with a message that says what is wanted.</p></li>
 <li><p>Downloads now stop with a clear message when the AEC sends a web page in place of a results file. When its results site is offline the AEC redirects every file to its home page, and readaec saved that page as the CSV: calls failed with “Can’t rename columns that don’t exist” or returned a meaningless table, and kept doing so from the saved copy for up to 30 days after the site came back. Web pages are no longer saved, and any already saved are downloaded again. Files that are empty, cut short or not one of the AEC’s tables are refused too.</p></li>

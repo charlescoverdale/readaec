@@ -25,8 +25,19 @@ get_turnout(year, refresh = FALSE)
 
 A tibble with one row per division: `division_id`, `division`, `state`,
 `enrolment` (people on the roll), `turnout` (people who voted),
-`turnoutpercentage`, `turnoutswing` (change in turnout since the
-election before, in percentage points) and `year`.
+`turnoutpercentage`, `turnoutswing` (the AEC's own figure for the change
+in turnout, in percentage points: see below) and `year`.
+
+## Change in turnout
+
+Do not use `turnoutswing` where boundaries have moved. The AEC measures
+it from an estimate of turnout last time, and some of the estimates are
+too low: those for New South Wales, Victoria, Western Australia and the
+Northern Territory in 2025, and for Western Australia in 2016. Greenway
+has a rise of 12.8 points in 2025, when its turnout went from 91.4 to
+92.9 per cent. Across Australia `turnoutswing` averages 2.5 points that
+year, and turnout rose by 0.9. Compare `turnoutpercentage` at the two
+elections instead.
 
 ## Examples
 

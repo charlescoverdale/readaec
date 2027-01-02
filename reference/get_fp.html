@@ -72,9 +72,11 @@ people who stand again get a new number, so do not match candidates between
 elections by <code>candidateid</code>.</p></dd>
 
 <dt>elected, historicelected</dt>
-<dd><p><code>"Y"</code> if the candidate won, and if they
-held the seat going into the election, otherwise <code>"N"</code>. The 2004 files do
-not say who held the seat, so <code>historicelected</code> is missing there.</p></dd>
+<dd><p><code>"Y"</code> if the candidate won, and if they were
+a member going into the election, otherwise <code>"N"</code>. A member who moved to
+another seat has <code>"Y"</code> there too: Julia Banks, the member for Chisholm, in
+Flinders in 2019. The 2004 files do not say who was a member, so
+<code>historicelected</code> is missing there.</p></dd>
 
 <dt>party, party_name</dt>
 <dd><p>Party code and name. Group by the code: the names

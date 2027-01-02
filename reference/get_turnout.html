@@ -62,8 +62,20 @@ copy on this computer. Useful while votes are being counted.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A tibble with one row per division: <code>division_id</code>, <code>division</code>,
 <code>state</code>, <code>enrolment</code> (people on the roll), <code>turnout</code> (people who voted),
-<code>turnoutpercentage</code>, <code>turnoutswing</code> (change in turnout since the election
-before, in percentage points) and <code>year</code>.</p>
+<code>turnoutpercentage</code>, <code>turnoutswing</code> (the AEC's own figure for the change in
+turnout, in percentage points: see below) and <code>year</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="change-in-turnout">Change in turnout<a class="anchor" aria-label="anchor" href="#change-in-turnout"></a></h2>
+
+
+<p>Do not use <code>turnoutswing</code> where boundaries have moved. The AEC measures it from
+an estimate of turnout last time, and some of the estimates are too low: those
+for New South Wales, Victoria, Western Australia and the Northern Territory in
+2025, and for Western Australia in 2016. Greenway has a rise of 12.8 points in
+2025, when its turnout went from 91.4 to 92.9 per cent. Across Australia
+<code>turnoutswing</code> averages 2.5 points that year, and turnout rose by 0.9. Compare
+<code>turnoutpercentage</code> at the two elections instead.</p>
     </div>
 
     <div class="section level2">
